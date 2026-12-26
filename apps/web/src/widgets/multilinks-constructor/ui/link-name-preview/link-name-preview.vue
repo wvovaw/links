@@ -4,51 +4,44 @@ import { LinkStatus } from "~shared/api/backend";
 
 import { useConstructorStore } from "../../model";
 
+const { t } = useI18n();
 const constructorStore = useConstructorStore();
 const { linkName, publishStatus } = storeToRefs(constructorStore);
 const { setPublishStatus } = constructorStore;
 
 const baseUrl = useRuntimeConfig().public.baseUrl || useRequestURL().origin;
-const url = computed(() => {
-  if (linkName.value) {
-    const linkUrl = new URL(linkName.value, baseUrl);
-    return linkUrl;
-  } else {
-    return null;
-  }
-});
+const url = computed(() => (linkName.value ? new URL(linkName.value, baseUrl) : null));
+const published = computed(() => publishStatus.value === LinkStatus.PUBLISHED);
 
-const [publishStatusToggle, togglePublishStatus] = useToggle(publishStatus.value, {
-  falsyValue: LinkStatus.DRAFT,
-  truthyValue: LinkStatus.PUBLISHED,
-});
-watch(publishStatusToggle, (newStatus) => {
-  setPublishStatus(newStatus);
-});
-const published = computed(() => publishStatusToggle.value === LinkStatus.PUBLISHED);
+function setPublished(value: boolean) {
+  setPublishStatus(value ? LinkStatus.PUBLISHED : LinkStatus.DRAFT);
+}
 </script>
 
 <template>
-  <div v-if="url" class="bg-heles px-2 py-2 sm:(mb-3 mt-1 rounded-moon-s-sm)">
-    <div class="flex items-center gap-4">
-      <div class="relative flex grow-1 items-center border-1 border-beerus rounded-moon-s-sm bg-goku px-2 py-1">
-        <div class="text-sm">
-          <span class="text-trunks" v-text="`${url.origin}/`" />
-          <span>{{ linkName }}</span>
-        </div>
-        <NuxtLink :to="url.pathname" target="_blank" class="absolute right-2">
-          <div class="i-lucide:external-link h-6 text-bulma" />
-        </NuxtLink>
-      </div>
-      <div class="flex flex-row gap-2">
-        <label for="publish-link-switch" class="text-xs">Publish</label>
-        <UISwitch
-          id="publish-link-switch"
-          :model-value="published"
-          size="xs"
-          @update:model-value="togglePublishStatus()"
-        />
-      </div>
+  <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+    <NuxtLink
+      v-if="url"
+      :to="url.pathname"
+      target="_blank"
+      :title="url.href"
+      :aria-label="t('constructor.preview')"
+      class="hidden min-w-0 items-center gap-1 text-moon-10 text-muted transition-colors duration-150 hover:text-ink sm:inline-flex"
+    >
+      <span class="max-w-32 truncate">{{ url.pathname }}</span>
+      <span class="i-lucide:external-link h-3 w-3 shrink-0" aria-hidden="true" />
+    </NuxtLink>
+    <div class="flex shrink-0 items-center gap-1.5">
+      <label for="publish-link-switch" class="hidden text-moon-9 text-muted lowercase lg:inline">
+        {{ t("constructor.publish") }}
+      </label>
+      <UISwitch
+        id="publish-link-switch"
+        :model-value="published"
+        size="xs"
+        :aria-label="t('constructor.publish')"
+        @update:model-value="setPublished"
+      />
     </div>
   </div>
 </template>

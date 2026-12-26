@@ -187,12 +187,14 @@ export const useConstructorStore = defineStore("multilinks-constructor", () => {
   function resumeHistory(commit = false) {
     resumeBlocksHistory(commit);
   }
+  /* Reads the reactive values so a computed over `hasUnsavedChanges` tracks deep edits. */
   function computeStoreHash() {
     return computeHash({
-      blocks: toRaw(blocks.value),
-      title: toRaw(title.value),
-      seo: toRaw(seo.value),
-      theme: toRaw(theme.value),
+      blocks: blocks.value,
+      title: title.value,
+      seo: seo.value,
+      theme: theme.value,
+      status: publishStatus.value,
     });
   }
   function hasUnsavedChanges() {
