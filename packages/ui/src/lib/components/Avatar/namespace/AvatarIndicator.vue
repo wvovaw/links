@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "vue";
 
 import { type VariantProps, cva } from "cva";
 
-const avatarIndicatorVariant = cva("absolute w-3 h-3 border border-2px border-gohan rounded-full", {
+const avatarIndicatorVariant = cva("absolute w-3 h-3 border border-2px border-surface rounded-none", {
   variants: {
     vertical: {
       top: "top-0",
@@ -14,12 +14,12 @@ const avatarIndicatorVariant = cva("absolute w-3 h-3 border border-2px border-go
       end: "end-0",
     },
     color: {
-      roshi: "bg-roshi",
-      krillin: "bg-krillin",
-      chichi: "bg-chichi",
+      roshi: "bg-success",
+      krillin: "bg-accent",
+      chichi: "bg-danger",
     },
     ping: {
-      true: "animate-ping",
+      true: "motion-safe:animate-ping",
       false: "",
     },
   },

@@ -23,15 +23,15 @@ const delegatedProps = computed(() => {
 <template>
   <ScrollAreaScrollbar
     v-bind="delegatedProps"
-    class="flex touch-none select-none transition-colors rounded-full py-1"
+    class="flex touch-none select-none transition-colors duration-150 motion-reduce:transition-none rounded-none py-1"
     :class="[
       {
-        'h-full w-3 bg-heles px-3px': orientation === 'vertical',
-        'h-3 flex-col bg-heles py-3px': orientation === 'horizontal',
+        'h-full w-3 bg-line px-3px': orientation === 'vertical',
+        'h-3 flex-col bg-line py-3px': orientation === 'horizontal',
       },
       props.barClass,
     ]"
   >
-    <ScrollAreaThumb class="relative flex-1 rounded-full bg-gohan" :class="props.thumbClass" />
+    <ScrollAreaThumb class="relative flex-1 rounded-none bg-line-strong" :class="props.thumbClass" />
   </ScrollAreaScrollbar>
 </template>
