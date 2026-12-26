@@ -12,79 +12,83 @@ textarea {
   appearance: none;
   position: relative;
   z-index: 1;
-  box-shadow: inset 0 0 0 1px var(--beerus);
-  transition-property: box-shadow;
+  @apply font-mono text-moon-14;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--field-bg);
+  color: var(--ink);
+  transition-property: border-color, box-shadow, background-color;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
-  background: var(--goku);
-  color: var(--bulma);
-  padding-left: 1rem;
-  padding-right: 1rem;
-  margin: 0;
-  @apply text-moon-16;
+  @apply motion-reduce:transition-none;
 }
-input:hover,
-textarea:hover {
-  box-shadow:
-    inset 0 0 0 var(--border-i-width) var(--trunks),
-    inset 0 0 0 var(--border-i-width) var(--beerus);
+input:hover:where(:not(:disabled, :focus, :read-only)),
+textarea:hover:where(:not(:disabled, :focus, :read-only)) {
+  border-color: var(--ink);
 }
-/* Colors */
+/* Read-only */
+input:read-only,
+textarea:read-only {
+  background: var(--canvas);
+  border-color: var(--line);
+  cursor: text;
+}
+
+/* Disabled */
+input:disabled,
+textarea:disabled {
+  opacity: var(--opacity-moon);
+  background: var(--canvas);
+  cursor: not-allowed;
+}
+
+/* Focus: legacy piccolo/hit colors both resolve to the accent ring */
 .i-piccolo:focus,
-.i-piccolo:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--border-i-width) var(--piccolo) inset;
-}
+.i-piccolo:focus-visible,
 .i-hit:focus,
-.i-hit:focus-visible {
+.i-hit:focus-visible,
+input:focus,
+input:focus-visible,
+input:read-only:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+textarea:read-only:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 var(--border-i-width) var(--hit) inset;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Error / invalid state (kept after focus/read-only so it wins) */
+input.input-error,
+input.input-error:focus,
+input.input-error:focus-visible,
+textarea.input-error,
+textarea.input-error:focus,
+textarea.input-error:focus-visible,
+input:invalid,
+input:invalid:focus,
+input:invalid:focus-visible,
+input[aria-invalid="true"],
+input[aria-invalid="true"]:focus,
+input[aria-invalid="true"]:focus-visible,
+textarea:invalid,
+textarea:invalid:focus,
+textarea:invalid:focus-visible,
+textarea[aria-invalid="true"],
+textarea[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus-visible {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
 }
 
 input::placeholder,
 textarea::placeholder {
-  animation-delay: 75ms;
-  color: var(--trunks);
+  color: var(--muted);
   opacity: 100%;
-  transition-property: opacity;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-  transition-delay: 75ms;
   user-select: none;
-}
-
-/* Read-only, disabled states */
-input:read-only,
-textarea:read-only {
-  outline: 0;
-  border: 0;
-  cursor: text;
-}
-input:read-only:hover,
-input:read-only:focus,
-input:read-only:focus-visible,
-textarea:read-only:hover,
-textarea:read-only:focus,
-textarea:read-only:focus-visible {
-  box-shadow: 0 0 0 var(--border-width) var(--beerus) inset;
-}
-input:disabled,
-textarea:disabled {
-  opacity: var(--opacity-moon);
-  cursor: not-allowed;
-}
-
-/* Invalid state */
-input:invalid,
-input:invalid:hover,
-input:invalid:focus,
-input:invalid:focus-visible,
-textarea:invalid,
-textarea:invalid:hover,
-textarea:invalid:focus,
-textarea:invalid:focus-visible {
-  /* color: var(--chichi); */
-  box-shadow: 0 0 0 var(--border-i-width) var(--chichi) inset;
 }
 
 /* Input type related styles */
@@ -98,20 +102,24 @@ input[type="search"]::-webkit-search-cancel-button {
   margin: 0;
 }
 input::-webkit-datetime-edit {
-  color: var(--trunks);
+  color: var(--muted);
   margin-right: 20px;
 }
 input::-webkit-calendar-picker-indicator {
   position: absolute;
   right: 10px;
+  background-color: var(--muted);
+  background-image: none;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
 }
 input[type="date"]::-webkit-calendar-picker-indicator {
-  color: var(--beerus);
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="rgba(153 156 160)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></g></svg>');
+  mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></g></svg>');
 }
 input[type="time"]::-webkit-calendar-picker-indicator {
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="rgba(153 156 160)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></svg>');
+  mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></svg>');
 }
 input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="rgba(153 156 160)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5M16 2v4M8 2v4m-5 4h5m9.5 7.5L16 16.3V14"/><circle cx="16" cy="16" r="6"/></g></svg>');
+  mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5M16 2v4M8 2v4m-5 4h5m9.5 7.5L16 16.3V14"/><circle cx="16" cy="16" r="6"/></g></svg>');
 }
