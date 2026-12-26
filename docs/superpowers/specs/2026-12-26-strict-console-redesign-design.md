@@ -94,19 +94,19 @@ change the paint and leave the problems.
 
 Semantic roles, not Moon names:
 
-| Role | Light (I) | Dark (H) |
-| --- | --- | --- |
-| `--canvas` | `#F2F1EC` | `#0E0E0E` |
-| `--surface` | `#FFFFFF` | `#121212` |
-| `--ink` / text | `#111111` | `#F2F0EA` |
-| `--muted` | `#6C6961` | `#8A867D` |
-| `--line` | `#DCDAD3` | `#242424` |
-| `--line-strong` | `#282826` | `#3A3A3A` |
-| `--accent` | `#D63218` | `#FF4B2B` |
-| `--on-accent` | `#FFFFFF` | `#0A0A0A` |
+| Role            | Light (I)                 | Dark (H)                  |
+| --------------- | ------------------------- | ------------------------- |
+| `--canvas`      | `#F2F1EC`                 | `#0E0E0E`                 |
+| `--surface`     | `#FFFFFF`                 | `#121212`                 |
+| `--ink` / text  | `#111111`                 | `#F2F0EA`                 |
+| `--muted`       | `#6C6961`                 | `#8A867D`                 |
+| `--line`        | `#DCDAD3`                 | `#242424`                 |
+| `--line-strong` | `#282826`                 | `#3A3A3A`                 |
+| `--accent`      | `#D63218`                 | `#FF4B2B`                 |
+| `--on-accent`   | `#FFFFFF`                 | `#0A0A0A`                 |
 | `--accent-soft` | `rgba(214, 50, 24, 0.09)` | `rgba(255, 75, 43, 0.12)` |
-| `--field-bg` | `#F8F7F3` | `#0D0D0D` |
-| `--success` | `#1B7A4B` | `#3DD68C` |
+| `--field-bg`    | `#F8F7F3`                 | `#0D0D0D`                 |
+| `--success`     | `#1B7A4B`                 | `#3DD68C`                 |
 
 Danger uses the accent red in the light console and the brighter accent in dark, unless a distinct
 destructive token is needed for contrast; surfaces are flat tonal steps, never gradients. Legacy
