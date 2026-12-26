@@ -41,7 +41,7 @@ async function remove() {
     <UIDropdownMenu.Root>
       <UIDropdownMenu.Trigger
         :aria-label="t('links.more')"
-        class="grid h-6 w-6 place-content-center rounded-moon-i-xs text-trunks hover:bg-heles"
+        class="grid h-6 w-6 place-content-center text-muted transition-colors duration-150 hover:(bg-field text-ink) focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent) motion-reduce:transition-none"
       >
         <span class="i-lucide:ellipsis m-auto inline-block" />
       </UIDropdownMenu.Trigger>
@@ -53,7 +53,7 @@ async function remove() {
           </UIDropdownMenu.Item>
         </NuxtLinkLocale>
         <UIDropdownMenu.Separator />
-        <UIDropdownMenu.Item class="color-chichi" @click="remove">
+        <UIDropdownMenu.Item class="text-danger!" @click="remove">
           <UIDropdownMenu.ItemTitle>{{ t("links.delete") }}</UIDropdownMenu.ItemTitle>
           <UIDropdownMenu.ItemIcon icon="i-lucide:trash" />
         </UIDropdownMenu.Item>
