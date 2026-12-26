@@ -44,14 +44,13 @@ watch(range, load, { immediate: true });
   <main class="flex flex-1 flex-col gap-4 p-4 sm:gap-8 sm:p-10">
     <div class="mx-auto flex max-w-6xl w-full flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <!-- `goten`, not `goku`: the icon sits on the accent, and `goku` turns near-black in the dark theme. -->
-        <span class="grid size-12 shrink-0 place-content-center rounded-moon-s-md bg-piccolo text-moon-24 text-goten">
-          <span class="i-lucide:link" aria-hidden="true" />
+        <span class="grid size-10 shrink-0 place-content-center border border-line-strong bg-surface text-accent">
+          <span class="i-lucide:link size-5" aria-hidden="true" />
         </span>
 
         <div class="flex flex-col gap-1">
-          <h1 class="text-moon-24 font-semibold">{{ t("links.title") }}</h1>
-          <p class="text-moon-12 text-trunks">{{ t("links.subtitle") }}</p>
+          <h1 class="text-moon-20 font-semibold">{{ t("links.title") }}</h1>
+          <p class="text-moon-12 text-muted">{{ t("links.subtitle") }}</p>
         </div>
       </div>
 
@@ -59,17 +58,18 @@ watch(range, load, { immediate: true });
     </div>
 
     <div class="mx-auto flex max-w-6xl w-full flex-col gap-4 sm:gap-6">
-      <UICard.Root v-if="failed" class="min-w-0 rounded-moon-s-md bg-gohan shadow-moon-sm">
-        <UICard.Body>
-          <p class="text-moon-14" data-testid="stats-failed">{{ t("stats.failed") }}</p>
+      <UICard.Root v-if="failed" class="min-w-0">
+        <UICard.Body class="p-4!">
+          <p class="text-moon-14 text-muted" data-testid="stats-failed">{{ t("stats.failed") }}</p>
         </UICard.Body>
       </UICard.Root>
 
       <template v-else-if="loading">
-        <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          <UISkeleton v-for="index of 4" :key="index" class="h-20 rounded-moon-s-md" />
+        <div class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
+          <UISkeleton v-for="index of 3" :key="index" class="h-24" />
+          <UISkeleton class="col-span-2 h-24" />
         </div>
-        <UISkeleton class="h-48 rounded-moon-s-md" />
+        <UISkeleton class="h-48" />
       </template>
 
       <template v-else-if="stats">
