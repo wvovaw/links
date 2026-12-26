@@ -324,11 +324,11 @@ export default definePreset((_options?: PresetMoonOptions) => {
           "pulse2": "1.5s",
           "error": ".82s",
           // Collapsible
-          "collapsible-down": "0.2s",
-          "collapsible-up": "0.2s",
+          "collapsible-down": "150ms",
+          "collapsible-up": "150ms",
           // Accordion
-          "accordion-down": "0.2s",
-          "accordion-up": "0.2s",
+          "accordion-down": "150ms",
+          "accordion-up": "150ms",
           // Toast
           "toast-hide": "150ms",
           "toast-slide-in-right": "150ms",

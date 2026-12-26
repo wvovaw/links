@@ -45,7 +45,7 @@ import PreviewFrame from "../PreviewFrame.vue";
         default-value="2"
         class="grid grid-flow-col max-w-sm border-(1 beerus) rounded-moon-s-sm bg-gohan shadow-moon-sm"
       >
-        <UITabsList variant="pill" class="cols-span-1 w-[80px] border-r-1 border-beerus rounded-r-none">
+        <UITabsList variant="pill" class="cols-span-1 w-[80px]">
           <UITabsTrigger value="1"> Tab 1 </UITabsTrigger>
           <UITabsTrigger value="2" disabled> Tab 2 </UITabsTrigger>
           <UITabsTrigger value="3"> Tab 3 </UITabsTrigger>

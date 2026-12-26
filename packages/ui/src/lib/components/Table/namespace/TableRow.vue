@@ -8,7 +8,7 @@ const props = defineProps<{
 
 <template>
   <tr
-    class="border-b border-beerus transition-colors hover:bg-heles data-[state=selected]:bg-heles"
+    class="border-b border-line transition-colors duration-150 hover:bg-field data-[state=selected]:bg-accent-soft motion-reduce:transition-none"
     :class="props.class"
   >
     <slot />

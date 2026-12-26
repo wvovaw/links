@@ -13,9 +13,9 @@ const delegatedProps = computed(() => {
 <template>
   <AccordionContent
     v-bind="delegatedProps"
-    class="bg-goku rounded-moon-s-sm rounded-t-none border-t border-beerus text-moon-14 text-bulma data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden"
+    class="overflow-hidden border-t border-line bg-surface font-mono text-moon-14 text-ink motion-safe:data-[state=closed]:animate-accordion-up motion-safe:data-[state=open]:animate-accordion-down"
   >
-    <div class="p-2" :class="props.class">
+    <div class="p-3" :class="props.class">
       <slot />
     </div>
   </AccordionContent>

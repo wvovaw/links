@@ -7,49 +7,42 @@ const sl = useSlots();
 const noChildren = !sl?.default; // checking if default slot is empty
 
 const toggleVariants = cva(
-  "z-0 overflow-hidden flex flex-row items-center justify-center text-moon-14 font-medium relative whitespace-nowrap select-none space-between cursor-pointer transition duration-200",
+  "z-0 relative flex select-none flex-row items-center justify-center overflow-hidden whitespace-nowrap rounded-none border font-mono text-moon-14 font-medium cursor-pointer transition-colors duration-150 focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent) motion-reduce:transition-none",
   {
     variants: {
-      variant: { default: "", ghost: "" },
+      variant: {
+        default: "border-line-strong bg-field text-ink",
+        ghost: "border-transparent bg-transparent text-muted",
+      },
       color: { piccolo: "", hit: "", roshi: "", chichi: "", krillin: "" },
       withStroke: { true: "", false: "" },
       iconOnly: { true: "", false: "" },
       iconPos: { left: "", right: "" },
       size: {
-        sm: "h-8 text-moon-14 rounded-moon-i-sm",
-        md: "h-10 text-moon-14 rounded-moon-i-sm ",
+        sm: "h-8 text-moon-14",
+        md: "h-10 text-moon-14",
       },
       disabled: { true: "opacity-60 cursor-not-allowed", false: "" },
     },
     compoundVariants: [
       /* Sizing and paddings for icon-only buttons */
-      { iconOnly: true, size: ["sm"], class: "h-8! w-8!" },
-      { iconOnly: true, size: ["md"], class: "h-10! w-10!" },
+      { iconOnly: true, size: ["sm"], class: "w-8!" },
+      { iconOnly: true, size: ["md"], class: "w-10!" },
       /* Sizing and paddings depending on icon pos */
       { iconOnly: false, iconPos: "left", size: ["sm"], class: "ps-2 pe-2 py-1 gap-1" },
       { iconOnly: false, iconPos: "right", size: ["sm"], class: "ps-2 pe-2 py-1 gap-1" },
       { iconOnly: false, iconPos: "left", size: ["md"], class: "ps-3 pe-3 py-2 gap-2" },
       { iconOnly: false, iconPos: "right", size: ["md"], class: "ps-3 pe-3 py-2 gap-2" },
 
-      /* default variant colors */
-      /* ghost variant colors */
-      { variant: "default", color: ["piccolo", "hit", "chichi", "krillin", "roshi"], class: "bg-goku text-bulma" },
-      { variant: "ghost", color: ["piccolo", "hit", "chichi", "krillin", "roshi"], class: "text-bulma" },
-
-      /* Pressed state */
-      { color: "piccolo", class: "data-[state=on]:(text-piccolo bg-jiren)" },
-      { color: "hit", class: "data-[state=on]:(text-hit bg-jira)" },
-      { color: "chichi", class: "data-[state=on]:(text-chichi bg-chichi-60)" },
-      { color: "krillin", class: "data-[state=on]:(text-krillin bg-krillin-60)" },
-      { color: "roshi", class: "data-[state=on]:(text-roshi bg-roshi-60)" },
-      { withStroke: true, class: "data-[state=on]:([box-shadow:_0_0_0_2px_inset])" },
+      /* Pressed state: legacy colors map to semantic roles */
+      { color: ["piccolo", "hit", "krillin"], class: "data-[state=on]:(border-accent bg-accent text-on-accent)" },
+      { color: "roshi", class: "data-[state=on]:(border-success bg-success text-on-accent)" },
+      { color: "chichi", class: "data-[state=on]:(border-danger bg-danger text-on-accent)" },
+      { withStroke: true, class: "data-[state=on]:(outline-solid outline-2 outline-offset--2 outline-current)" },
 
       /* Hover state */
-      { disabled: false, color: "piccolo", class: "data-[state=off]:(hover:(text-trunks bg-jiren))" },
-      { disabled: false, color: "hit", class: "data-[state=off]:(hover:(text-trunks bg-jira))" },
-      { disabled: false, color: "chichi", class: "data-[state=off]:(hover:(text-trunks bg-chichi-60))" },
-      { disabled: false, color: "krillin", class: "data-[state=off]:(hover:(text-trunks bg-krillin-60))" },
-      { disabled: false, color: "roshi", class: "data-[state=off]:(hover:(text-trunks bg-roshi-60))" },
+      { variant: "default", disabled: false, class: "data-[state=off]:hover:(border-ink bg-surface text-ink)" },
+      { variant: "ghost", disabled: false, class: "data-[state=off]:hover:(bg-field text-ink)" },
     ],
     defaultVariants: {
       variant: "default",
