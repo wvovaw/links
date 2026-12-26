@@ -4,13 +4,16 @@ import { toTypedSchema } from "@vee-validate/valibot";
 import { useForm } from "vee-validate";
 
 import { useAuth } from "../../model";
-import { signInSchema } from "../../model/schema";
+import { createSignInSchema } from "../../model/schema";
 
+const { t } = useI18n();
 const { push } = useRouter();
 const { toast } = useToast();
 const { login } = useAuth();
 
-const { handleSubmit, isSubmitting } = useForm({ validationSchema: toTypedSchema(signInSchema) });
+const { handleSubmit, isSubmitting } = useForm({
+  validationSchema: computed(() => toTypedSchema(createSignInSchema(t))),
+});
 
 const onSubmit = handleSubmit(async (data) => {
   try {
@@ -32,7 +35,7 @@ const { start: setSignInError } = useTimeoutFn(() => {
 
 function showError(message: string) {
   toast({
-    title: "Sign In Error",
+    title: t("auth.signIn.errorTitle"),
     content: message,
     variant: "error",
   });
@@ -42,13 +45,14 @@ function showError(message: string) {
 </script>
 
 <template>
-  <form class="w-full space-y-3" @submit.prevent="onSubmit">
+  <form class="flex w-full flex-col gap-4" @submit.prevent="onSubmit">
     <UIForm.Field v-slot="{ componentField, errorMessage }" name="email">
       <UIForm.Item>
-        <UIForm.Label>Email</UIForm.Label>
+        <UIForm.Label>{{ t("auth.fields.email") }}</UIForm.Label>
         <UIForm.Control>
           <UIInput
             type="email"
+            autocomplete="email"
             v-bind="componentField"
             :error="!!errorMessage"
             :error-message="errorMessage"
@@ -60,10 +64,11 @@ function showError(message: string) {
     </UIForm.Field>
     <UIForm.Field v-slot="{ componentField, errorMessage }" name="password">
       <UIForm.Item>
-        <UIForm.Label>Password</UIForm.Label>
+        <UIForm.Label>{{ t("auth.fields.password") }}</UIForm.Label>
         <UIForm.Control>
           <UIInput
             type="password"
+            autocomplete="current-password"
             v-bind="componentField"
             :error="!!errorMessage"
             :error-message="errorMessage"
@@ -75,12 +80,14 @@ function showError(message: string) {
     </UIForm.Field>
     <UIButton
       type="submit"
+      size="lg"
       full-width
+      class="mt-1"
       :loading="isSubmitting"
       :disabled="isSubmitting"
       :animation="signInError ? 'error' : null"
     >
-      Sign In
+      {{ t("auth.signIn.submit") }}
     </UIButton>
   </form>
 </template>

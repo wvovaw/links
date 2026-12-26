@@ -1,10 +1,52 @@
 import { BLOCK_NAMES } from "@links/blocks";
 import { describe, expect, it } from "vitest";
+import { AUTH_VALIDATION_KEYS } from "~features/auth/model/schema";
+import { PROFILE_SETTINGS_VALIDATION_KEYS } from "~features/user/model/schema";
 
 import enUS from "./en-US";
 import ruRU from "./ru-RU";
 
 /** Russian must carry English's keys, not a subset: a missing one falls back silently to English. */
+describe("the auth screens", () => {
+  it("have the same keys in both locales", async () => {
+    const authKeys = async (load: typeof enUS, name: string) =>
+      Object.keys((await load(name)) as Record<string, string>)
+        .filter((key) => key.startsWith("auth."))
+        .toSorted();
+
+    expect(await authKeys(ruRU, "ru-RU")).toEqual(await authKeys(enUS, "en-US"));
+  });
+
+  it.each([
+    ["en-US", enUS],
+    ["ru-RU", ruRU],
+  ])("carry a non-empty message for every validation key in %s", async (locale, load) => {
+    const messages = (await load(locale)) as Record<string, string>;
+
+    for (const key of AUTH_VALIDATION_KEYS) expect(messages[key]).toBeTruthy();
+  });
+});
+
+describe("the account screens", () => {
+  it("have the same keys in both locales", async () => {
+    const accountKeys = async (load: typeof enUS, name: string) =>
+      Object.keys((await load(name)) as Record<string, string>)
+        .filter((key) => key.startsWith("account."))
+        .toSorted();
+
+    expect(await accountKeys(ruRU, "ru-RU")).toEqual(await accountKeys(enUS, "en-US"));
+  });
+
+  it.each([
+    ["en-US", enUS],
+    ["ru-RU", ruRU],
+  ])("carry a non-empty message for every profile validation key in %s", async (locale, load) => {
+    const messages = (await load(locale)) as Record<string, string>;
+
+    for (const key of PROFILE_SETTINGS_VALIDATION_KEYS) expect(messages[key]).toBeTruthy();
+  });
+});
+
 describe("the constructor inspector", () => {
   it("has the same keys in both locales", async () => {
     const constructorKeys = async (load: typeof enUS, name: string) =>

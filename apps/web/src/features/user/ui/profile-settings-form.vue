@@ -6,9 +6,10 @@ import { SessionModel } from "~entities/session";
 import { ProfileApi } from "~shared/api/backend";
 import { useConfirmation } from "~shared/ui/confirmation-dialog";
 
-import { profileSettingsSchema } from "../model/schema";
+import { createProfileSettingsSchema } from "../model/schema";
 import AvatarUpload from "./avatar-upload.vue";
 
+const { t } = useI18n();
 const { toast } = useToast();
 
 const sessionStore = SessionModel.useSessionStore();
@@ -33,7 +34,7 @@ const {
   isFieldDirty,
   meta,
 } = useForm({
-  validationSchema: toTypedSchema(profileSettingsSchema),
+  validationSchema: computed(() => toTypedSchema(createProfileSettingsSchema(t))),
   initialValues: initForm(),
 });
 const isFormValidAndDirty = computed(() => meta.value.valid && meta.value.dirty);
@@ -49,8 +50,8 @@ const submitForm = handleSubmit(async (values) => {
     }
 
     toast({
-      title: "Success",
-      content: "Profile settings updated successfully",
+      title: t("account.profile.savedTitle"),
+      content: t("account.profile.savedContent"),
       variant: "success",
     });
     await refreshUserData();
@@ -70,7 +71,7 @@ sessionStore.$subscribe(() => {
 
 function showError(message: string) {
   toast({
-    title: "Error updating profile settings",
+    title: t("account.profile.errorTitle"),
     content: message,
     variant: "error",
   });
@@ -81,9 +82,9 @@ onBeforeRouteLeave(async () => {
     const { createConfirmation } = useConfirmation();
 
     const confirmation = createConfirmation({
-      title: "Changes will be lost",
-      subtitle: "You have unsaved changes",
-      content: "Do you want to leave this page? Unsaved changes won't be saved!",
+      title: t("account.profile.leaveTitle"),
+      subtitle: t("account.profile.leaveSubtitle"),
+      content: t("account.profile.leaveContent"),
     });
 
     const { isCanceled } = await confirmation();
@@ -97,16 +98,17 @@ onBeforeRouteLeave(async () => {
 
 <template>
   <UICard.Root>
-    <UICard.Header>
-      <UICard.Title>Profile settings</UICard.Title>
-    </UICard.Header>
-    <UICard.Body>
+    <div class="flex items-center gap-2 border-b border-line p-5">
+      <span class="h-2 w-2 shrink-0 bg-accent" aria-hidden="true" />
+      <h2 class="text-moon-18 font-semibold">{{ t("account.profile.title") }}</h2>
+    </div>
+    <div class="p-5">
       <form>
-        <section class="flex flex-col-reverse gap-4 sm:flex-row sm:gap-8">
-          <div class="flex-1">
+        <section class="flex flex-col-reverse gap-6 sm:flex-row sm:gap-8">
+          <div class="flex flex-1 flex-col gap-4">
             <UIForm.Field v-slot="{ componentField }" name="username">
               <UIForm.Item>
-                <UIForm.Label>Username</UIForm.Label>
+                <UIForm.Label>{{ t("account.profile.username") }}</UIForm.Label>
                 <UIForm.Control>
                   <UIInput v-bind="componentField" full-width />
                 </UIForm.Control>
@@ -115,11 +117,13 @@ onBeforeRouteLeave(async () => {
             </UIForm.Field>
             <UIForm.Field v-slot="{ componentField }" name="email">
               <UIForm.Item>
-                <UIForm.Label class="flex items-center gap-2">
-                  Email
-                  <UITag v-if="!user?.emailVerification" variant="outline" color="krillin" size="xs">
-                    Unconfirmed
-                  </UITag>
+                <UIForm.Label>
+                  <span class="inline-flex items-center gap-2">
+                    {{ t("account.profile.email") }}
+                    <UITag v-if="!user?.emailVerification" variant="outline" color="krillin" size="xs">
+                      {{ t("account.profile.emailUnconfirmed") }}
+                    </UITag>
+                  </span>
                 </UIForm.Label>
                 <UIForm.Control>
                   <UIInput type="email" v-bind="componentField" full-width disabled />
@@ -128,10 +132,10 @@ onBeforeRouteLeave(async () => {
               </UIForm.Item>
             </UIForm.Field>
           </div>
-          <div class="flex flex-col place-content-center items-center sm:min-w-48">
+          <div class="flex flex-col sm:w-48 sm:shrink-0">
             <UIForm.Field v-slot="{ componentField }" name="avatar">
               <UIForm.Item>
-                <UIForm.Label> Avatar image </UIForm.Label>
+                <UIForm.Label>{{ t("account.profile.avatar") }}</UIForm.Label>
                 <UIForm.Control>
                   <AvatarUpload v-bind="componentField" :src="remoteAvatarUrl" />
                 </UIForm.Control>
@@ -141,12 +145,12 @@ onBeforeRouteLeave(async () => {
           </div>
         </section>
       </form>
-    </UICard.Body>
-    <UICard.Footer class="flex gap-2">
+    </div>
+    <div class="flex flex-wrap items-center gap-2 border-t border-line bg-field px-5 py-4">
       <UIButton :disabled="!isFormValidAndDirty || isSubmitting" :loading="isSubmitting" @click="submitForm">
-        Save
+        {{ t("account.profile.save") }}
       </UIButton>
-      <UIButton variant="ghost" @click="resetForm"> Reset </UIButton>
-    </UICard.Footer>
+      <UIButton variant="outline" @click="resetForm">{{ t("account.profile.reset") }}</UIButton>
+    </div>
   </UICard.Root>
 </template>

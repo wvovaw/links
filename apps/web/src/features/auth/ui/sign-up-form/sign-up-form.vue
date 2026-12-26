@@ -4,13 +4,17 @@ import { toTypedSchema } from "@vee-validate/valibot";
 import { useForm } from "vee-validate";
 
 import { useAuth } from "../../model";
-import { signUpSchema } from "../../model/schema";
+import { createSignUpSchema } from "../../model/schema";
 
+const { t } = useI18n();
 const { push } = useRouter();
 const { toast } = useToast();
 const { login, register } = useAuth();
 
-const { handleSubmit, isSubmitting } = useForm({ validationSchema: toTypedSchema(signUpSchema) });
+const { handleSubmit, isSubmitting } = useForm({
+  validationSchema: computed(() => toTypedSchema(createSignUpSchema(t))),
+});
+
 const onSubmit = handleSubmit(async (data) => {
   try {
     const email = data.email;
@@ -33,22 +37,24 @@ const { start: setSignUpError } = useTimeoutFn(() => {
 
 function showError(message: string) {
   toast({
-    title: "Sign Up Error",
+    title: t("auth.signUp.errorTitle"),
     content: message,
     variant: "error",
   });
+  signUpError.value = true;
   setSignUpError();
 }
 </script>
 
 <template>
-  <form class="w-full space-y-3" @submit.prevent="onSubmit">
+  <form class="flex w-full flex-col gap-4" @submit.prevent="onSubmit">
     <UIForm.Field v-slot="{ componentField, errorMessage }" name="email">
       <UIForm.Item>
-        <UIForm.Label>Email</UIForm.Label>
+        <UIForm.Label>{{ t("auth.fields.email") }}</UIForm.Label>
         <UIForm.Control>
           <UIInput
             type="email"
+            autocomplete="email"
             v-bind="componentField"
             :error="!!errorMessage"
             :error-message="errorMessage"
@@ -60,10 +66,11 @@ function showError(message: string) {
     </UIForm.Field>
     <UIForm.Field v-slot="{ componentField, errorMessage }" name="username">
       <UIForm.Item>
-        <UIForm.Label>Username</UIForm.Label>
+        <UIForm.Label>{{ t("auth.fields.username") }}</UIForm.Label>
         <UIForm.Control>
           <UIInput
             type="text"
+            autocomplete="username"
             v-bind="componentField"
             :error="!!errorMessage"
             :error-message="errorMessage"
@@ -75,10 +82,11 @@ function showError(message: string) {
     </UIForm.Field>
     <UIForm.Field v-slot="{ componentField, errorMessage }" name="password">
       <UIForm.Item>
-        <UIForm.Label>Password</UIForm.Label>
+        <UIForm.Label>{{ t("auth.fields.password") }}</UIForm.Label>
         <UIForm.Control>
           <UIInput
             type="password"
+            autocomplete="new-password"
             v-bind="componentField"
             :error="!!errorMessage"
             :error-message="errorMessage"
@@ -90,10 +98,11 @@ function showError(message: string) {
     </UIForm.Field>
     <UIForm.Field v-slot="{ componentField, errorMessage }" name="confirmPassword">
       <UIForm.Item>
-        <UIForm.Label>Repeat password</UIForm.Label>
+        <UIForm.Label>{{ t("auth.fields.repeatPassword") }}</UIForm.Label>
         <UIForm.Control>
           <UIInput
             type="password"
+            autocomplete="new-password"
             v-bind="componentField"
             :error="!!errorMessage"
             :error-message="errorMessage"
@@ -105,12 +114,14 @@ function showError(message: string) {
     </UIForm.Field>
     <UIButton
       type="submit"
+      size="lg"
       full-width
+      class="mt-1"
       :loading="isSubmitting"
       :disabled="isSubmitting"
       :animation="signUpError ? 'error' : null"
     >
-      Submit
+      {{ t("auth.signUp.submit") }}
     </UIButton>
   </form>
 </template>
