@@ -12,7 +12,7 @@ const forwardedProps = useForwardProps(delegatedProps);
 </script>
 
 <template>
-  <DialogDescription v-bind="forwardedProps" class="text-moon-14 text-trunks" :class="props.class">
+  <DialogDescription v-bind="forwardedProps" class="text-moon-12 text-muted" :class="props.class">
     <slot />
   </DialogDescription>
 </template>

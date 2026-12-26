@@ -11,7 +11,7 @@ const delegatedProps = computed(() => {
 </script>
 
 <template>
-  <ToastDescription v-bind="delegatedProps" class="text-moon-14 text-trunks" :class="props.class">
+  <ToastDescription v-bind="delegatedProps" class="text-moon-14 text-muted" :class="props.class">
     <slot />
   </ToastDescription>
 </template>

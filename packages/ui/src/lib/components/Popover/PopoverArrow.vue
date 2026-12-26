@@ -6,5 +6,5 @@ const forwarded = useForwardProps(props);
 </script>
 
 <template>
-  <PopoverArrow v-bind="forwarded" class="fill-goku" />
+  <PopoverArrow v-bind="forwarded" class="fill-surface stroke-line-strong" />
 </template>

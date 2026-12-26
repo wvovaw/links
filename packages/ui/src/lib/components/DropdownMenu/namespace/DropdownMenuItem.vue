@@ -19,7 +19,7 @@ const forwardedProps = useForwardProps(delegatedProps);
 
 <template>
   <DropdownMenuItem v-bind="forwardedProps" :class="[inset && 'pl-8', props.class]" as-child>
-    <MenuItem class="data-[state=open]:bg-heles data-[disabled]:(hover:bg-transparent cursor-not-allowed)">
+    <MenuItem class="data-[state=open]:bg-accent-soft data-[disabled]:(hover:bg-transparent cursor-not-allowed)">
       <slot />
     </MenuItem>
   </DropdownMenuItem>

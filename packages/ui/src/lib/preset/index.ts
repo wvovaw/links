@@ -42,6 +42,9 @@ export default definePreset((_options?: PresetMoonOptions) => {
         "danger": {
           DEFAULT: "var(--danger)",
         },
+        "overlay": {
+          DEFAULT: "var(--overlay)",
+        },
         "piccolo": {
           DEFAULT: "var(--piccolo)",
         },
@@ -327,11 +330,11 @@ export default definePreset((_options?: PresetMoonOptions) => {
           "accordion-down": "0.2s",
           "accordion-up": "0.2s",
           // Toast
-          "toast-hide": "250ms",
-          "toast-slide-in-right": "250ms",
-          "toast-slide-in-left": "250ms",
-          "toast-slide-in-down": "250ms",
-          "toast-slide-in-up": "250ms",
+          "toast-hide": "150ms",
+          "toast-slide-in-right": "150ms",
+          "toast-slide-in-left": "150ms",
+          "toast-slide-in-down": "150ms",
+          "toast-slide-in-up": "150ms",
           "toast-swipe-out": "100ms",
         },
         counts: {

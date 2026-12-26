@@ -19,7 +19,7 @@ const delegatedProps = computed(() => {
 <template>
   <ToastClose v-bind="delegatedProps" as-child>
     <UIButton
-      class="absolute! rounded-full! right-3 top-3 opacity-0 group-hover:opacity-100 transition-opacity! duration-300 ease-in"
+      class="absolute! right-3 top-3 rounded-none opacity-0 transition-opacity! duration-150 ease-in group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none!"
       :class="props.class"
       icon="i-lucide:x"
       variant="ghost"

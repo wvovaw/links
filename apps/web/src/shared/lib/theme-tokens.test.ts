@@ -44,6 +44,7 @@ const semantic = {
   "field-bg": ["#f8f7f3", "#0d0d0d"],
   "success": ["#1b7a4b", "#3dd68c"],
   "danger": ["#d63218", "#ff4b2b"],
+  "overlay": ["rgba(0, 0, 0, 0.48)", "rgba(0, 0, 0, 0.68)"],
 } as const;
 const legacy =
   "piccolo jiren hit jira beerus gohan goten goku bulma trunks popo heles zeno progress krillin chichi roshi dodoria cell raditz whis frieza nappa".split(
@@ -98,6 +99,7 @@ describe("console UnoCSS preset", () => {
       "field": "var(--field-bg)",
       "success": "var(--success)",
       "danger": "var(--danger)",
+      "overlay": "var(--overlay)",
     };
     for (const [name, value] of Object.entries(expected)) {
       expect(theme.colors[name]?.DEFAULT, name).toBe(value);

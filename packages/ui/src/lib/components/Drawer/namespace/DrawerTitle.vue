@@ -15,7 +15,7 @@ const delegatedProps = computed(() => {
 <template>
   <DrawerTitle
     v-bind="delegatedProps"
-    class="text-moon-24 font-semibold leading-none tracking-tight"
+    class="font-mono text-moon-18 font-semibold leading-tight tracking-tight text-ink"
     :class="props.class"
   >
     <slot />
