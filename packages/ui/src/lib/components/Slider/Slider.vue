@@ -11,42 +11,34 @@ const variants = {
 };
 
 const rootVariants = cva("relative h-fit flex w-full touch-none select-none items-center", { variants });
-const trackVariants = cva("relative w-full grow overflow-hidden rounded-full", {
+const trackVariants = cva("relative w-full grow overflow-hidden rounded-none bg-line", {
   variants,
   compoundVariants: [
-    { color: "piccolo", class: "bg-jiren" },
-    { color: "hit", class: "bg-jira" },
-    { color: "chichi", class: "bg-chichi-60" },
-    { color: "krillin", class: "bg-krillin-60" },
-    { color: "roshi", class: "bg-roshi-60" },
     { size: "sm", class: "h-1.5" },
     { size: "md", class: "h-2" },
     { size: "lg", class: "h-3" },
   ],
 });
-const rangeVariants = cva("absolute h-full", {
+const rangeVariants = cva("absolute h-full bg-accent", {
   variants,
   compoundVariants: [
-    { color: "piccolo", class: "bg-piccolo" },
-    { color: "hit", class: "bg-hit" },
-    { color: "chichi", class: "bg-chichi" },
-    { color: "krillin", class: "bg-krillin" },
-    { color: "roshi", class: "bg-roshi" },
+    { color: "chichi", class: "bg-danger" },
+    { color: "roshi", class: "bg-success" },
   ],
 });
 const thumbVariants = cva(
-  "absolute border-box cursor-grab block rounded-full shadow-(moon-lg popo) focus:outline-none focus-visible:outline-none",
+  "absolute border-box cursor-grab block rounded-none border-2 bg-surface focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent) motion-reduce:transition-none",
   {
     variants,
     compoundVariants: [
-      { color: "piccolo", class: "border-piccolo bg-goten focus:(ring-jiren bg-piccolo)" },
-      { color: "hit", class: "border-hit bg-goten focus:(ring-jira bg-hit)" },
-      { color: "chichi", class: "border-chichi bg-goten focus:(ring-chichi-60 bg-chichi)" },
-      { color: "krillin", class: "border-krillin bg-goten focus:(ring-krillin-60 bg-krillin)" },
-      { color: "roshi", class: "border-roshi bg-goten focus:(ring-roshi-60 bg-roshi)" },
-      { size: "sm", class: "h-3 w-3 border-4 focus:(ring-3)" },
-      { size: "md", class: "h-4 w-4 border-5 focus:(ring-4)" },
-      { size: "lg", class: "h-5 w-5 border-6 focus:(ring-4)" },
+      { color: "piccolo", class: "border-accent" },
+      { color: "hit", class: "border-accent" },
+      { color: "chichi", class: "border-danger" },
+      { color: "krillin", class: "border-accent" },
+      { color: "roshi", class: "border-success" },
+      { size: "sm", class: "h-3 w-3" },
+      { size: "md", class: "h-4 w-4" },
+      { size: "lg", class: "h-5 w-5" },
     ],
   },
 );
@@ -80,7 +72,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 const active = ref(false);
 const transitionClass = computed(() => {
   if (active.value) return "";
-  else return "transition-all duration-400 ease-out";
+  else return "transition-all duration-400 ease-out motion-reduce:transition-none";
 });
 </script>
 

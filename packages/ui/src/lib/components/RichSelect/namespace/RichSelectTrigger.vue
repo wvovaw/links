@@ -4,17 +4,16 @@ import { SelectIcon, SelectTrigger, type SelectTriggerProps, useForwardProps } f
 import { type HTMLAttributes, computed } from "vue";
 
 const selectTriggerVariants = cva(
-  "select-none relative flex items-center justify-between gap-2 w-full bg-goku border border-beerus transition-shadow duration-200 focus:outline-none",
+  "select-none relative flex items-center justify-between gap-2 w-full bg-field text-ink font-mono border border-line-strong rounded-none transition-[border-color,box-shadow] duration-150 focus:outline-none motion-reduce:transition-none",
   {
     variants: {
       color: { piccolo: "rs-piccolo", hit: "rs-hit" },
       size: {
-        sm: "h-8 py-1 px-2 rounded-moon-i-xs",
-        md: "h-10 py-2 px-3 rounded-moon-i-sm",
-        lg: "h-12 p-3 rounded-moon-i-sm",
+        sm: "h-8 py-1 px-2 text-moon-14",
+        md: "h-10 py-2 px-3 text-moon-14",
+        lg: "h-12 p-3 text-moon-16",
       },
       disabled: { true: "", false: "" },
-      error: { true: "", false: "" },
     },
     compoundVariants: [],
     defaultVariants: {
@@ -26,9 +25,9 @@ const selectTriggerVariants = cva(
 const arrowVariants = cva("i-lucide:chevron-down", {
   variants: {
     size: {
-      sm: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-trunks flex-shrink-0 transition-transform text-moon-16",
-      md: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-trunks flex-shrink-0 transition-transform text-moon-16",
-      lg: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-trunks flex-shrink-0 transition-transform text-moon-16",
+      sm: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-muted flex-shrink-0 transition-transform text-moon-16",
+      md: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-muted flex-shrink-0 transition-transform text-moon-16",
+      lg: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-muted flex-shrink-0 transition-transform text-moon-16",
     },
   },
   defaultVariants: {
@@ -74,25 +73,33 @@ const forwardedProps = useForwardProps(delegatedProps);
 </template>
 
 <style scoped>
-.trigger:hover {
-  box-shadow:
-    inset 0 0 0 var(--border-i-width) var(--trunks),
-    inset 0 0 0 var(--border-i-width) var(--beerus);
+.trigger:hover:where(:not(:disabled, :focus, [data-state="open"])) {
+  border-color: var(--ink);
 }
+/* Focus and open: legacy piccolo/hit both resolve to the accent ring */
 .rs-piccolo:focus,
 .rs-piccolo:focus-visible,
-.rs-piccolo[data-state="open"] {
-  outline: none;
-  box-shadow: 0 0 0 var(--border-i-width) var(--piccolo) inset;
-}
+.rs-piccolo[data-state="open"],
 .rs-hit:focus,
 .rs-hit:focus-visible,
-.rs-hit[data-state="open"] {
+.rs-hit[data-state="open"],
+.trigger:focus,
+.trigger:focus-visible,
+.trigger[data-state="open"] {
   outline: none;
-  box-shadow: 0 0 0 var(--border-i-width) var(--hit) inset;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 .trigger:disabled {
   opacity: var(--opacity-moon);
+  background: var(--canvas);
   cursor: not-allowed;
+}
+/* Error state (kept after focus so it wins) */
+.trigger[aria-invalid="true"],
+.trigger[aria-invalid="true"]:focus,
+.trigger[aria-invalid="true"]:focus-visible {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
 }
 </style>

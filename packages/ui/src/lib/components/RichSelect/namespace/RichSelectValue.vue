@@ -5,7 +5,7 @@ const props = defineProps<SelectValueProps>();
 </script>
 
 <template>
-  <SelectValue v-bind="props">
+  <SelectValue v-bind="props" class="text-ink data-[placeholder]:text-muted">
     <slot />
   </SelectValue>
 </template>

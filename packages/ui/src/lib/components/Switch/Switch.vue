@@ -3,36 +3,28 @@ import { type VariantProps, cva } from "cva";
 import { SwitchRoot, type SwitchRootEmits, type SwitchRootProps, SwitchThumb, useForwardPropsEmits } from "reka-ui";
 import { type HTMLAttributes, computed } from "vue";
 
-const switchRootVariants = cva("block cursor-pointer rounded-full transition", {
-  variants: {
-    color: {
-      piccolo: "moon-checked:bg-piccolo",
-      hit: "moon-checked:bg-hit",
-      chichi: "moon-checked:bg-chichi",
-      krillin: "moon-checked:bg-krillin",
-      roshi: "moon-checked:bg-roshi",
+const switchRootVariants = cva(
+  "block cursor-pointer rounded-none bg-field ring-1 ring-inset ring-line-strong transition-colors duration-150 focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent) motion-reduce:transition-none disabled:(opacity-60 cursor-not-allowed)",
+  {
+    variants: {
+      color: {
+        piccolo: "data-[state=checked]:bg-accent data-[state=checked]:ring-accent",
+        hit: "data-[state=checked]:bg-accent data-[state=checked]:ring-accent",
+        chichi: "data-[state=checked]:bg-danger data-[state=checked]:ring-danger",
+        krillin: "data-[state=checked]:bg-accent data-[state=checked]:ring-accent",
+        roshi: "data-[state=checked]:bg-success data-[state=checked]:ring-success",
+      },
+      size: { xs: "w-7 h-4 p-0.5", sm: "w-11 h-6 p-1", md: "w-[3.75rem] h-8 p-1" },
     },
-    size: { xs: "w-7 h-4 p-0.5", sm: "w-11 h-6 p-1", md: "w-[3.75rem] h-8 p-1" },
-  },
-  compoundVariants: [
-    {
-      color: ["piccolo", "hit", "krillin", "roshi", "chichi"],
-      class: "bg-beerus",
+    defaultVariants: {
+      color: "piccolo",
+      size: "md",
     },
-    { color: "piccolo", class: "data-[state=checked]:bg-piccolo" },
-    { color: "hit", class: "data-[state=checked]:bg-hit" },
-    { color: "krillin", class: "data-[state=checked]:bg-krillin" },
-    { color: "roshi", class: "data-[state=checked]:bg-roshi" },
-    { color: "chichi", class: "data-[state=checked]:bg-chichi" },
-  ],
-  defaultVariants: {
-    color: "piccolo",
-    size: "md",
   },
-});
+);
 type SwitchRootVariants = VariantProps<typeof switchRootVariants>;
 const switchThumbVariants = cva(
-  "absolute top-1/2 -translate-y-1/2 shadow-moon-sm pointer-events-none rounded-full bg-goten transition-all start-0",
+  "absolute top-1/2 -translate-y-1/2 pointer-events-none rounded-none bg-ink data-[state=checked]:bg-on-accent transition-all motion-reduce:transition-none start-0",
   {
     variants: {
       size: { xs: "w-3 h-3", sm: "w-4 h-4", md: "w-6 h-6" },

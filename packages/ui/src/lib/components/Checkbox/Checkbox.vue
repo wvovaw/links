@@ -7,18 +7,18 @@ import { CheckboxIndicator, CheckboxRoot, useForwardPropsEmits } from "reka-ui";
 import { computed } from "vue";
 
 const checkboxRootVariants = cva(
-  "shrink-0 border border-trunks ring-offset-2 ring-offset-goku focus:outline-none focus-visible:ring-2 ring-bulma",
+  "shrink-0 border border-line-strong bg-field rounded-none ring-offset-2 ring-offset-canvas transition-[border-color,box-shadow] duration-150 focus:outline-none focus-visible:(ring-2 ring-accent) motion-reduce:transition-none",
   {
     variants: {
       color: {
-        default: "data-[state=checked]:(shadow-none text-goku bg-bulma border-bulma)",
-        piccolo: "data-[state=checked]:(shadow-none text-goku bg-piccolo border-piccolo)",
-        hit: "data-[state=checked]:(shadow-none text-goku bg-hit border-hit)",
-        roshi: "data-[state=checked]:(shadow-none text-goku bg-roshi border-roshi)",
-        chichi: "data-[state=checked]:(shadow-none text-goku bg-chichi border-chichi)",
-        krillin: "data-[state=checked]:(shadow-none text-goku bg-krillin border-krillin)",
+        default: "data-[state=checked]:(shadow-none text-on-accent bg-accent border-accent)",
+        piccolo: "data-[state=checked]:(shadow-none text-on-accent bg-accent border-accent)",
+        hit: "data-[state=checked]:(shadow-none text-on-accent bg-accent border-accent)",
+        roshi: "data-[state=checked]:(shadow-none text-on-accent bg-success border-success)",
+        chichi: "data-[state=checked]:(shadow-none text-on-accent bg-danger border-danger)",
+        krillin: "data-[state=checked]:(shadow-none text-on-accent bg-accent border-accent)",
       },
-      size: { sm: "h-4 w-4 rounded-moon-i-xs", md: "h-6 w-6 rounded-moon-i-sm" },
+      size: { sm: "h-4 w-4", md: "h-6 w-6" },
       disabled: { true: "opacity-60 cursor-not-allowed", false: "" },
     },
     defaultVariants: {

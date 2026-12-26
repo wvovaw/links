@@ -36,7 +36,7 @@ const tagSize = tagsInputConf?.size === "sm" ? "xs" : "sm";
       :variant="props.variant ? props.variant : 'fill'"
       :color="props.color ? props.color : 'default'"
       :icon-left="props.iconLeft"
-      class="data-[state=active]:(ring-2 ring-heles ring-offset-2 ring-offset-heles scale-105 transition-transform duration-200 ease-in-out)"
+      class="data-[state=active]:(ring-2 ring-accent ring-offset-2 ring-offset-surface scale-105 transition-transform duration-200 ease-in-out) motion-reduce:data-[state=active]:(scale-100 transition-none)"
     >
       <TagsInputItemText as-child>
         {{ props.value }}
