@@ -3,11 +3,11 @@ import { type VariantProps, cva } from "cva";
 import { Label, type LabelProps } from "reka-ui";
 import { type HTMLAttributes, type LabelHTMLAttributes, computed } from "vue";
 
-const labelVariants = cva("w-full block text-bulma pb-2", {
+const labelVariants = cva("w-full block font-mono font-medium text-muted pb-2", {
   variants: {
     size: {
-      sm: "text-moon-14",
-      md: "text-moon-16",
+      sm: "text-moon-12",
+      md: "text-moon-14",
       lg: "text-moon-16",
     },
     disabled: { true: "opacity-60 cursor-not-allowed", false: "" },

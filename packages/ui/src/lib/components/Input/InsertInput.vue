@@ -4,12 +4,12 @@ import { type VariantProps, cva } from "cva";
 import { useId } from "reka-ui";
 import { type HTMLAttributes, type InputTypeHTMLAttribute, onMounted, onUpdated, ref, watch } from "vue";
 
-const insertInputVariants = cva("h-[3.5rem] leading-[3.5rem] rounded-moon-i-sm input-dt-shared pt-[1.25rem]", {
+const insertInputVariants = cva("h-[3.5rem] leading-[3.5rem] pt-[1.25rem]", {
   variants: {
     color: { piccolo: "i-piccolo", hit: "i-hit" },
-    fullWidth: { true: "w-full max-w-full ", false: "" },
+    fullWidth: { true: "w-full max-w-full", false: "" },
     disabled: { true: "", false: "" },
-    error: { true: "", false: "" },
+    error: { true: "input-error", false: "" },
   },
   compoundVariants: [],
   defaultVariants: {
@@ -93,7 +93,7 @@ const id = useId();
 </script>
 
 <template>
-  <div class="relative rounded-moon-i-sm bg-goku" :class="{ 'w-full': fullWidth }">
+  <div class="relative" :class="{ 'w-full': fullWidth }">
     <input
       v-bind="$attrs"
       :id="id"
@@ -105,9 +105,11 @@ const id = useId();
       :readonly="readOnly"
       :type="type"
     />
-    <label :for="id" class="absolute text-moon-12 text-trunks top-3 start-4 z-[1] cursor-inherit transition-all">{{
-      label
-    }}</label>
+    <label
+      :for="id"
+      class="absolute text-moon-12 font-mono text-muted top-3 start-4 z-[1] cursor-inherit transition-all"
+      >{{ label }}</label
+    >
   </div>
 </template>
 

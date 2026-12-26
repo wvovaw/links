@@ -9,7 +9,7 @@ const { name, formMessageId } = useFormField();
 </script>
 
 <template>
-  <UIInputHint class="text-chichi!">
+  <UIInputHint error role="alert">
     <ErrorMessage :id="formMessageId" :name="toValue(name)" />
   </UIInputHint>
 </template>
