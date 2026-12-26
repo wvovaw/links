@@ -1,31 +1,36 @@
 <script setup lang="ts">
-import { UIButton, UICard } from "@links/ui";
+import { UICard } from "@links/ui";
 import { SignUpForm } from "~features/auth";
+
+const { t } = useI18n();
 </script>
 
 <template>
-  <div class="container w-100vw flex flex-col place-self-center items-center gap-10 px-4 py-6 md:flex-row">
-    <div class="flex-auto max-md:text-center">
-      <h2 class="text-moon-32 font-bold lg:text-moon-48">
-        This is the
-        <span class="from-hit to-piccolo bg-gradient-to-r bg-clip-text text-transparent font-extrabold">Links</span>
-      </h2>
-      <p class="mt-6 text-moon-16">Create a personal account to get a full access.</p>
-    </div>
-    <div class="lg:min-w-md sm:min-w-sm">
+  <main class="flex flex-1 items-center justify-center px-4 py-10 sm:py-16">
+    <div class="w-full max-w-sm">
       <UICard.Root>
-        <UICard.Header>
-          <UICard.Title>Sign Up</UICard.Title>
-        </UICard.Header>
-        <UICard.Body>
+        <div class="border-b border-line p-5">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 shrink-0 bg-accent" aria-hidden="true" />
+            <h1 class="text-moon-20 font-semibold">{{ t("auth.signUp.title") }}</h1>
+          </div>
+          <p class="mt-2 text-moon-12 text-muted">{{ t("auth.signUp.description") }}</p>
+        </div>
+        <div class="p-5">
           <SignUpForm />
-        </UICard.Body>
-        <UICard.Footer>
-          <UIButton variant="link" class="text-trunks" full-width as-child>
-            <NuxtLinkLocale to="sign-in"> Already have an account? Sign In </NuxtLinkLocale>
-          </UIButton>
-        </UICard.Footer>
+        </div>
+        <div class="border-t border-line bg-field px-5 py-4">
+          <p class="text-center text-moon-12 text-muted">
+            {{ t("auth.signUp.haveAccount") }}
+            <NuxtLinkLocale
+              to="sign-in"
+              class="font-medium text-accent underline-offset-4 outline-none hover:underline focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent)"
+            >
+              {{ t("auth.signUp.signIn") }}
+            </NuxtLinkLocale>
+          </p>
+        </div>
       </UICard.Root>
     </div>
-  </div>
+  </main>
 </template>

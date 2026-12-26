@@ -1,10 +1,31 @@
 import { BLOCK_NAMES } from "@links/blocks";
 import { describe, expect, it } from "vitest";
+import { AUTH_VALIDATION_KEYS } from "~features/auth/model/schema";
 
 import enUS from "./en-US";
 import ruRU from "./ru-RU";
 
 /** Russian must carry English's keys, not a subset: a missing one falls back silently to English. */
+describe("the auth screens", () => {
+  it("have the same keys in both locales", async () => {
+    const authKeys = async (load: typeof enUS, name: string) =>
+      Object.keys((await load(name)) as Record<string, string>)
+        .filter((key) => key.startsWith("auth."))
+        .toSorted();
+
+    expect(await authKeys(ruRU, "ru-RU")).toEqual(await authKeys(enUS, "en-US"));
+  });
+
+  it.each([
+    ["en-US", enUS],
+    ["ru-RU", ruRU],
+  ])("carry a non-empty message for every validation key in %s", async (locale, load) => {
+    const messages = (await load(locale)) as Record<string, string>;
+
+    for (const key of AUTH_VALIDATION_KEYS) expect(messages[key]).toBeTruthy();
+  });
+});
+
 describe("the share dialog", () => {
   it("has the same keys in both locales", async () => {
     const shareKeys = async (load: typeof enUS, name: string) =>
