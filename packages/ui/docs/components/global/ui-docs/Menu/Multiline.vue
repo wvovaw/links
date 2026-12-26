@@ -10,7 +10,7 @@ const sel = ref(["2"]);
 <template>
   <PreviewFrame variant="outline">
     <div class="w-full flex flex-wrap justify-around gap-4">
-      <div class="w-xs rounded-moon-s-sm bg-gohan p-2 shadow-moon-sm">
+      <div class="w-xs rounded-none bg-surface p-2">
         <UIMenu.Item>
           <UIMenu.Icon icon="i-lucide:frame" />
           <UIMenu.Multiline title="Hello world" subtitle="here goes some long subtitle text" />
@@ -25,25 +25,25 @@ const sel = ref(["2"]);
           <UIMenu.Multiline title="Hello world" subtitle="here goes some long subtitle text" />
         </UIMenu.Item>
       </div>
-      <div class="w-xs rounded-moon-s-sm bg-gohan p-2 shadow-moon-sm">
+      <div class="w-xs rounded-none bg-surface p-2">
         <UIMenu.Group v-model="sel" type="multiple">
           <UIMenu.GroupItem value="1">
-            <div class="h-10 w-10 flex items-center justify-center rounded-moon-i-sm bg-jiren">
-              <span class="i-lucide:brain text-moon-20 text-piccolo" />
+            <div class="h-10 w-10 flex items-center justify-center rounded-none bg-accent-soft">
+              <span class="i-lucide:brain text-moon-20 text-accent" />
             </div>
             <UIMenu.Multiline title="Hello world" subtitle="here goes some long subtitle text" />
             <UIMenu.Checkbox />
           </UIMenu.GroupItem>
           <UIMenu.GroupItem value="2">
-            <div class="h-10 w-10 flex items-center justify-center rounded-moon-i-sm bg-jira">
-              <span class="i-lucide:bone text-moon-20 text-hit" />
+            <div class="h-10 w-10 flex items-center justify-center rounded-none bg-accent-soft">
+              <span class="i-lucide:bone text-moon-20 text-accent" />
             </div>
             <UIMenu.Multiline title="Hello world" subtitle="here goes some long subtitle text" />
             <UIMenu.Checkbox />
           </UIMenu.GroupItem>
           <UIMenu.GroupItem value="3">
-            <div class="h-10 w-10 flex items-center justify-center rounded-moon-i-sm bg-chichi-10">
-              <span class="i-lucide:rocket text-moon-20 text-chichi" />
+            <div class="h-10 w-10 flex items-center justify-center rounded-none bg-accent-soft">
+              <span class="i-lucide:rocket text-moon-20 text-danger" />
             </div>
             <UIMenu.Multiline title="Hello world" subtitle="here goes some long subtitle text" />
             <UIMenu.Checkbox />

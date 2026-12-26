@@ -13,7 +13,7 @@ function handleSubmit(e: SubmitEvent) {
 <template>
   <PreviewFrame>
     <form
-      class="max-w-xs w-full flex flex-col gap-2 border-(1 beerus) rounded-moon-s-sm p-4"
+      class="max-w-xs w-full flex flex-col gap-2 border-(1 line) rounded-none p-4"
       @submit.prevent="(e) => handleSubmit(e as SubmitEvent)"
     >
       <div class="flex items-center space-x-2">

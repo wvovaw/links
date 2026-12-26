@@ -8,12 +8,12 @@ const props = defineProps<{
   variant?: PreviewFrameVariants["variant"];
 }>();
 const previewFrameVariants = cva(
-  "flex flex-wrap items-center justify-around p-4 gap-2 w-full text-moon-14 rounded-moon-s-sm not-prose",
+  "flex flex-wrap items-center justify-around p-4 gap-2 w-full text-moon-14 rounded-none not-prose",
   {
     variants: {
       variant: {
-        default: "bg-gohan pattern shadow-moon-sm",
-        outline: "border border-beerus",
+        default: "bg-surface pattern",
+        outline: "border border-line",
       },
     },
     defaultVariants: {
@@ -36,9 +36,9 @@ type PreviewFrameVariants = VariantProps<typeof previewFrameVariants>;
 <style scoped>
 .pattern {
   background-image:
-    linear-gradient(to top, var(--beerus) 1px, transparent 1px),
-    linear-gradient(to left, var(--beerus) 1px, transparent 1px);
+    linear-gradient(to top, var(--line) 1px, transparent 1px),
+    linear-gradient(to left, var(--line) 1px, transparent 1px);
   background-size: 25px 25px;
-  background-color: var(--gohan);
+  background-color: var(--surface);
 }
 </style>

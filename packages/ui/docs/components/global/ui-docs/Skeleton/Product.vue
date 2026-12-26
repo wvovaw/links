@@ -37,9 +37,9 @@ onMounted(() => {
           alt="shoes image"
           fit="center"
           height="200px"
-          class="h-[200px] w-full rounded-moon-s-sm object-cover"
+          class="h-[200px] w-full rounded-none object-cover"
         />
-        <UISkeleton v-else class="h-[200px] w-full rounded-moon-s-sm!" />
+        <UISkeleton v-else class="h-[200px] w-full rounded-none!" />
       </UICard.Body>
       <UICard.Footer class="flex justify-between">
         <span class="text-nowrap text-moon-32 font-bold">

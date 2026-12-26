@@ -7,7 +7,7 @@ import PreviewFrame from "../PreviewFrame.vue";
 
 <template>
   <PreviewFrame variant="outline">
-    <UIAlert.Root class="bg-heles">
+    <UIAlert.Root class="bg-line">
       <UIAlert.Title>
         <span class="i-lucide:info text-moon-18" />
         Example 1
@@ -18,7 +18,7 @@ import PreviewFrame from "../PreviewFrame.vue";
       </UIAlert.Actions>
     </UIAlert.Root>
 
-    <UIAlert.Root class="border border-beerus">
+    <UIAlert.Root class="border border-line">
       <UIAlert.Title>
         <span class="i-lucide:info text-moon-18" />
         Example 2
@@ -29,7 +29,7 @@ import PreviewFrame from "../PreviewFrame.vue";
       </UIAlert.Actions>
     </UIAlert.Root>
 
-    <UIAlert.Root class="border border-chichi text-chichi bg-chichi-10!">
+    <UIAlert.Root class="border border-danger text-danger bg-accent-soft!">
       <UIAlert.Title>
         <span class="i-lucide:alert-octagon text-moon-18" />
         Example 3

@@ -40,7 +40,7 @@ textarea:read-only {
 /* Disabled */
 input:disabled,
 textarea:disabled {
-  opacity: var(--opacity-moon);
+  opacity: 0.6;
   background: var(--canvas);
   cursor: not-allowed;
 }

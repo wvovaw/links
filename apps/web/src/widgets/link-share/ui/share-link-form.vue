@@ -74,11 +74,10 @@ async function copy() {
         :key="channel.id"
         size="xs"
         variant="outline"
-        :color="active === channel.id ? 'hit' : 'piccolo'"
         :icon="channel.icon"
         :data-channel="channel.id"
         :data-active="active === channel.id ? 'true' : 'false'"
-        :class="active === channel.id ? 'bg-accent-soft!' : ''"
+        :class="active === channel.id ? 'border-accent! text-accent! bg-accent-soft!' : ''"
         @click="pick(channel)"
       >
         {{ t(`share.channels.${channel.id}`) }}

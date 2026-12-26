@@ -1,17 +1,3 @@
-@font-face {
-  font-family: "Averta Std";
-  src: url("~shared/public/fonts/AvertaDemoPE-Regular.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Averta Bold Italic";
-  src: url("~shared/public/fonts/AvertaDemoPE-ExtraboldItalic.woff2") format("woff2");
-  font-weight: bolder;
-  font-style: italic;
-  font-display: swap;
-}
 body {
   background-color: var(--canvas);
   color: var(--ink);

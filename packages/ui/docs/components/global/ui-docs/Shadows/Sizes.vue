@@ -6,7 +6,7 @@ const [SetBlock, Block] = createReusableTemplate();
 
 <template>
   <SetBlock v-slot="{ $slots }">
-    <div class="aspect-1/1 w-36 border-(1 beerus) rounded-moon-s-md">
+    <div class="aspect-1/1 w-36 border-(1 line) rounded-none">
       <div class="grid h-full w-full place-content-center uppercase">
         <component :is="$slots.default" />
       </div>

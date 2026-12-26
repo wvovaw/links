@@ -7,7 +7,7 @@ import PreviewFrame from "../PreviewFrame.vue";
 <template>
   <PreviewFrame>
     <div class="w-sm">
-      <UIAspectRatio :ratio="16 / 9" class="overflow-hidden rounded-moon-s-md bg-heles">
+      <UIAspectRatio :ratio="16 / 9" class="overflow-hidden rounded-none bg-line">
         <img
           class="h-full w-full object-cover"
           src="https://images.unsplash.com/photo-1709603945846-6901ed447ecd?w=920"

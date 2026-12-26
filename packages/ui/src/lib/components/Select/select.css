@@ -56,7 +56,7 @@ select:focus-visible {
 
 /* Disabled state */
 select:disabled {
-  opacity: var(--opacity-moon);
+  opacity: 0.6;
   background: var(--canvas);
   cursor: not-allowed;
 }

@@ -58,6 +58,24 @@ Root `pnpm build` is recursive and ordered, so it builds both libraries before w
 does **not** build them — `prepare` fires for installed dependencies, not workspace links — so a
 fresh clone must be built before anything importing the preset runs, the web tests included.
 
+## Console design tokens
+
+- Palette and theme: semantic roles only — `canvas`, `surface`, `ink`, `muted`, `line`,
+  `line-strong`, `accent`, `on-accent`, `accent-soft`, `field`, `success`, `danger`, `overlay`,
+  `hard`. They live in `packages/ui/src/lib/css/theme.css` through `light-dark()` and
+  `:root[data-theme="light"|"dark"|"auto"]`; the UnoCSS preset in `packages/ui/src/lib/preset/`
+  exposes the same names as utilities.
+- Geometry and elevation: square corners (`rounded-none` / `rounded-console`), hairline borders and
+  the single hard offset shadow `shadow-hard` on primary actions.
+- Typography: `font-mono` (self-hosted JetBrains Mono, latin + cyrillic subsets in
+  `apps/web/src/shared/public/fonts/`) is the app font. Public pages keep DM Sans (`font-dm-sans`,
+  pinned in `apps/web/src/shared/blocks/theme.css` and the public page shell). The UI preset's size
+  scale stays available; `packages/ui/docs` keeps DM Sans through `presetWebFonts`.
+- No legacy Moon colour, radius or shadow tokens exist in `theme.css` or the preset. Component
+  `color` prop values that predate the console are retained API names mapped purely to semantic
+  classes (`piccolo`, `hit`, `krillin` → accent; `roshi` → success; `chichi` → danger); new code
+  uses the semantic utilities.
+
 ## apps/web (Nuxt) — two directories per feature
 
 - Nuxt defaults live in `app/`: thin route shells in `app/pages/...` with `definePageMeta` and

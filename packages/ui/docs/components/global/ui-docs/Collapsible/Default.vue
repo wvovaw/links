@@ -6,12 +6,12 @@ import PreviewFrame from "../PreviewFrame.vue";
 
 <template>
   <PreviewFrame>
-    <UICollapsible class="w-xs rounded-moon-s-sm bg-goku p-4">
+    <UICollapsible class="w-xs rounded-none bg-canvas p-4">
       <div class="flex flex-row items-center justify-between">
         <span class="text-moon-16 font-bold">Expand this section</span>
         <UICollapsibleTrigger>
           <div
-            class="grid h-10 w-10 cursor-pointer place-content-center rounded-moon-i-sm p-1 text-moon-18 transition-colors hover:(bg-jiren text-piccolo)"
+            class="grid h-10 w-10 cursor-pointer place-content-center rounded-none p-1 text-moon-18 transition-colors hover:(bg-accent-soft text-accent)"
           >
             <span class="i-lucide:chevrons-up-down block" />
           </div>

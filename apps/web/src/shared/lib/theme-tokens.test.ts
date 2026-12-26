@@ -46,10 +46,42 @@ const semantic = {
   "danger": ["#d63218", "#ff4b2b"],
   "overlay": ["rgba(0, 0, 0, 0.48)", "rgba(0, 0, 0, 0.68)"],
 } as const;
-const legacy =
-  "piccolo jiren hit jira beerus gohan goten goku bulma trunks popo heles zeno progress krillin chichi roshi dodoria cell raditz whis frieza nappa".split(
-    " ",
-  );
+const legacy = [
+  "piccolo",
+  "jiren",
+  "hit",
+  "jira",
+  "beerus",
+  "gohan",
+  "goten",
+  "goku",
+  "bulma",
+  "trunks",
+  "popo",
+  "heles",
+  "zeno",
+  "progress",
+  "krillin",
+  "chichi",
+  "roshi",
+  "dodoria",
+  "cell",
+  "raditz",
+  "whis",
+  "frieza",
+  "nappa",
+];
+const removed = [
+  ...legacy,
+  ...["krillin", "chichi", "roshi", "dodoria", "cell", "raditz", "whis", "frieza", "nappa"].flatMap((name) => [
+    `${name}-60`,
+    `${name}-10`,
+  ]),
+  ...["xs", "sm", "md", "lg", "xl"].map((size) => `shadow-${size}`),
+  ...["i-xs", "i-sm", "i-md", "s-xs", "s-sm", "s-md", "s-lg"].map((size) => `radius-${size}`),
+  "opacity-moon",
+  "averta",
+];
 describe("console theme tokens", () => {
   it("defines every semantic role once through light-dark()", () => {
     for (const [name, [light, dark]] of Object.entries(semantic)) {
@@ -61,20 +93,13 @@ describe("console theme tokens", () => {
     expect(themeCss).toMatch(/:root\[data-theme=["']?auto["']?\]\s*\{\s*color-scheme:\s*light dark;?\s*\}/);
   });
 
-  it("keeps legacy Moon tokens resolvable and squares their geometry", () => {
-    for (const name of legacy) expect(tokens.has(name), name).toBe(true);
+  it("removes legacy Moon aliases and keeps square geometry with one hard shadow", () => {
+    for (const name of removed) expect(tokens.has(name), name).toBe(false);
     for (const [, ref] of themeCss.matchAll(/var\(--([\w-]+)(?=[,)])/g)) {
       expect(tokens.has(ref!), ref).toBe(true);
     }
-    expect(tokens.get("goten")).toBe("#fff");
-    expect(tokens.get("popo")).toBe("#000");
-    for (const name of ["console", "i-xs", "i-sm", "i-md", "s-xs", "s-sm", "s-md", "s-lg"]) {
-      expect(tokens.get(`radius-${name}`)).toBe("0");
-    }
+    expect(tokens.get("radius-console")).toBe("0");
     expect(tokens.get("shadow-hard")).toBe("2px 2px 0 var(--hard)");
-    for (const name of ["xs", "sm", "md", "lg", "xl"]) {
-      expect(tokens.get(`shadow-${name}`)).toBe("none");
-    }
   });
 });
 describe("console UnoCSS preset", () => {
@@ -83,6 +108,7 @@ describe("console UnoCSS preset", () => {
     fontFamily: Record<string, string>;
     boxShadow: Record<string, string>;
     borderRadius: Record<string, string>;
+    opacity?: Record<string, string>;
   };
 
   it("maps semantic utilities onto the theme tokens", () => {
@@ -107,6 +133,15 @@ describe("console UnoCSS preset", () => {
     expect(theme.boxShadow.hard).toBe("var(--shadow-hard)");
     expect(theme.borderRadius.console).toBe("var(--radius-console)");
     expect(theme.fontFamily.mono).toContain("var(--jetbrains-mono)");
+    expect(theme.fontFamily["dm-sans"]).toContain("var(--dm-sans)");
+  });
+
+  it("drops legacy colours, geometry, shadows, opacity and typefaces from the preset", () => {
+    for (const name of legacy) expect(theme.colors[name], name).toBeUndefined();
+    expect(Object.keys(theme.boxShadow)).toEqual(["hard"]);
+    expect(Object.keys(theme.borderRadius)).toEqual(["console"]);
+    expect(theme.opacity).toBeUndefined();
+    expect(theme.fontFamily.averta).toBeUndefined();
   });
 
   it("points every preset colour at a defined CSS token", () => {

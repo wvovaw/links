@@ -91,7 +91,7 @@ const forwardedProps = useForwardProps(delegatedProps);
   box-shadow: 0 0 0 1px var(--accent);
 }
 .trigger:disabled {
-  opacity: var(--opacity-moon);
+  opacity: 0.6;
   background: var(--canvas);
   cursor: not-allowed;
 }

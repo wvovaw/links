@@ -26,7 +26,7 @@ const names = (entries: Record<string, unknown>) =>
     .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
     .join("|");
 
-/* The UI kit's preset utilities (`text-piccolo`, `bg-canvas`, `shadow-hard`, `font-mono`, …). */
+/* The UI kit's preset utilities (`text-accent`, `bg-canvas`, `shadow-hard`, `font-mono`, …). */
 const UI_KIT_UTILITY = new RegExp(
   `\\b(?:(?:text|bg|border|ring|from|to|via)-(?:${names(theme.colors)})` +
     `|shadow-(?:${names(theme.boxShadow)})` +

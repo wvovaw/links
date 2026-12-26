@@ -120,7 +120,12 @@ onBeforeRouteLeave(async () => {
                 <UIForm.Label>
                   <span class="inline-flex items-center gap-2">
                     {{ t("account.profile.email") }}
-                    <UITag v-if="!user?.emailVerification" variant="outline" color="krillin" size="xs">
+                    <UITag
+                      v-if="!user?.emailVerification"
+                      variant="outline"
+                      class="border-accent! text-accent!"
+                      size="xs"
+                    >
                       {{ t("account.profile.emailUnconfirmed") }}
                     </UITag>
                   </span>

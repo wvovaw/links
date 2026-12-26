@@ -7,7 +7,7 @@ import PreviewFrame from "../PreviewFrame.vue";
 
 <template>
   <PreviewFrame>
-    <UITooltip content-class="bg-krillin-60 text-krillin border border-krillin" arrow-class="fill-krillin">
+    <UITooltip content-class="border border-accent bg-accent text-on-accent" arrow-class="fill-accent">
       <template #trigger>
         <UIButton>Hover me</UIButton>
       </template>

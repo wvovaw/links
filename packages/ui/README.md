@@ -68,21 +68,5 @@ export default defineNuxtConfig({
 });
 ```
 
-Download fonts. Unzip it inside of the `public/fonts` directory and paste the next code in the global css file of your app
-
-```css:global.css:
-@font-face  {
-  font-family: 'Averta Std';
-  src: url('/fonts/AvertaDemoPE-Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face  {
-  font-family: 'Averta Bold Italic';
-  src: url('/fonts/AvertaDemoPE-ExtraboldItalic.woff2') format('woff2');
-  font-weight: bolder;
-  font-style: italic;
-  font-display: swap;
-}
-```
+The console UI uses `font-mono` with self-hosted JetBrains Mono; `@links/ui/theme.css` defines the
+`--jetbrains-mono` and `--dm-sans` families, and public pages pin `font-dm-sans` (DM Sans).

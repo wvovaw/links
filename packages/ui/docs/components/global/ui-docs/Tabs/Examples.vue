@@ -10,9 +10,9 @@ import PreviewFrame from "../PreviewFrame.vue";
     <div class="w-full flex flex-wrap justify-around gap-4">
       <UITabs
         default-value="2"
-        class="max-w-xs flex flex-col border-(1 beerus) rounded-moon-s-sm bg-gohan shadow-moon-sm"
+        class="max-w-xs flex flex-col border-(1 line) rounded-none bg-surface"
       >
-        <UITabsList variant="tab" class="w-full border-b-1 border-beerus px-2 pt-2">
+        <UITabsList variant="tab" class="w-full border-b-1 border-line px-2 pt-2">
           <UITabsTrigger value="1"> Tab 1 </UITabsTrigger>
           <UITabsTrigger value="2" disabled> Tab 2 </UITabsTrigger>
           <UITabsTrigger value="3"> Tab 3 </UITabsTrigger>
@@ -43,7 +43,7 @@ import PreviewFrame from "../PreviewFrame.vue";
       <UITabs
         orientation="vertical"
         default-value="2"
-        class="grid grid-flow-col max-w-sm border-(1 beerus) rounded-moon-s-sm bg-gohan shadow-moon-sm"
+        class="grid grid-flow-col max-w-sm border-(1 line) rounded-none bg-surface"
       >
         <UITabsList variant="pill" class="cols-span-1 w-[80px]">
           <UITabsTrigger value="1"> Tab 1 </UITabsTrigger>

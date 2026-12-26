@@ -1,14 +1,12 @@
-@font-face {
-  font-family: "Averta Std";
-  src: url("/public/fonts/AvertaDemoPE-Regular.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Averta Bold Italic";
-  src: url("/public/fonts/AvertaDemoPE-ExtraboldItalic.woff2") format("woff2");
-  font-weight: bolder;
-  font-style: italic;
-  font-display: swap;
+/*
+  Docs-only compatibility mapping for inline swatches in component property tables.
+  The component API values keep their historical names; theme.css and the preset carry no aliases.
+*/
+:root {
+  --bulma: var(--ink);
+  --chichi: var(--danger);
+  --hit: var(--accent);
+  --krillin: var(--accent);
+  --piccolo: var(--accent);
+  --roshi: var(--success);
 }

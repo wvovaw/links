@@ -1,5 +1,5 @@
 <template>
-  <nav class="h-4rem w-full flex-inline flex-content-between border-(b-1 beerus) bg-goku px-8 py-3 text-bulma">
+  <nav class="h-4rem w-full flex-inline flex-content-between border-(b-1 line) bg-canvas px-8 py-3 text-ink">
     <div class="w-fit flex justify-between">
       <slot name="left" />
     </div>

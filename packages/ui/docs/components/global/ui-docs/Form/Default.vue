@@ -30,7 +30,7 @@ const onSubmit = form.handleSubmit((vals) => {
 <template>
   <PreviewFrame>
     <form
-      class="max-w-xs w-full border border-beerus rounded-moon-s-md bg-gohan p-4 shadow-moon-md space-y-4"
+      class="max-w-xs w-full border border-line rounded-none bg-surface p-4 space-y-4"
       @submit.prevent="onSubmit"
     >
       <UIForm.Field v-slot="{ componentField, errorMessage }" name="email">
