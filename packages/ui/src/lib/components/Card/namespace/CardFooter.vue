@@ -7,7 +7,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div class="flex items-center p-6 pt-0" :class="props.class">
+  <div class="flex items-center p-4 pt-0" :class="props.class">
     <slot />
   </div>
 </template>

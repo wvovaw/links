@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute end-4 top-4 flex gap-3 items-center" v-bind="$attrs">
+  <div class="absolute end-3 top-3 flex gap-3 items-center" v-bind="$attrs">
     <slot />
   </div>
 </template>

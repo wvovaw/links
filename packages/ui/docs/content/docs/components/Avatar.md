@@ -54,7 +54,7 @@ description: Avatar is an image element with a fallback for representing a user.
 | `as`      | `AsTag` \| Component              | No       | div     | Sets the root HTML element.                                                                                                                                                                       |
 | `asChild` | `boolean`                         | No       | -       | Changes the root rendered element for the one passed as a child, merging their props and behavior. Read [Reka UI composition guide](https://reka-ui.com/docs/guides/composition) for more details |
 | `size`    | xs \| sm \| md \| lg \| xl \| 2xl | No       | md      | Size property of the avatar.                                                                                                                                                                      |
-| `shape`   | circle \| square                  | No       | square  | Square with rounded borders or fully rounded avatar variants.                                                                                                                                     |
+| `shape`   | circle \| square                  | No       | square  | Sharp square (`rounded-none`) or fully rounded avatar variants.                                                                                                                                   |
 
 ### Image
 
