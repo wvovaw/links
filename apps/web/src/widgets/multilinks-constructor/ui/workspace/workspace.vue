@@ -12,6 +12,7 @@ import PageRenderer from "./page-renderer.vue";
 const { isMobile, selectView } = useConstructorData();
 const { addBlock } = useConstructorStore();
 const { blocks } = storeToRefs(useConstructorStore());
+const { t } = useI18n();
 
 /* The gap a palette pick will insert into; the marker that was clicked sets it. */
 const insertIndex = ref<number | null>(null);
@@ -44,9 +45,13 @@ defineExpose({ openPalette });
     </UIScrollArea>
     <UISheet.Root v-model:open="isPaletteOpen">
       <UISheet.Content side="left" class="flex flex-col gap-0! p-0!">
-        <UISheet.Header class="shrink-0 px-3 py-2! pr-10! text-left">
-          <UISheet.Title class="text-xs! font-semibold lowercase">Add Block</UISheet.Title>
-          <UISheet.Subtitle class="text-[10px]! lowercase">Select a block to add</UISheet.Subtitle>
+        <UISheet.Header class="shrink-0 border-b border-line px-3 py-2.5! pr-10! text-left">
+          <UISheet.Title class="font-mono text-moon-12! font-semibold lowercase text-ink">
+            {{ t("constructor.addBlock") }}
+          </UISheet.Title>
+          <UISheet.Subtitle class="font-mono text-moon-10! lowercase text-muted">
+            {{ t("constructor.palette.subtitle") }}
+          </UISheet.Subtitle>
         </UISheet.Header>
         <div class="min-h-0 flex-1 overflow-y-auto">
           <BlocksList @select="insertBlock" />

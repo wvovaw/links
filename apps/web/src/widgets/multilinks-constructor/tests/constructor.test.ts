@@ -40,6 +40,6 @@ describe("testing PageEditor widget", () => {
 
     /* A page with no stored theme still shows the defaults: the first edit materialises them. */
     await buttons[2]!.trigger("click");
-    expect(wrapper.get("input[aria-label='Accent colour']").element.value).toBe(DEFAULT_PAGE_THEME.accent);
+    expect(wrapper.get("input[aria-label='constructor.theme.accent']").element.value).toBe(DEFAULT_PAGE_THEME.accent);
   });
 });

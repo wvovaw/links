@@ -10,6 +10,7 @@ const props = defineProps<{
 }>();
 
 const { linkId } = storeToRefs(useConstructorStore());
+const { t } = useI18n();
 
 /**
  * Read once, when the panel opens: a page's past events do not change while its owner edits it. A failed
@@ -35,9 +36,9 @@ const counters = computed<BlockStats>(
 </script>
 
 <template>
-  <dl class="flex flex-col">
-    <dt class="text-moon-12 text-trunks">Clicks</dt>
-    <dd class="text-moon-16 font-semibold">
+  <dl class="flex items-baseline justify-between gap-3 border border-line bg-field px-2 py-1.5">
+    <dt class="font-mono text-moon-10 text-muted lowercase">{{ t("stats.totals.clicks") }}</dt>
+    <dd class="font-mono text-moon-16 font-semibold text-ink">
       {{ counters.clicks }}
     </dd>
   </dl>
