@@ -5,17 +5,20 @@ import { cva } from "cva";
 import { TagsInputRoot, type TagsInputRootEmits, type TagsInputRootProps, useForwardPropsEmits } from "reka-ui";
 import { type HTMLAttributes, computed, provide } from "vue";
 
-const tagsInputRootVariants = cva("flex flex-wrap gap-2 items-center justify-start bg-goku", {
-  variants: {
-    color: { piccolo: "ti-piccolo", hit: "ti-hit" },
-    size: { sm: "rounded-moon-i-xs px-2 py-1", md: " rounded-moon-i-sm px-3 py-2", lg: "rounded-moon-i-sm px-3 py-3" },
-    fullWidth: { true: "w-full", false: "" },
+const tagsInputRootVariants = cva(
+  "flex flex-wrap gap-2 items-center justify-start bg-field text-ink font-mono rounded-none border border-line-strong transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
+  {
+    variants: {
+      color: { piccolo: "ti-piccolo", hit: "ti-hit" },
+      size: { sm: "px-2 py-1", md: "px-3 py-2", lg: "px-3 py-3" },
+      fullWidth: { true: "w-full", false: "" },
+    },
+    defaultVariants: {
+      color: "piccolo",
+      size: "md",
+    },
   },
-  defaultVariants: {
-    color: "piccolo",
-    size: "md",
-  },
-});
+);
 type TagsInputRootVariants = VariantProps<typeof tagsInputRootVariants>;
 
 const props = defineProps<
@@ -52,33 +55,23 @@ provide("tagsInput", {
 </template>
 
 <style scoped>
-.root {
-  box-shadow: inset 0 0 0 1px var(--beerus);
-  transition-property: box-shadow;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-  background: var(--goku);
-  color: var(--bulma);
-  padding-left: 1rem;
-  padding-right: 1rem;
-  margin: 0;
+.root:hover:where(:not(:focus-within, [data-disabled])) {
+  border-color: var(--ink);
 }
-.root:hover {
-  box-shadow:
-    inset 0 0 0 var(--border-i-width) var(--trunks),
-    inset 0 0 0 var(--border-i-width) var(--beerus);
-}
-/* Colors */
+/* Focus: legacy piccolo/hit both resolve to the accent ring */
 .root.ti-piccolo:focus,
 .root.ti-piccolo:focus-visible,
-.root.ti-piccolo:focus-within {
-  outline: none;
-  box-shadow: 0 0 0 var(--border-i-width) var(--piccolo) inset;
-}
+.root.ti-piccolo:focus-within,
 .root.ti-hit:focus,
 .root.ti-hit:focus-visible,
-.root.ti-hit:focus-within {
+.root.ti-hit:focus-within,
+.root:focus-within {
   outline: none;
-  box-shadow: 0 0 0 var(--border-i-width) var(--hit) inset;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.root[data-disabled] {
+  opacity: var(--opacity-moon);
+  cursor: not-allowed;
 }
 </style>

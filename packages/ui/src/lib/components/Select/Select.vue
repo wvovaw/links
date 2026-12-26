@@ -19,9 +19,9 @@ const selectVariants = cva("", {
 const arrowVariants = cva("i-lucide:chevron-down", {
   variants: {
     size: {
-      sm: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-trunks flex-shrink-0 transition-transform text-moon-16",
-      md: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-trunks flex-shrink-0 transition-transform text-moon-16",
-      lg: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-trunks flex-shrink-0 transition-transform text-moon-16",
+      sm: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-muted flex-shrink-0 transition-transform text-moon-16",
+      md: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-muted flex-shrink-0 transition-transform text-moon-16",
+      lg: "absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-muted flex-shrink-0 transition-transform text-moon-16",
     },
   },
   defaultVariants: {
