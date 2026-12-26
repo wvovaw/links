@@ -3,11 +3,11 @@ import { type VariantProps, cva } from "cva";
 import { TabsList, type TabsListProps } from "reka-ui";
 import { type HTMLAttributes, computed, inject, provide, readonly, toRefs } from "vue";
 
-const tabsListVariants = cva("flex items-center justify-center w-fit", {
+const tabsListVariants = cva("flex w-fit items-center justify-start font-mono", {
   variants: {
     variant: {
-      pill: "bg-gohan",
-      tab: "",
+      pill: "rounded-none border border-line-strong bg-field p-0",
+      tab: "gap-4 border-b border-line",
     },
     size: { sm: "", md: "", lg: "" },
     orientation: {
@@ -15,10 +15,6 @@ const tabsListVariants = cva("flex items-center justify-center w-fit", {
       vertical: "flex-col",
     },
   },
-  compoundVariants: [
-    { variant: "pill", size: ["sm", "md"], class: "rounded-moon-s-sm gap-1 p-1" },
-    { variant: "pill", size: "lg", class: "rounded-moon-s-md gap-2 p-2" },
-  ],
 });
 type TabsSegmentVariants = VariantProps<typeof tabsListVariants>;
 

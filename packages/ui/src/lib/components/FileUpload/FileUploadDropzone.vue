@@ -30,14 +30,14 @@ const emits = defineEmits<{
   >
     <Dropzone v-slot="{ isOver }">
       <div
-        class="p-4 w-full grid place-content-center border-2 border-dashed rounded-moon-s-sm min-h-32 cursor-pointer bg-gohan"
-        :class="[isOver ? 'border-piccolo' : 'border-beerus']"
+        class="grid min-h-32 w-full cursor-pointer place-content-center rounded-none border-2 border-dashed p-4 transition-colors duration-150 motion-reduce:transition-none"
+        :class="[isOver ? 'border-accent bg-accent-soft' : 'border-line-strong bg-field hover:border-accent']"
       >
-        <div class="flex flex-col gap-3 items-center">
-          <span class="i-lucide:file-plus w-10 h-10 text-trunks" />
+        <div class="flex flex-col items-center gap-3">
+          <span class="i-lucide:file-plus h-10 w-10 text-muted" />
           <div class="flex flex-col items-center gap-1">
-            <span class="font-medium text-lg text-trunks">Upload File{{ multiple ? "s" : "" }}</span>
-            <span class="text-xs text-trunks">Or drag'n'drop here</span>
+            <span class="font-mono font-medium text-moon-14 text-ink">Upload File{{ multiple ? "s" : "" }}</span>
+            <span class="font-mono text-moon-12 text-muted">Or drag'n'drop here</span>
           </div>
         </div>
       </div>
@@ -45,12 +45,12 @@ const emits = defineEmits<{
     <FileList class="flex flex-col gap-1">
       <template #default="{ file, remove }">
         <div
-          class="flex items-center gap-2 px-3 py-1.5 rounded-moon-i-xs bg-goku border border-beerus text-moon-14 text-bulma whitespace-nowrap max-w-full"
+          class="flex max-w-full items-center gap-2 whitespace-nowrap rounded-none border border-line bg-field px-3 py-1.5 font-mono text-moon-12 text-ink"
         >
-          <span class="i-lucide:file w-4 h-4 shrink-0 text-trunks" />
+          <span class="i-lucide:file h-4 w-4 shrink-0 text-muted" />
           <span class="truncate">{{ file.name }}</span>
           <button
-            class="i-lucide:x w-3.5 h-3.5 text-trunks hover:text-chichi shrink-0 cursor-pointer"
+            class="i-lucide:x h-3.5 w-3.5 shrink-0 cursor-pointer text-muted hover:text-danger focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent)"
             @click="remove"
           />
         </div>

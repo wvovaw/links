@@ -4,14 +4,14 @@ import { AccordionHeader, AccordionTrigger, type AccordionTriggerProps } from "r
 import { type HTMLAttributes, computed } from "vue";
 
 const accordionTriggerVariants = cva(
-  "w-full rounded-moon-s-sm bg-goku data-[state=open]:(rounded-b-none) group w-full justify-between flex items-center relative gap-1 cursor-pointer flex-1 font-medium text-bulma text-start data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60",
+  "group relative flex w-full flex-1 cursor-pointer items-center justify-between gap-2 rounded-none bg-transparent text-start font-mono font-medium text-ink transition-colors duration-150 hover:bg-field focus-visible:(outline-solid outline-2 outline-offset--2 outline-accent) motion-reduce:transition-none data-[state=open]:bg-field data-[disabled]:(cursor-not-allowed opacity-60)",
   {
     variants: {
       size: {
-        sm: "text-moon-12 p-2",
-        md: "text-moon-14 ps-2 pe-3 py-2",
-        lg: "text-moon-14 p-3",
-        xl: "text-moon-16 p-4",
+        sm: "p-2 text-moon-12",
+        md: "px-3 py-2.5 text-moon-14",
+        lg: "p-3 text-moon-14",
+        xl: "p-4 text-moon-16",
       },
     },
     defaultVariants: {
@@ -40,7 +40,7 @@ const delegatedProps = computed(() => {
       <slot />
       <slot name="icon">
         <span
-          class="i-lucide:chevron-down h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
+          class="i-lucide:chevron-down h-4 w-4 shrink-0 text-muted transition-transform duration-150 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
         />
       </slot>
     </AccordionTrigger>
