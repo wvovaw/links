@@ -9,6 +9,7 @@ import { useLinksStore } from "~entities/links";
 import { LinkStatus, LinksApi } from "~shared/api/backend";
 
 import { useConstructorStore } from "../model";
+import { ThemeEditor } from "../ui/theme-editor";
 import PageRenderer from "../ui/workspace/page-renderer.vue";
 
 const legacyBackground = "background-image: linear-gradient(to top, #13b7c6, #a3009c);";
@@ -64,6 +65,20 @@ describe("constructor page theme", () => {
     store.setTheme({ radius: 4 });
 
     expect(store.theme).toEqual({ ...DEFAULT_PAGE_THEME, radius: 4 });
+  });
+
+  it("updates the page preview live from the theme editor controls", async () => {
+    const store = useConstructorStore();
+    const editor = mount(ThemeEditor, { global: { plugins: [pinia] } });
+    const preview = mount(PageRenderer, { global: { plugins: [pinia] } });
+
+    await editor.get("[data-testid='theme-background-swatch'][aria-label='sunset']").trigger("click");
+    expect(store.theme?.backgroundPreset).toBe("sunset");
+    expect(preview.get(".link").attributes("style")).toContain("#ff7e5f");
+
+    await editor.get("[data-testid='theme-accent-chip'][aria-label='#d63218']").trigger("click");
+    expect(store.theme?.accent).toBe("#d63218");
+    expect(preview.get(".link").attributes("style")).toContain("--links-page-accent: #d63218");
   });
 
   it("keeps the theme and the unsaved mark when the content update is cancelled or fails", async () => {
