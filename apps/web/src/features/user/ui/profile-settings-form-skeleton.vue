@@ -4,51 +4,32 @@ import { UICard, UISkeleton } from "@links/ui";
 
 <template>
   <UICard.Root>
-    <UICard.Header>
-      <UICard.Title>
-        <div class="h-24px w-full flex flex-row gap-3">
-          <UISkeleton class="h-full w-14" />
-          <UISkeleton class="h-full w-24" />
+    <div class="flex items-center gap-2 border-b border-line p-5">
+      <UISkeleton class="h-2 w-2" />
+      <UISkeleton class="h-5 w-36" />
+    </div>
+    <div class="p-5">
+      <section class="flex flex-col-reverse gap-6 sm:flex-row sm:gap-8">
+        <div class="flex flex-1 flex-col gap-4">
+          <div>
+            <UISkeleton class="mb-2 h-4 w-16" />
+            <UISkeleton class="h-10 w-full" />
+          </div>
+          <div>
+            <UISkeleton class="mb-2 h-4 w-24" />
+            <UISkeleton class="h-10 w-full" />
+          </div>
         </div>
-      </UICard.Title>
-    </UICard.Header>
-    <UICard.Body>
-      <div>
-        <section class="flex flex-col-reverse gap-4 sm:flex-row sm:gap-8">
-          <div class="flex-1">
-            <div class="mb-8px">
-              <div class="mb-8px h-23px w-full flex flex-row place-items-center gap-2">
-                <UISkeleton class="h-18px w-8" />
-                <UISkeleton class="h-18px w-14" />
-                <UISkeleton class="h-18px w-10" />
-              </div>
-              <UISkeleton class="h-40px w-full" />
-            </div>
-            <div class="mb-8px">
-              <div class="mb-8px h-23px w-full flex flex-row place-items-center gap-2">
-                <UISkeleton class="h-18px w-8" />
-                <UISkeleton class="h-18px w-14" />
-                <UISkeleton class="h-18px w-10" />
-              </div>
-              <UISkeleton class="h-40px w-full" />
-            </div>
-          </div>
-          <div class="flex flex-col place-content-center items-center sm:min-w-48">
-            <div class="mb-8px h-24px w-full flex flex-row place-content-center gap-2">
-              <UISkeleton class="h-18px w-8" />
-              <UISkeleton class="h-18px w-8" />
-            </div>
-            <UISkeleton class="mb-8px aspect-1/1 h-144px md:h-192px rounded-full!" />
-            <div class="h-48px py-12px">
-              <UISkeleton class="h-full w-18" />
-            </div>
-          </div>
-        </section>
-      </div>
-    </UICard.Body>
-    <UICard.Footer class="flex gap-2">
-      <UISkeleton class="h-40px w-63px" />
-      <UISkeleton class="h-40px w-63px" />
-    </UICard.Footer>
+        <div class="flex flex-col sm:w-48 sm:shrink-0">
+          <UISkeleton class="mb-2 h-4 w-24" />
+          <UISkeleton class="h-36 w-36 md:h-48 md:w-48" />
+          <UISkeleton class="mt-2 h-4 w-24" />
+        </div>
+      </section>
+    </div>
+    <div class="flex items-center gap-2 border-t border-line bg-field px-5 py-4">
+      <UISkeleton class="h-10 w-20" />
+      <UISkeleton class="h-10 w-20" />
+    </div>
   </UICard.Root>
 </template>

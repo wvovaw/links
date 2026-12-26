@@ -9,6 +9,8 @@ const avatar = defineModel<File | null>();
 
 defineOptions({ inheritAttrs: false });
 
+const { t } = useI18n();
+
 const previewUrl = ref("");
 
 function cleanup() {
@@ -33,22 +35,45 @@ const avatarSrc = computed(() => {
   if (avatar.value === null) return "";
   return props.src ?? "";
 });
+
+function openPickerFromKeyboard(event: KeyboardEvent) {
+  (event.currentTarget as HTMLElement | null)?.click();
+}
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-3">
+  <div class="flex flex-col items-start gap-3">
     <UIFileUpload.Root v-model="avatar" accept="image/*">
       <UIFileUpload.Dropzone v-slot="{ isOver }">
         <div
-          class="grid h-36 w-36 cursor-pointer place-content-center overflow-hidden border-2 rounded-full border-dashed md:h-48 md:w-48"
-          :class="[isOver ? 'border-piccolo' : avatarSrc ? 'border-transparent' : 'border-beerus']"
+          class="grid h-36 w-36 cursor-pointer place-items-center overflow-hidden border border-dashed outline-none transition-colors duration-150 md:h-48 md:w-48"
+          :class="
+            isOver
+              ? 'border-accent bg-accent-soft'
+              : avatarSrc
+                ? 'border-line-strong'
+                : 'border-line-strong bg-field hover:border-accent'
+          "
+          role="button"
+          tabindex="0"
+          :aria-label="t('account.profile.avatar')"
+          @keydown.enter.prevent="openPickerFromKeyboard"
+          @keydown.space.prevent="openPickerFromKeyboard"
         >
-          <img v-if="avatarSrc" :src="avatarSrc" class="h-full w-full object-cover" alt="avatar" />
-          <span v-else class="i-lucide:camera h-10 w-10 text-trunks" />
+          <img
+            v-if="avatarSrc"
+            :src="avatarSrc"
+            class="h-full w-full object-cover"
+            :alt="t('account.profile.avatarAlt')"
+          />
+          <span v-else class="i-lucide:camera h-10 w-10 text-muted" aria-hidden="true" />
         </div>
       </UIFileUpload.Dropzone>
-      <UIFileUpload.Clear v-if="avatarSrc" class="cursor-pointer text-sm text-trunks underline hover:text-chichi">
-        Remove avatar
+      <UIFileUpload.Clear
+        v-if="avatarSrc"
+        class="cursor-pointer border-0 bg-transparent p-0 font-mono text-moon-12 text-muted underline underline-offset-4 outline-none transition-colors duration-150 hover:text-danger focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent)"
+      >
+        {{ t("account.profile.avatarRemove") }}
       </UIFileUpload.Clear>
     </UIFileUpload.Root>
   </div>
