@@ -1,7 +1,7 @@
 ---
 description: Fast read-only codebase reconnaissance; maps files, symbols, data flow and risks
 mode: subagent
-model: openrouter/meta/muse-ember-1.1#high
+model: opencode/deepseek-v4.1-flash-free#high
 color: "#0a8f6a"
 permissions:
   - action: edit

@@ -52,7 +52,9 @@ findings, records decisions and opens PRs. Subagents are project definitions in 
 - `implementer` — `opencode-go/deepseek-v4.1-flash#high`, loads `ponytail` plus task-relevant project
   skills, writes code/tests/commits in its own git worktree, escalates serious forks with
   `DECISION NEEDED:`.
-- `researcher` and `scout` — `openrouter/meta/muse-ember-1.1#high`, read-only.
+- `researcher` — `openrouter/meta/muse-ember-1.1#high`, read-only.
+- `scout` — `opencode/deepseek-v4.1-flash-free#high` (free OpenCode model; OpenCode Go free
+  endpoints are region-blocked or require the training-data opt-in).
 - `reviewer` — `openrouter/meta/muse-ember-1.1#xhigh`, read-only, invokes the global `code-review`
   skill (`~/.agents/skills/code-review`).
 
@@ -68,8 +70,8 @@ from the user's `pi` auth and is stored only in the user-global OpenCode config
 
 **Context:** `opencode-go/muse-ember-1.1` and `opencode/muse-ember-1.1-free` both answer
 `403 RegionError: This model is not available in your country`; `google-vertex` has no credentials.
-`openrouter/meta/muse-ember-1.1` responds normally and is used for `researcher`, `scout` and
-`reviewer`.
+`openrouter/meta/muse-ember-1.1` responds normally and is used for `researcher` and `reviewer`.
+`scout` uses the free OpenCode model `opencode/deepseek-v4.1-flash-free#high`.
 
 ## D-007 — Cleanup after migration
 
