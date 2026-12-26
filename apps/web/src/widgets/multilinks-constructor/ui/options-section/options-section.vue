@@ -5,11 +5,11 @@ defineProps<{
 </script>
 
 <template>
-  <section class="p-3">
-    <h3 class="text-trunks font-semibold">
+  <section class="px-3 py-3">
+    <h3 class="border-b border-line pb-2 font-mono text-moon-10 font-semibold text-muted lowercase">
       {{ title }}
     </h3>
-    <div class="w-full flex flex-col gap-2 py-2">
+    <div class="flex w-full flex-col gap-3 pt-3">
       <slot />
     </div>
   </section>

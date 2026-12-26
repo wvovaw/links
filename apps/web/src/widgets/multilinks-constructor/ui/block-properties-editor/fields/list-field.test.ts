@@ -93,7 +93,7 @@ describe("ListField", () => {
     const { wrapper } = mountField([one]);
     await openRows(wrapper, 0);
 
-    expect(wrapper.get("label[for='field-0-row-0-title']").text()).toBe("Title (required)");
+    expect(wrapper.get("label[for='field-0-row-0-title']").text()).toBe("constructor.fields.list.requiredLabel");
     expect(wrapper.get("label[for='field-0-row-0-link']").text()).toBe("Link");
   });
 
@@ -161,13 +161,13 @@ describe("ListField rows", () => {
 
     const markers = wrapper.findAll("[data-testid='list-row-required']");
     expect(markers).toHaveLength(1);
-    expect(markers[0]!.text()).toContain("Title");
+    expect(markers[0]!.text()).toContain("constructor.fields.list.required");
   });
 
   it("names the required item fields a row has left blank, and drops the marker once they are filled", async () => {
     const { wrapper } = mountField([{ title: "", link: "" }]);
 
-    expect(wrapper.get("[data-testid='list-row-required']").text()).toContain("Title");
+    expect(wrapper.get("[data-testid='list-row-required']").text()).toContain("constructor.fields.list.required");
 
     await openRows(wrapper, 0);
     await wrapper.get("#field-0-row-0-title").setValue("Filled");
@@ -180,7 +180,7 @@ describe("ListField rows", () => {
     const { wrapper } = mountField([]);
 
     expect(wrapper.find("[data-testid='list-row']").exists()).toBe(false);
-    expect(wrapper.text()).toContain("No rows yet");
+    expect(wrapper.text()).toContain("constructor.fields.list.empty");
     expect(wrapper.get("[data-testid='list-add']").attributes("disabled")).toBeUndefined();
   });
 

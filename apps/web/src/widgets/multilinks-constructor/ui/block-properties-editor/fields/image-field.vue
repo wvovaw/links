@@ -12,6 +12,7 @@ interface IImageFieldProps {
 const props = defineProps<IImageFieldProps>();
 
 const model = defineModel<IBlockPropertyImage["value"]>();
+const { t } = useI18n();
 
 const isUploading = ref(false);
 const file = ref<File | null>(model.value ? new File([], model.value) : null);
@@ -67,7 +68,7 @@ async function handleChange(payload: File | File[] | null) {
 </script>
 
 <template>
-  <UIInputLabel :for="id">
+  <UIInputLabel :for="id" class="lowercase">
     {{ field.label }}
   </UIInputLabel>
   <UIFileUpload.Root
@@ -79,27 +80,33 @@ async function handleChange(payload: File | File[] | null) {
     <UIFileUpload.Trigger
       :id="`${id}-file`"
       :disabled="isUploading"
-      class="w-fit inline-flex cursor-pointer items-center gap-2 border border-beerus rounded-moon-i-sm px-3 py-1.5 text-moon-14 text-bulma transition-colors disabled:cursor-not-allowed hover:bg-gohan disabled:opacity-60"
+      class="w-fit inline-flex cursor-pointer items-center gap-2 rounded-none border border-line-strong bg-field px-3 py-1.5 font-mono text-moon-12 font-medium text-ink transition-colors duration-150 hover:border-ink focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent) disabled:(cursor-not-allowed opacity-60) motion-reduce:transition-none"
     >
-      <span class="i-lucide:upload h-4 w-4 text-trunks" />
-      <span>{{ isUploading ? "Uploading..." : storesAnAsset ? "Choose file" : "Choose image" }}</span>
+      <span class="i-lucide:upload h-3.5 w-3.5 text-muted" aria-hidden="true" />
+      <span class="lowercase">{{
+        isUploading
+          ? t("constructor.fields.image.uploading")
+          : storesAnAsset
+            ? t("constructor.fields.image.chooseFile")
+            : t("constructor.fields.image.chooseImage")
+      }}</span>
     </UIFileUpload.Trigger>
 
     <UIFileUpload.FileList>
       <template #default="{ file: item, remove }">
         <div
-          class="flex items-center gap-2 border border-beerus rounded-moon-i-sm bg-goku p-1.5 text-moon-14 text-bulma"
+          class="flex items-center gap-2 rounded-none border border-line bg-field p-1.5 font-mono text-moon-12 text-ink"
         >
           <img
             v-if="previewUrl"
             :src="previewUrl"
             :alt="field.label"
-            class="h-9 w-9 shrink-0 rounded-moon-i-xs object-cover"
+            class="h-9 w-9 shrink-0 rounded-none border border-line object-cover"
           />
           <span class="min-w-0 flex-1 truncate">{{ item.name }}</span>
           <button
             type="button"
-            class="i-lucide:x ml-auto h-4 w-4 shrink-0 cursor-pointer text-trunks hover:text-chichi"
+            class="i-lucide:x ml-auto h-4 w-4 shrink-0 cursor-pointer text-muted hover:text-danger focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent)"
             @click="remove"
           />
         </div>

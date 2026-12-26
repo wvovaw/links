@@ -33,14 +33,14 @@ function toggle(value: string) {
 </script>
 
 <template>
-  <UISelectLabel :for="id">
+  <UISelectLabel :for="id" class="lowercase">
     {{ field.label }}
   </UISelectLabel>
   <div v-if="field.isMultiple" :id="id" class="flex flex-col gap-2 pb-2">
     <label
       v-for="option of field.options"
       :key="option.value"
-      class="flex cursor-pointer items-center gap-2 text-moon-14"
+      class="flex cursor-pointer items-center gap-2 font-mono text-moon-12 text-ink"
     >
       <UICheckbox :model-value="selected.includes(option.value)" @update:model-value="toggle(option.value)" />
       <span>{{ option.label }}</span>

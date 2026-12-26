@@ -32,7 +32,7 @@ describe("testing PageEditor widget", () => {
       "Theme properties",
     ]);
     expect(buttons[0]?.attributes("aria-pressed")).toBe("true");
-    expect(wrapper.text()).toContain("Select a block to edit");
+    expect(wrapper.text()).toContain("constructor.selectBlock");
 
     await buttons[1]!.trigger("click");
     expect(wrapper.find("#page-title-input").exists()).toBe(true);
