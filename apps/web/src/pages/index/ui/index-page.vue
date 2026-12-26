@@ -31,22 +31,22 @@ watch(range, load, { immediate: true });
 <template>
   <main class="flex flex-1 flex-col gap-4 p-4 sm:gap-8 sm:p-10">
     <div class="mx-auto flex max-w-6xl w-full flex-wrap items-center justify-between gap-3">
-      <h1 class="text-moon-24 font-semibold">{{ t("stats.title") }}</h1>
+      <h1 class="text-moon-20 font-semibold">{{ t("stats.title") }}</h1>
       <RangePicker v-model="preset" />
     </div>
 
     <div class="mx-auto flex max-w-6xl w-full flex-col gap-4 sm:gap-6">
-      <UICard.Root v-if="failed" class="rounded-moon-s-md bg-gohan shadow-moon-sm">
-        <UICard.Body>
-          <p class="text-moon-14" data-testid="stats-failed">{{ t("stats.failed") }}</p>
+      <UICard.Root v-if="failed" class="min-w-0">
+        <UICard.Body class="p-4!">
+          <p class="text-moon-14 text-muted" data-testid="stats-failed">{{ t("stats.failed") }}</p>
         </UICard.Body>
       </UICard.Root>
 
       <template v-else-if="loading">
-        <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          <UISkeleton v-for="index of 3" :key="index" class="h-20 rounded-moon-s-md" />
+        <div class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+          <UISkeleton v-for="index of 3" :key="index" class="h-24" />
         </div>
-        <UISkeleton class="h-48 rounded-moon-s-md" />
+        <UISkeleton class="h-48" />
       </template>
 
       <template v-else-if="stats">
@@ -60,12 +60,12 @@ watch(range, load, { immediate: true });
         <div class="grid gap-4 lg:grid-cols-2 lg:items-start">
           <SourcesTable :sources="stats.sources" class="min-w-0" />
 
-          <UICard.Root class="min-w-0 rounded-moon-s-md bg-gohan shadow-moon-sm">
-            <UICard.Header>
-              <UICard.Title class="text-moon-16 font-semibold">{{ t("stats.links.title") }}</UICard.Title>
+          <UICard.Root class="min-w-0">
+            <UICard.Header class="border-b border-line">
+              <UICard.Title class="text-moon-14 font-semibold lowercase">{{ t("stats.links.title") }}</UICard.Title>
             </UICard.Header>
             <UICard.Body class="p-0">
-              <p v-if="!stats.links.length" class="px-4 pb-4 text-moon-12 text-trunks">
+              <p v-if="!stats.links.length" class="px-4 py-6 text-moon-12 text-muted">
                 {{ t("stats.links.empty") }}
               </p>
 
@@ -78,14 +78,17 @@ watch(range, load, { immediate: true });
                 </UITable.Header>
                 <UITable.Body>
                   <UITable.Row v-for="row of stats.links" :key="row.id" :data-link-slug="row.slug">
-                    <UITable.Cell class="font-semibold">
-                      <NuxtLinkLocale :to="{ name: 'links-id-stats', params: { id: row.id } }" class="hover:underline">
+                    <UITable.Cell class="px-4 py-3 font-semibold">
+                      <NuxtLinkLocale
+                        :to="{ name: 'links-id-stats', params: { id: row.id } }"
+                        class="text-accent hover:underline"
+                      >
                         {{ row.title }}
                       </NuxtLinkLocale>
                     </UITable.Cell>
-                    <UITable.Cell class="text-right">{{ row.views }}</UITable.Cell>
-                    <UITable.Cell class="text-right">{{ row.visitors }}</UITable.Cell>
-                    <UITable.Cell class="text-right">{{ row.clicks }}</UITable.Cell>
+                    <UITable.Cell class="px-4 py-3 text-right tabular-nums">{{ row.views }}</UITable.Cell>
+                    <UITable.Cell class="px-4 py-3 text-right tabular-nums">{{ row.visitors }}</UITable.Cell>
+                    <UITable.Cell class="px-4 py-3 text-right tabular-nums">{{ row.clicks }}</UITable.Cell>
                   </UITable.Row>
                 </UITable.Body>
               </UITable.Root>

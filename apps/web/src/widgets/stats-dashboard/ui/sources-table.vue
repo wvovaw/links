@@ -21,12 +21,12 @@ function shareOf(source: StatsSource) {
 </script>
 
 <template>
-  <UICard.Root class="rounded-moon-s-md bg-gohan shadow-moon-sm">
-    <UICard.Header>
-      <UICard.Title class="text-moon-16 font-semibold">{{ t("stats.sources.title") }}</UICard.Title>
+  <UICard.Root class="min-w-0">
+    <UICard.Header class="border-b border-line">
+      <UICard.Title class="text-moon-14 font-semibold lowercase">{{ t("stats.sources.title") }}</UICard.Title>
     </UICard.Header>
     <UICard.Body class="p-0">
-      <p v-if="!props.sources.length" class="px-4 pb-4 text-moon-12 text-trunks" data-testid="sources-empty">
+      <p v-if="!props.sources.length" class="px-4 py-6 text-moon-12 text-muted" data-testid="sources-empty">
         {{ t("stats.sources.empty") }}
       </p>
 
@@ -44,10 +44,10 @@ function shareOf(source: StatsSource) {
             :data-source="source.source"
             :data-medium="source.medium"
           >
-            <UITable.Cell class="font-semibold">{{ source.source }}</UITable.Cell>
-            <UITable.Cell class="text-trunks">{{ mediumLabel(source.medium) }}</UITable.Cell>
-            <UITable.Cell class="text-right">{{ source.views }}</UITable.Cell>
-            <UITable.Cell class="text-right text-trunks">{{ shareOf(source) }}</UITable.Cell>
+            <UITable.Cell class="px-4 py-3 font-semibold">{{ source.source }}</UITable.Cell>
+            <UITable.Cell class="px-4 py-3 text-muted">{{ mediumLabel(source.medium) }}</UITable.Cell>
+            <UITable.Cell class="px-4 py-3 text-right tabular-nums">{{ source.views }}</UITable.Cell>
+            <UITable.Cell class="px-4 py-3 text-right text-muted tabular-nums">{{ shareOf(source) }}</UITable.Cell>
           </UITable.Row>
         </UITable.Body>
       </UITable.Root>

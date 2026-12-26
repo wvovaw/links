@@ -49,8 +49,8 @@ const describePoint = (row: ChartRow) => describeDay(row, props.metric);
     the card the whole page, at a desktop size, so a phone scrolls sideways instead of the chart re-measuring.
   -->
   <div
-    class="relative text-piccolo"
-    :class="compact ? 'h-6 w-20' : 'h-32 w-full [contain:inline-size]'"
+    class="series-chart relative text-accent"
+    :class="compact ? 'h-6 w-20' : 'h-32 w-full [contain:inline-size] chart-grid'"
     data-chart
     :data-metric="metric"
     :data-rows="rows.length"
@@ -59,7 +59,7 @@ const describePoint = (row: ChartRow) => describeDay(row, props.metric);
     <svg v-if="!compact" class="absolute size-0" aria-hidden="true">
       <defs>
         <linearGradient id="traffic-chart-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="currentColor" stop-opacity="0.35" />
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.28" />
           <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
         </linearGradient>
       </defs>
@@ -87,7 +87,14 @@ const describePoint = (row: ChartRow) => describeDay(row, props.metric);
         <VisLine v-if="compact" :x="x" :y="y" :color="stroke" :line-width="2" />
         <template v-else>
           <VisArea :x="x" :y="y" :color="fill" :line="true" :line-color="stroke" :line-width="2" />
-          <VisAxis type="x" :tick-values="ticks" :tick-format="formatTick" :grid-line="false" :domain-line="false" />
+          <VisAxis
+            type="x"
+            :tick-values="ticks"
+            :tick-format="formatTick"
+            :grid-line="false"
+            :domain-line="false"
+            :tick-line="false"
+          />
           <VisCrosshair :template="describePoint" />
           <VisTooltip />
         </template>
@@ -95,3 +102,46 @@ const describePoint = (row: ChartRow) => describeDay(row, props.metric);
     </ClientOnly>
   </div>
 </template>
+
+<style scoped>
+/* Hairline grid under the series and the semantic roles for the library's own axis and tooltip. */
+.series-chart {
+  --vis-axis-tick-color: var(--line);
+  --vis-axis-domain-color: var(--line);
+  --vis-axis-grid-color: var(--line);
+  --vis-axis-tick-label-color: var(--muted);
+  --vis-axis-label-color: var(--muted);
+  --vis-axis-tick-label-font-size: 10px;
+  --vis-axis-tick-label-weight: 500;
+  --vis-axis-font-family: var(--jetbrains-mono), ui-monospace, monospace;
+  --vis-font-family: var(--jetbrains-mono), ui-monospace, monospace;
+  --vis-dark-axis-tick-color: var(--line);
+  --vis-dark-axis-domain-color: var(--line);
+  --vis-dark-axis-grid-color: var(--line);
+  --vis-dark-axis-tick-label-color: var(--muted);
+  --vis-dark-axis-label-color: var(--muted);
+  --vis-crosshair-line-stroke-color: var(--line-strong);
+  --vis-crosshair-circle-stroke-color: var(--surface);
+  --vis-dark-tooltip-background-color: var(--surface);
+  --vis-dark-tooltip-border-color: var(--line-strong);
+  --vis-dark-tooltip-text-color: var(--ink);
+}
+
+.chart-grid {
+  background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 100% 32px;
+}
+
+.series-chart :deep([class*="-tooltip"]) {
+  --vis-tooltip-background-color: var(--surface);
+  --vis-tooltip-border-color: var(--line-strong);
+  --vis-tooltip-text-color: var(--ink);
+  --vis-tooltip-border-radius: 0;
+  --vis-tooltip-box-shadow: none;
+  --vis-tooltip-padding: 6px 8px;
+  --vis-tooltip-transition-duration: 120ms;
+  font-family: var(--jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+</style>
