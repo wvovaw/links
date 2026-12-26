@@ -74,9 +74,11 @@ async function copy() {
         :key="channel.id"
         size="xs"
         variant="outline"
+        :color="active === channel.id ? 'hit' : 'piccolo'"
         :icon="channel.icon"
         :data-channel="channel.id"
         :data-active="active === channel.id ? 'true' : 'false'"
+        :class="active === channel.id ? 'bg-accent-soft!' : ''"
         @click="pick(channel)"
       >
         {{ t(`share.channels.${channel.id}`) }}
@@ -85,15 +87,15 @@ async function copy() {
 
     <div class="grid gap-3 sm:grid-cols-3">
       <label class="flex flex-col gap-1">
-        <span class="text-moon-12 text-trunks">{{ t("share.fields.source") }}</span>
+        <span class="text-moon-12 lowercase text-muted">{{ t("share.fields.source") }}</span>
         <UIInput v-model="source" data-field="source" full-width :placeholder="t('share.fields.sourcePlaceholder')" />
       </label>
       <label class="flex flex-col gap-1">
-        <span class="text-moon-12 text-trunks">{{ t("share.fields.medium") }}</span>
+        <span class="text-moon-12 lowercase text-muted">{{ t("share.fields.medium") }}</span>
         <UIInput v-model="medium" data-field="medium" full-width :placeholder="t('share.fields.mediumPlaceholder')" />
       </label>
       <label class="flex flex-col gap-1">
-        <span class="text-moon-12 text-trunks">{{ t("share.fields.campaign") }}</span>
+        <span class="text-moon-12 lowercase text-muted">{{ t("share.fields.campaign") }}</span>
         <UIInput
           v-model="campaign"
           data-field="campaign"
@@ -105,7 +107,7 @@ async function copy() {
 
     <div ref="box" class="flex items-end gap-2">
       <label class="flex min-w-0 flex-1 flex-col gap-1">
-        <span class="text-moon-12 text-trunks">{{ t("share.link") }}</span>
+        <span class="text-moon-12 lowercase text-muted">{{ t("share.link") }}</span>
         <UIInput :model-value="url" data-url read-only full-width />
       </label>
       <UIButton
@@ -119,14 +121,16 @@ async function copy() {
       </UIButton>
     </div>
 
-    <p v-if="manual" class="text-moon-12 text-chichi" data-testid="copy-hint">
+    <p v-if="manual" class="text-moon-12 text-danger" data-testid="copy-hint">
       {{ t("share.copyManually") }}
     </p>
 
     <!-- The drawing is the qr library's own markup, with its colours and its capacity checked where it is built. -->
     <div v-if="qr" class="flex flex-col items-center gap-2">
-      <span class="text-moon-12 text-trunks">{{ t("share.qr") }}</span>
-      <div data-qr class="h-42 w-42" v-html="qr" />
+      <span class="text-moon-12 lowercase text-muted">{{ t("share.qr") }}</span>
+      <div class="border border-line bg-surface p-2">
+        <div data-qr class="h-42 w-42" v-html="qr" />
+      </div>
     </div>
   </div>
 </template>
