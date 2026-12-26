@@ -168,11 +168,11 @@ verifies the whole tree after all stacks are present.
 
 - **Branch/base:** `feat/redesign-shell` ← `feat/redesign-data-navigation`.
 - **Scope:** rebuild `app/layouts/default.vue` + `widgets/top-navbar` + `widgets/user-dropdown-menu`
-  + `entities/session/ui/user-dropdown` + `features/ui-theme/ui/toggle-theme.vue` +
-  `features/localization/ui/change-language.vue` into the 48px console top bar from prototype I:
-  square brand mark + lowercase `links / studio` wordmark, inline mono nav
-  (`dashboard / links / account`) with active 2px accent underline, right side saved/theme/language
-  and user chip or sign-in link; responsive mobile navigation; update `--navbar-height`.
+  - `entities/session/ui/user-dropdown` + `features/ui-theme/ui/toggle-theme.vue` +
+    `features/localization/ui/change-language.vue` into the 48px console top bar from prototype I:
+    square brand mark + lowercase `links / studio` wordmark, inline mono nav
+    (`dashboard / links / account`) with active 2px accent underline, right side saved/theme/language
+    and user chip or sign-in link; responsive mobile navigation; update `--navbar-height`.
 - **Acceptance criteria:** light/dark/auto and logged-in/out states render correctly; navigation
   routes unchanged; mobile layout has no overflow; existing tests pass; `pnpm verify` green;
   screenshot attached.
