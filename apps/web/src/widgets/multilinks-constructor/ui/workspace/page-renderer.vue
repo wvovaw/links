@@ -2,6 +2,7 @@
 import type { IBlock } from "@links/blocks";
 
 import { animations, dragAndDrop, tearDown } from "@formkit/drag-and-drop";
+import { BLOCK_META } from "@links/blocks";
 // oxlint-disable-next-line import/no-unassigned-import
 import "~shared/blocks/theme.css";
 import { resolvePageStyle, useBlocksResolver, visibleBlocks } from "~shared/blocks";
@@ -10,6 +11,7 @@ import { useConstructorStore } from "../../model";
 import PageBlock from "./page-block.vue";
 
 const { resolve } = useBlocksResolver();
+const { t, te } = useI18n();
 
 const constructorStore = useConstructorStore();
 const { selectedBlockId, blocks, theme, background } = storeToRefs(constructorStore);
@@ -32,6 +34,11 @@ const visibleIds = computed(() => new Set(visibleBlocks(blocks.value, new Date()
 
 function isHiddenBlock(block: IBlock) {
   return !visibleIds.value.has(block.id);
+}
+
+function blockLabel(name: IBlock["name"]) {
+  const key = `blocks.${name}.label`;
+  return te(key) ? t(key) : BLOCK_META[name].label;
 }
 
 const draggableRoot = ref<HTMLElement>();
@@ -79,7 +86,8 @@ onBeforeUnmount(() => {
     <div class="link__container">
       <button
         v-if="!blocks.length"
-        class="w-full border-(2 dashed) border-beerus rounded-moon-i-sm p-6 text-trunks transition-colors hover:(border-piccolo text-bulma)"
+        type="button"
+        class="w-full border border-dashed border-line-strong bg-field px-6 py-8 font-mono text-xs lowercase text-muted transition-colors duration-150 hover:(border-accent bg-accent-soft text-accent) focus-visible:(outline-solid outline-2 outline-offset-2 outline-accent)"
         data-testid="empty-page-add-block"
         @click="emit('insert', 0)"
       >
@@ -93,6 +101,7 @@ onBeforeUnmount(() => {
           :is-hidden="isHiddenBlock(block)"
           :index="index"
           :is-last="index === blocks.length - 1"
+          :label="blockLabel(block.name)"
           @select="selectBlock(block.id)"
           @insert="(at) => emit('insert', at)"
         >

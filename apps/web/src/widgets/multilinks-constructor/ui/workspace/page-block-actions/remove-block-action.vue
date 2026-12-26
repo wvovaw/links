@@ -8,8 +8,9 @@ defineProps<{
 
 const constructorStore = useConstructorStore();
 const { removeBlock } = constructorStore;
+const { t } = useI18n();
 </script>
 
 <template>
-  <ActionButton icon="i-lucide:trash" @click="removeBlock(blockId)" />
+  <ActionButton icon="i-lucide:trash" :label="t('constructor.blockActions.remove')" @click="removeBlock(blockId)" />
 </template>

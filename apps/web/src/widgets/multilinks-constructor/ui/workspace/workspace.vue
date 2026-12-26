@@ -33,23 +33,33 @@ defineExpose({ openPalette });
 </script>
 
 <template>
-  <div class="h-full min-h-0 flex-auto">
+  <div class="relative h-full min-h-0 flex-auto">
     <UIScrollArea class="h-full" bar-class="rounded-none" thumb-class="bg-muted">
-      <div class="grid w-full place-content-center md:py-2">
+      <div class="canvas-grid grid min-h-full w-full place-content-center px-4 py-8">
         <PageRenderer v-if="isMobile" @insert="openPalette" />
         <PhoneMockup v-else>
-          <PageRenderer class="rounded-40px" @insert="openPalette" />
+          <PageRenderer @insert="openPalette" />
         </PhoneMockup>
       </div>
     </UIScrollArea>
     <UISheet.Root v-model:open="isPaletteOpen">
-      <UISheet.Content side="left">
-        <UISheet.Header>
-          <UISheet.Title>Add Block</UISheet.Title>
-          <UISheet.Subtitle>Select a block to add</UISheet.Subtitle>
+      <UISheet.Content side="left" class="flex flex-col gap-0! p-0!">
+        <UISheet.Header class="shrink-0 px-3 py-2! pr-10! text-left">
+          <UISheet.Title class="text-xs! font-semibold lowercase">Add Block</UISheet.Title>
+          <UISheet.Subtitle class="text-[10px]! lowercase">Select a block to add</UISheet.Subtitle>
         </UISheet.Header>
-        <BlocksList @select="insertBlock" />
+        <div class="min-h-0 flex-1 overflow-y-auto">
+          <BlocksList @select="insertBlock" />
+        </div>
       </UISheet.Content>
     </UISheet.Root>
   </div>
 </template>
+
+<style scoped>
+.canvas-grid {
+  background-color: var(--canvas);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+</style>

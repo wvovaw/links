@@ -26,13 +26,13 @@ function setPublished(value: boolean) {
       target="_blank"
       :title="url.href"
       :aria-label="t('constructor.preview')"
-      class="hidden min-w-0 items-center gap-1 text-moon-10 text-muted transition-colors duration-150 hover:text-ink sm:inline-flex"
+      class="hidden min-w-0 items-center gap-1 text-[10px] text-muted transition-colors duration-150 hover:text-accent sm:inline-flex"
     >
       <span class="max-w-32 truncate">{{ url.pathname }}</span>
       <span class="i-lucide:external-link h-3 w-3 shrink-0" aria-hidden="true" />
     </NuxtLink>
     <div class="flex shrink-0 items-center gap-1.5">
-      <label for="publish-link-switch" class="hidden text-moon-9 text-muted lowercase lg:inline">
+      <label for="publish-link-switch" class="hidden text-[9px] text-muted lowercase lg:inline">
         {{ t("constructor.publish") }}
       </label>
       <UISwitch
