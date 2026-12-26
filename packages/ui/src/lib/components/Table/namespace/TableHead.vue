@@ -7,7 +7,10 @@ const props = defineProps<{
 </script>
 
 <template>
-  <th class="h-12 px-4 text-left align-middle font-bold text-trunks [&:has([role=checkbox])]:pr-0" :class="props.class">
+  <th
+    class="h-10 px-4 text-left align-middle font-mono text-moon-12 font-medium text-muted [&:has([role=checkbox])]:pr-0"
+    :class="props.class"
+  >
     <slot />
   </th>
 </template>

@@ -6,17 +6,17 @@ import { TabsTrigger, type TabsTriggerProps, useForwardProps } from "reka-ui";
 import { computed, inject } from "vue";
 
 const tabsTriggerVariants = cva(
-  "flex items-center justify-center w-full overflow-clip whitespace-nowrap font-medium cursor-pointer duration-300",
+  "flex w-full cursor-pointer items-center justify-center overflow-clip whitespace-nowrap rounded-none font-mono font-medium transition-colors duration-150 focus-visible:(outline-solid outline-2 outline-offset--2 outline-accent) motion-reduce:transition-none data-[disabled]:(cursor-not-allowed opacity-60)",
   {
     variants: {
       variant: {
-        pill: "rounded-moon-i-sm transition-colors data-[active=true]:text-goten data-[active=false]:text-trunks data-[active=false]:hover:bg-heles data-[active=true]:bg-popo",
-        tab: "relative after:absolute after:content-[''] after:start-0 after:bottom-0 after:w-full after:bg-piccolo after:transition-transform after:duration-300 ltr:hover:after:origin-top-left rtl:hover:after:origin-top-right data-[state=active]:(after:scale-y-100 ltf:after:origin-top-left rtl:after:origin-top-right after:scale-x-100 text-piccolo) data-[state=inactive](text-bulma ltr:after:origin-top-left rtl:after:origin-top-right after:scale-x-0 after:scale-y-100)",
+        pill: "rounded-none data-[state=inactive]:(text-muted hover:(bg-surface text-ink)) data-[state=active]:(bg-accent text-on-accent)",
+        tab: "relative -mb-px border-b-2 border-transparent data-[state=inactive]:(text-muted hover:(border-line-strong text-ink)) data-[state=active]:(border-accent text-ink)",
       },
       size: {
-        sm: "px-2 py-0.6 gap-1 text-moon-12 ",
-        md: "px-3 py-1 gap-1 text-moon-14 ",
-        lg: "px-4 py-2 gap-2 text-moon-14 ",
+        sm: "gap-1 text-moon-12",
+        md: "gap-1 text-moon-14",
+        lg: "gap-2 text-moon-14",
       },
       disabled: {
         true: "cursor-not-allowed opacity-60",
@@ -24,10 +24,14 @@ const tabsTriggerVariants = cva(
       },
     },
     compoundVariants: [
-      { variant: "tab", size: ["sm", "md"], class: "after:h-[2px]" },
-      { variant: "tab", size: "lg", class: "after:h-[3px]" },
-      { variant: "tab", disabled: false, class: "hover:after:scale-100 hover:text-piccolo" },
-      { variant: "pill", disabled: true, class: "hover:bg-transparent!" },
+      { variant: "pill", size: "sm", class: "h-8 px-2.5" },
+      { variant: "pill", size: "md", class: "h-9 px-3" },
+      { variant: "pill", size: "lg", class: "h-10 px-4" },
+      { variant: "tab", size: "sm", class: "px-2 py-2" },
+      { variant: "tab", size: "md", class: "px-3 py-2" },
+      { variant: "tab", size: "lg", class: "px-4 py-2.5" },
+      { variant: "pill", disabled: true, class: "data-[state=inactive]:hover:(bg-transparent! text-muted!)" },
+      { variant: "tab", disabled: true, class: "hover:border-transparent!" },
     ],
   },
 );

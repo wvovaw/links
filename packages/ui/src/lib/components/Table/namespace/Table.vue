@@ -8,7 +8,7 @@ const props = defineProps<{
 
 <template>
   <div class="relative w-full overflow-auto">
-    <table class="w-full caption-bottom text-moon-14" :class="props.class">
+    <table class="w-full caption-bottom font-mono text-moon-14 text-ink" :class="props.class">
       <slot />
     </table>
   </div>

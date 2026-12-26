@@ -17,7 +17,7 @@ const forwardedProps = useForwardProps(delegatedProps);
 </script>
 
 <template>
-  <AccordionItem v-bind="forwardedProps" class="w-full" :class="props.class">
+  <AccordionItem v-bind="forwardedProps" class="w-full border-b border-line last:border-b-0" :class="props.class">
     <slot />
   </AccordionItem>
 </template>

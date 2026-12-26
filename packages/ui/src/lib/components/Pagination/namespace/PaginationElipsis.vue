@@ -14,7 +14,11 @@ const delegatedProps = computed(() => {
 </script>
 
 <template>
-  <PaginationEllipsis v-bind="delegatedProps" class="w-9 h-9 flex items-center justify-center" :class="[props.class]">
+  <PaginationEllipsis
+    v-bind="delegatedProps"
+    class="flex h-8 w-8 items-center justify-center font-mono text-moon-14 text-muted"
+    :class="[props.class]"
+  >
     <slot>
       <span class="i-lucide:more-horizontal" />
     </slot>

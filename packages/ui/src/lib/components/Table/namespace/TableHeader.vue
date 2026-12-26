@@ -7,7 +7,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <thead class="[&_tr]:border-b border-beerus" :class="props.class">
+  <thead class="[&_tr]:border-b [&_tr]:border-line" :class="props.class">
     <slot />
   </thead>
 </template>

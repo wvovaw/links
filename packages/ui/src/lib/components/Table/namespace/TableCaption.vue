@@ -7,7 +7,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <caption class="mt-4 text-moon-10-caption text-trunks" :class="props.class">
+  <caption class="mt-4 text-moon-10-caption text-muted" :class="props.class">
     <slot />
   </caption>
 </template>

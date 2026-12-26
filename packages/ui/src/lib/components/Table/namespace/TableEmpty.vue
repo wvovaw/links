@@ -23,7 +23,7 @@ const delegatedProps = computed(() => {
 <template>
   <TableRow>
     <TableCell
-      class="p-4 whitespace-nowrap align-middle text-moon-16 text-bulma"
+      class="p-4 whitespace-nowrap align-middle text-moon-14 text-muted"
       :class="props.class"
       v-bind="delegatedProps"
     >
