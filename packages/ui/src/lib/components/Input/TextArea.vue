@@ -13,7 +13,7 @@ const textAreaVariants = cva("", {
       none: "resize-none",
     },
     disabled: { true: "", false: "" },
-    error: { true: "", false: "" },
+    error: { true: "input-error", false: "" },
   },
   compoundVariants: [],
   defaultVariants: {
@@ -90,6 +90,6 @@ onMounted(() => {
 <style scoped>
 @import "./input.css";
 textarea {
-  @apply w-full p-4 leading-6 rounded-moon-i-sm input-dt-shared;
+  @apply w-full p-3 leading-6;
 }
 </style>

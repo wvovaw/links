@@ -3,13 +3,13 @@ import { useVModel } from "@vueuse/core";
 import { type VariantProps, cva } from "cva";
 import { type HTMLAttributes, type InputTypeHTMLAttribute, onMounted, onUpdated, ref, watch } from "vue";
 
-const inputVariants = cva(``, {
+const inputVariants = cva("", {
   variants: {
     color: { piccolo: "i-piccolo", hit: "i-hit" },
     size: { sm: "i-sm", md: "i-md", lg: "i-lg" },
-    fullWidth: { true: "w-full max-w-full ", false: "" },
+    fullWidth: { true: "w-full max-w-full", false: "" },
     disabled: { true: "", false: "" },
-    error: { true: "", false: "" },
+    error: { true: "input-error", false: "" },
   },
   compoundVariants: [],
   defaultVariants: {
@@ -110,14 +110,14 @@ onMounted(() => {
 /* Sizes */
 .i-sm {
   height: 2rem;
-  @apply leading-8 rounded-moon-i-xs input-dt-shared;
+  @apply leading-8;
 }
 .i-md {
   height: 2.5rem;
-  @apply leading-10 rounded-moon-i-sm input-dt-shared;
+  @apply leading-10;
 }
 .i-lg {
   height: 3rem;
-  @apply leading-[3rem] rounded-moon-i-sm input-lg-dt-shared;
+  @apply leading-[3rem];
 }
 </style>

@@ -1,39 +1,38 @@
 <script setup lang="ts">
-import { useElementHover } from "@vueuse/core";
 import { type VariantProps, cva } from "cva";
 import { Primitive, type PrimitiveProps } from "reka-ui";
-import { type ButtonHTMLAttributes, type HTMLAttributes, ref, useSlots } from "vue";
+import { type ButtonHTMLAttributes, type HTMLAttributes, useSlots } from "vue";
 
-const btnEl = ref<HTMLElement | null>(null);
-const isHovered = useElementHover(btnEl);
 const sl = useSlots();
 const noChildren = !sl?.default; // checking if default slot is empty
 
 const buttonVariants = cva(
-  "relative z-0 flex justify-center items-center font-medium no-underline overflow-hidden whitespace-nowrap select-none transition-(colors shadow transform) duration-200 ",
+  "relative inline-flex shrink-0 justify-center items-center gap-2 rounded-none border font-mono font-semibold no-underline whitespace-nowrap select-none transition-(colors shadow transform) duration-150 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none disabled:(opacity-50 cursor-not-allowed)",
   {
     variants: {
       variant: {
-        fill: "focus:(ring-3 outline-none)",
-        outline: "bg-transparent ring-inset ring-1 focus:(ring-3 outline-none) font-semibold",
-        ghost: "bg-transparent text-trunks focus:(ring-1 outline-none)",
-        link: "text-bulma bg-transparent ring-none underline-offset-4 hover:underline",
+        fill: "",
+        outline: "bg-transparent",
+        ghost: "bg-transparent border-transparent",
+        link: "bg-transparent border-transparent underline-offset-4",
       },
       size: {
-        xs: "h-6  text-moon-12 rounded-moon-i-xs",
-        sm: "h-8  text-moon-14 rounded-moon-i-sm",
-        md: "h-10 text-moon-14 rounded-moon-i-sm ",
-        lg: "h-12 text-moon-16 rounded-moon-i-sm",
-        xl: "h-14 text-moon-16 rounded-moon-i-md",
+        xs: "h-6 text-moon-12",
+        sm: "h-8 text-moon-14",
+        md: "h-10 text-moon-14",
+        lg: "h-12 text-moon-16",
+        xl: "h-14 text-moon-16",
       },
       color: { piccolo: "", hit: "", roshi: "", chichi: "", krillin: "" },
       fullWidth: { true: "w-full", false: "" },
       hasIconOrLoading: { true: "", false: "" },
       iconOnly: { true: "", false: "" },
       iconPos: { left: "", right: "" },
-
-      disabled: { true: "opacity-60 cursor-not-allowed", false: "" },
-      animation: { error: "animate-error bg-chichi! ring-chichi-60!", pulse: "animate-pulse2" },
+      disabled: { true: "opacity-50 cursor-not-allowed", false: "" },
+      animation: {
+        error: "animate-error bg-danger! text-on-accent! border-danger! ring-danger!",
+        pulse: "animate-pulse2",
+      },
     },
     compoundVariants: [
       /* Sizing and paddings for icon-only buttons */
@@ -43,7 +42,7 @@ const buttonVariants = cva(
       { iconOnly: true, size: ["lg"], class: "h-12! w-12!" },
       { iconOnly: true, size: ["xl"], class: "h-14! w-14!" },
 
-      /* Sizing and paddings withou icons */
+      /* Sizing and paddings without icons */
       { hasIconOrLoading: false, size: ["xs"], class: "px-2 py-1" },
       { hasIconOrLoading: false, size: ["sm"], class: "px-3 py-1" },
       { hasIconOrLoading: false, size: ["md"], class: "px-4 py-2" },
@@ -62,55 +61,49 @@ const buttonVariants = cva(
       { iconOnly: false, hasIconOrLoading: true, iconPos: "left", size: ["xl"], class: "ps-4 pe-5 py-4 gap-2" },
       { iconOnly: false, hasIconOrLoading: true, iconPos: "right", size: ["xl"], class: "ps-5 pe-4 py-4 gap-2" },
 
-      /* scale animation */
-      { disabled: false, variant: ["fill", "outline", "ghost"], class: "active:scale-90" },
-      /* Fill buttons */
+      /* Fill buttons: primary CTA on the accent surface */
       {
-        variant: ["fill"],
-        color: ["piccolo"],
-        class: "text-goten bg-piccolo [box-shadow:_0_0_0_0_var(--piccolo)] ring-jiren",
+        variant: "fill",
+        color: ["piccolo", "hit", "krillin"],
+        class: "border-accent bg-accent text-on-accent shadow-hard",
       },
-      { variant: ["fill"], color: ["hit"], class: "text-goten bg-hit [box-shadow:_0_0_0_0_var(--hit)] ring-jira" },
+      { variant: "fill", color: "chichi", class: "border-danger bg-danger text-on-accent shadow-hard" },
+      { variant: "fill", color: "roshi", class: "border-success bg-success text-on-accent shadow-hard" },
+      /* Enabled fill buttons press into their hard offset shadow */
       {
-        variant: ["fill"],
-        color: ["chichi"],
-        class: "text-popo bg-chichi [box-shadow:_0_0_0_0_var(--chichi)] ring-chichi-60",
-      },
-      {
-        variant: ["fill"],
-        color: ["krillin"],
-        class: "text-popo bg-krillin [box-shadow:_0_0_0_0_var(--krillin)] ring-krillin-60",
-      },
-      {
-        variant: ["fill"],
-        color: ["roshi"],
-        class: "text-bulma bg-roshi [box-shadow:_0_0_0_0_var(--roshi)] ring-roshi-60",
-      },
-      /* Outline buttons */
-      { variant: ["outline"], color: ["piccolo"], class: "text-piccolo ring-piccolo" },
-      { variant: ["outline"], color: ["hit"], class: "text-hit ring-hit" },
-      { variant: ["outline"], color: ["chichi"], class: "text-chichi ring-chichi" },
-      { variant: ["outline"], color: ["krillin"], class: "text-krillin ring-krillin" },
-      { variant: ["outline"], color: ["roshi"], class: "text-roshi ring-roshi" },
-      /* Ghost buttons (only enabled colored) */
-      {
-        variant: ["ghost"],
-        color: ["piccolo", "hit", "chichi", "krillin", "roshi"],
+        variant: "fill",
         disabled: false,
-        class: "hover:text-bulma ring-bulma focus:ring-1px",
+        class:
+          "hover:brightness-95 motion-safe:hover:translate-x-[-1px] motion-safe:hover:translate-y-[-1px] motion-safe:hover:shadow-[3px_3px_0_var(--hard)] motion-safe:active:translate-x-[2px] motion-safe:active:translate-y-[2px] motion-safe:active:shadow-none",
       },
+      /* Outline buttons: quiet secondary, colored only by its semantic role */
+      { variant: "outline", color: "piccolo", class: "border-line-strong text-ink" },
+      { variant: "outline", color: ["hit", "krillin"], class: "border-accent text-accent" },
+      { variant: "outline", color: "chichi", class: "border-danger text-danger" },
+      { variant: "outline", color: "roshi", class: "border-success text-success" },
+      { variant: "outline", disabled: false, color: "piccolo", class: "hover:bg-field" },
+      { variant: "outline", disabled: false, color: ["hit", "krillin"], class: "hover:bg-accent-soft" },
+      { variant: "outline", disabled: false, color: "chichi", class: "hover:bg-accent-soft" },
+      { variant: "outline", disabled: false, color: "roshi", class: "hover:bg-field" },
+      /* Ghost buttons */
+      { variant: "ghost", color: ["piccolo", "hit", "krillin"], class: "text-muted" },
+      { variant: "ghost", color: "chichi", class: "text-danger" },
+      { variant: "ghost", color: "roshi", class: "text-success" },
+      { variant: "ghost", disabled: false, color: ["piccolo", "hit", "krillin"], class: "hover:(bg-field text-ink)" },
+      { variant: "ghost", disabled: false, color: "chichi", class: "hover:(bg-accent-soft text-danger)" },
+      { variant: "ghost", disabled: false, color: "roshi", class: "hover:(bg-field text-success)" },
       /* Link buttons */
-      { variant: ["link"], color: ["piccolo"], class: "text-piccolo font-semibold" },
-      { variant: ["link"], color: ["hit"], class: "text-hit font-semibold" },
-      { variant: ["link"], color: ["chichi"], class: "text-chichi font-semibold" },
-      { variant: ["link"], color: ["krillin"], class: "text-krillin font-semibold" },
-      { variant: ["link"], color: ["roshi"], class: "text-roshi font-semibold" },
+      { variant: "link", color: ["piccolo", "hit", "krillin"], class: "text-accent" },
+      { variant: "link", color: "chichi", class: "text-danger" },
+      { variant: "link", color: "roshi", class: "text-success" },
+      { variant: "link", disabled: false, class: "hover:underline" },
     ],
     defaultVariants: {
       variant: "fill",
       color: "piccolo",
       size: "md",
       fullWidth: false,
+      disabled: false,
     },
   },
 );
@@ -161,7 +154,6 @@ const props = withDefaults(
 
 <template>
   <Primitive
-    ref="btnEl"
     :class="[
       buttonVariants({
         variant,
@@ -172,7 +164,7 @@ const props = withDefaults(
         iconPos,
         iconOnly: noChildren,
         animation,
-        disabled,
+        disabled: !!disabled,
       }),
       props.class,
     ]"
@@ -192,19 +184,6 @@ const props = withDefaults(
       v-if="iconPos === 'right' && (icon || loading)"
       aria-hidden="true"
       :class="[icon, buttonIconVariants({ iconPos, fullWidth, loading })]"
-    />
-    <span
-      v-show="!disabled"
-      aria-hidden="true"
-      class="z-[-1] block absolute inset-0 pointer-events-none transition-background-color duration-[.2s] ease-in-out"
-      :class="{
-        'bg-heles': isHovered && ['fill', 'outline'].includes(variant!),
-        'bg-jiren': isHovered && variant === 'ghost' && color === 'piccolo',
-        'bg-jira': isHovered && variant === 'ghost' && color === 'hit',
-        'bg-chichi-60': isHovered && variant === 'ghost' && color === 'chichi',
-        'bg-roshi-60': isHovered && variant === 'ghost' && color === 'roshi',
-        'bg-krillin-60': isHovered && variant === 'ghost' && color === 'krillin',
-      }"
     />
   </Primitive>
 </template>
