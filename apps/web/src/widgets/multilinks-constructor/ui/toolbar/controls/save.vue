@@ -3,14 +3,27 @@ import { UIButton, UITooltip } from "@links/ui";
 
 import { useConstructorStore } from "../../../model";
 
-const { saveCurrentState } = useConstructorStore();
+const { t } = useI18n();
+const store = useConstructorStore();
+const { saveCurrentState } = store;
+const isDirty = computed(() => store.hasUnsavedChanges());
 </script>
 
 <template>
-  <UITooltip attach-side="right">
+  <UITooltip attach-side="bottom">
     <template #trigger>
-      <UIButton icon="i-lucide:save" variant="ghost" @click="saveCurrentState" />
+      <UIButton
+        icon="i-lucide:save"
+        variant="fill"
+        size="sm"
+        :disabled="!isDirty"
+        :aria-label="t('constructor.save')"
+        data-testid="constructor-save"
+        @click="saveCurrentState"
+      >
+        <span class="hidden lowercase sm:inline">{{ t("constructor.save") }}</span>
+      </UIButton>
     </template>
-    <template #content> Save changes </template>
+    <template #content>{{ t("constructor.saveChanges") }}</template>
   </UITooltip>
 </template>

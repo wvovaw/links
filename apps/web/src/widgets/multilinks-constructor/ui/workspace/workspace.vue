@@ -7,17 +7,17 @@ import { PhoneMockup } from "~shared/ui/phone-mockup";
 import { useConstructorStore } from "../../model";
 import { useConstructorData } from "../../model/provider";
 import { BlocksList } from "../blocks-list";
-import { LinkNamePreview } from "../link-name-preview";
 import PageRenderer from "./page-renderer.vue";
 
 const { isMobile, selectView } = useConstructorData();
 const { addBlock } = useConstructorStore();
+const { blocks } = storeToRefs(useConstructorStore());
 
 /* The gap a palette pick will insert into; the marker that was clicked sets it. */
 const insertIndex = ref<number | null>(null);
 const isPaletteOpen = ref(false);
 
-function openPalette(index: number) {
+function openPalette(index: number = blocks.value.length) {
   insertIndex.value = index;
   isPaletteOpen.value = true;
 }
@@ -27,13 +27,15 @@ function insertBlock(name: BlockName) {
   selectView("blocks");
   isPaletteOpen.value = false;
 }
+
+/* The block tree appends through the same sheet. */
+defineExpose({ openPalette });
 </script>
 
 <template>
   <div class="h-full min-h-0 flex-auto">
-    <UIScrollArea class="h-full" bar-class="rounded-none" thumb-class="bg-trunks">
+    <UIScrollArea class="h-full" bar-class="rounded-none" thumb-class="bg-muted">
       <div class="grid w-full place-content-center md:py-2">
-        <LinkNamePreview />
         <PageRenderer v-if="isMobile" @insert="openPalette" />
         <PhoneMockup v-else>
           <PageRenderer class="rounded-40px" @insert="openPalette" />

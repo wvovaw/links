@@ -1,5 +1,9 @@
+import { createBlock } from "@links/blocks";
 import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { computed } from "vue";
+import { useLinksStore } from "~entities/links";
+import { LinkStatus } from "~shared/api/backend";
 
 import { useConstructorStore } from "../model";
 
@@ -103,5 +107,36 @@ describe("testing constructor store insertion", () => {
 
     expect(store.blocks).toHaveLength(1);
     expect(store.selectedBlockId).toBe(store.blocks[0]?.id);
+  });
+});
+
+describe("testing constructor save state", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    useConstructorStore().blocks.length = 0;
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("tracks publish status and block edits as unsaved in a computed reader", async () => {
+    const store = useConstructorStore();
+    store.linkId = "link-1";
+    store.setBlocks([createBlock("Avatar", "avatar-1")]);
+    vi.spyOn(useLinksStore(), "updateLink").mockResolvedValue(true);
+    await store.saveCurrentState();
+
+    const dirty = computed(() => store.hasUnsavedChanges());
+    expect(dirty.value).toBe(false);
+
+    store.setPublishStatus(LinkStatus.PUBLISHED);
+    expect(dirty.value).toBe(true);
+
+    store.setPublishStatus(LinkStatus.DRAFT);
+    expect(dirty.value).toBe(false);
+
+    store.addBlock("Button");
+    expect(dirty.value).toBe(true);
   });
 });
