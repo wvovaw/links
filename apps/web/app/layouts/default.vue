@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { UIButton } from "@links/ui";
 import { SessionModel, UserDropdown } from "~entities/session";
+import { ChangeLanguage } from "~features/localization";
 import { ToggleTheme } from "~features/ui-theme";
 import { NavigationMenu, TopNavbar } from "~widgets/top-navbar";
 import { UserDropdownMenu } from "~widgets/user-dropdown-menu";
@@ -35,16 +35,20 @@ const { isLogedIn } = storeToRefs(sessionStore);
           <NavigationMenu />
         </template>
         <template #right>
+          <ChangeLanguage />
+          <ToggleTheme icon-only />
           <UserDropdown v-if="isLogedIn">
             <UserDropdownMenu />
           </UserDropdown>
-          <div v-else class="w-fit flex items-center gap-2">
-            <NuxtLinkLocale to="sign-in" aria-label="sign in">
-              <UIButton variant="ghost" size="sm" icon="i-lucide:user" class="rounded-full!" />
-              <span class="sr-only">Sign In</span>
-            </NuxtLinkLocale>
-            <ToggleTheme size="sm" icon-only />
-          </div>
+          <NuxtLinkLocale
+            v-else
+            to="sign-in"
+            :aria-label="t('shell.signIn')"
+            class="inline-flex h-8 items-center gap-1.5 border border-transparent px-2 font-mono text-moon-12 font-semibold text-muted outline-none transition-colors duration-150 hover:(bg-field text-ink) focus-visible:(border-accent outline-solid outline-2 outline-offset-2 outline-accent)"
+          >
+            <span class="i-lucide:log-in h-4 w-4" aria-hidden="true" />
+            <span class="hidden sm:inline">{{ t("shell.signIn") }}</span>
+          </NuxtLinkLocale>
         </template>
       </TopNavbar>
 

@@ -6,28 +6,28 @@ import { useSessionStore } from "../../model";
 const sessionStore = useSessionStore();
 const { user } = storeToRefs(sessionStore);
 
-const [isOpen, toggle] = useToggle(false);
+const isOpen = ref(false);
 </script>
 
 <template>
   <UIDropdownMenu.Root v-model:open="isOpen">
-    <UIDropdownMenu.Trigger @click="toggle">
-      <div class="flex gap-2">
-        <UIAvatar.Root class="border border-beerus" shape="circle">
-          <UIAvatar.Image v-if="user?.avatarUrl" :src="user?.avatarUrl" />
-          <UIAvatar.Fallback>{{ user?.name.substring(0, 2) }}</UIAvatar.Fallback>
-        </UIAvatar.Root>
-        <span class="place-self-center">{{ user?.name }}</span>
-        <span
-          class="i-lucide:chevron-down inline-block h-4 w-4 place-self-center text-trunks transition-transform duration-200"
-          :class="{ 'rotate-180': isOpen }"
-        />
-      </div>
+    <UIDropdownMenu.Trigger
+      :aria-label="user?.name"
+      class="inline-flex h-8 items-center gap-2 border border-transparent px-1.5 font-mono text-moon-12 text-ink outline-none transition-colors duration-150 hover:(border-line-strong) focus-visible:(border-accent outline-solid outline-2 outline-offset-2 outline-accent) data-[state=open]:border-line-strong"
+    >
+      <UIAvatar.Root size="xs" shape="square" class="h-6! w-6!">
+        <UIAvatar.Image v-if="user?.avatarUrl" :src="user.avatarUrl" :alt="user.name" />
+        <UIAvatar.Fallback class="text-moon-10 font-semibold">{{ user?.name?.slice(0, 2) }}</UIAvatar.Fallback>
+      </UIAvatar.Root>
+      <span class="hidden max-w-[10rem] truncate sm:inline">{{ user?.name }}</span>
+      <span
+        class="i-lucide:chevron-down h-3.5 w-3.5 text-muted transition-transform duration-150"
+        :class="{ 'rotate-180': isOpen }"
+        aria-hidden="true"
+      />
     </UIDropdownMenu.Trigger>
-    <UIDropdownMenu.Content class="mx-1 border border-beerus" align="start" :side-offset="20">
-      <slot>
-        <DevOnly> Provide a dropdown menu items </DevOnly>
-      </slot>
+    <UIDropdownMenu.Content align="end" :side-offset="8">
+      <slot />
     </UIDropdownMenu.Content>
   </UIDropdownMenu.Root>
 </template>

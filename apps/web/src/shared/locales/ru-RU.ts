@@ -2,6 +2,19 @@ export default defineI18nLocale(async (_locale) => {
   return {
     "site.sitename": "Links",
 
+    "shell.nav.label": "Основная навигация",
+    "shell.nav.menu": "Меню",
+    "shell.nav.dashboard": "дашборд",
+    "shell.nav.links": "ссылки",
+    "shell.nav.account": "аккаунт",
+    "shell.theme": "Тема",
+    "shell.theme.auto": "авто",
+    "shell.theme.light": "светлая",
+    "shell.theme.dark": "тёмная",
+    "shell.language": "Язык",
+    "shell.signIn": "войти",
+    "shell.signOut": "выйти",
+
     "pages.index.title": "Links: Главная",
     "pages.sign-up.title": "Регистрация",
     "pages.sign-in.title": "Авторизация",
