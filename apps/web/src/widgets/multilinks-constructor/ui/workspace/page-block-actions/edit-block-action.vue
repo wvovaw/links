@@ -8,12 +8,14 @@ import ActionButton from "./action-button.vue";
 defineProps<{
   blockId: string | null;
 }>();
+
+const { t } = useI18n();
 </script>
 
 <template>
   <UIDrawer.Root>
     <UIDrawer.Trigger as-child>
-      <ActionButton icon="i-lucide:pencil" />
+      <ActionButton icon="i-lucide:pencil" :label="t('constructor.blockActions.edit')" />
     </UIDrawer.Trigger>
     <UIDrawer.Content>
       <UIDrawer.Header>

@@ -8,8 +8,13 @@ defineProps<{
 
 const constructorStore = useConstructorStore();
 const { duplicateBlock } = constructorStore;
+const { t } = useI18n();
 </script>
 
 <template>
-  <ActionButton icon="i-lucide:copy" @click="duplicateBlock(blockId)" />
+  <ActionButton
+    icon="i-lucide:copy"
+    :label="t('constructor.blockActions.duplicate')"
+    @click="duplicateBlock(blockId)"
+  />
 </template>
