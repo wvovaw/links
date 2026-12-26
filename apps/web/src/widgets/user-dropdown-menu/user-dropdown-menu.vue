@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { UIDropdownMenu } from "@links/ui";
 import { SignOutButton } from "~features/auth";
-import { ToggleTheme } from "~features/ui-theme";
+
+const { t } = useI18n();
 </script>
 
 <template>
-  <NuxtLinkLocale to="/account">
+  <NuxtLinkLocale to="account">
     <UIDropdownMenu.Item>
-      <UIDropdownMenu.ItemTitle> Account </UIDropdownMenu.ItemTitle>
+      <UIDropdownMenu.ItemTitle>{{ t("shell.nav.account") }}</UIDropdownMenu.ItemTitle>
       <UIDropdownMenu.ItemIcon icon="i-lucide:user" />
     </UIDropdownMenu.Item>
   </NuxtLinkLocale>
@@ -16,11 +17,8 @@ import { ToggleTheme } from "~features/ui-theme";
 
   <UIDropdownMenu.Item>
     <UIDropdownMenu.ItemTitle>
-      <SignOutButton />
+      <SignOutButton>{{ t("shell.signOut") }}</SignOutButton>
     </UIDropdownMenu.ItemTitle>
     <UIDropdownMenu.ItemIcon icon="i-lucide:log-out" />
   </UIDropdownMenu.Item>
-
-  <UIDropdownMenu.Separator />
-  <ToggleTheme variant="ghost" size="xs" full-width />
 </template>

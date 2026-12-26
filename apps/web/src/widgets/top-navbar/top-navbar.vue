@@ -1,16 +1,18 @@
 <template>
-  <nav class="h-4rem w-full flex-inline flex-content-between border-(b-1 beerus) bg-goku px-8 py-3 text-bulma">
-    <div class="w-fit flex justify-between">
-      <slot name="left" />
+  <header class="h-12 w-full shrink-0 border-b border-line bg-surface text-ink">
+    <div class="flex h-full w-full items-center gap-3 px-3 sm:px-4 lg:px-6">
+      <div class="flex min-w-0 items-center gap-3 sm:gap-5">
+        <slot name="left" />
+      </div>
+      <div class="ms-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
+        <slot name="right" />
+      </div>
     </div>
-    <div class="flex grow justify-end">
-      <slot name="right" />
-    </div>
-  </nav>
+  </header>
 </template>
 
 <style>
 :root {
-  --navbar-height: 64px;
+  --navbar-height: 48px;
 }
 </style>
