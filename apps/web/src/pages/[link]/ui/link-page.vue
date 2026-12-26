@@ -62,7 +62,7 @@ if (pageData.value) {
 <template>
   <Html :lang="locale">
     <Body>
-      <main class="min-h-100dvh flex flex-col" :style="pageStyle">
+      <main class="min-h-100dvh flex flex-col font-dm-sans link-page-shell" :style="pageStyle">
         <NotExistPage v-if="error?.status === 404" />
         <LinkPageRenderer v-else :blocks="blocks" :now="now" :slug="link" />
         <LinkFooter />

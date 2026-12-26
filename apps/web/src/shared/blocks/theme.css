@@ -13,8 +13,6 @@
   --links-page-fg: #171515;
   --links-page-overlay: transparent;
   --links-page-radius: 10px;
-  /* A themed page sets the font stack inline; without one the page keeps the font it inherited. */
-  --links-font: inherit;
 
   /* Button */
   --links-theme-button-bg: hsl(215, 94%, 45%);
@@ -48,12 +46,35 @@
   --links-theme-picture-radius: var(--links-page-radius);
 }
 
+/* Themed pages set --links-font inline; themeless pages and the preview keep DM Sans. */
 .link {
   position: relative;
   flex-grow: 1;
   width: 100%;
-  font-family: var(--links-font, inherit);
+  font-family: var(
+    --links-font,
+    var(--dm-sans, "DM Sans"),
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    sans-serif
+  );
   overflow: hidden;
+}
+
+/* The public shell keeps the old body foreground: black in light, white in dark. */
+.link-page-shell {
+  color: #000;
+}
+:root[data-theme="dark"] .link-page-shell {
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .link-page-shell {
+    color: #fff;
+  }
 }
 
 /* The scrim sits under the blocks, so an overlay of 0 leaves the gradient untouched. */

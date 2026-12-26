@@ -6,97 +6,134 @@ export default definePreset((_options?: PresetMoonOptions) => {
     name: "@links/ui-preset",
     theme: {
       colors: {
-        piccolo: {
+        "canvas": {
+          DEFAULT: "var(--canvas)",
+        },
+        "surface": {
+          DEFAULT: "var(--surface)",
+        },
+        "ink": {
+          DEFAULT: "var(--ink)",
+        },
+        "muted": {
+          DEFAULT: "var(--muted)",
+        },
+        "line": {
+          DEFAULT: "var(--line)",
+        },
+        "line-strong": {
+          DEFAULT: "var(--line-strong)",
+        },
+        "accent": {
+          DEFAULT: "var(--accent)",
+        },
+        "on-accent": {
+          DEFAULT: "var(--on-accent)",
+        },
+        "accent-soft": {
+          DEFAULT: "var(--accent-soft)",
+        },
+        "field": {
+          DEFAULT: "var(--field-bg)",
+        },
+        "success": {
+          DEFAULT: "var(--success)",
+        },
+        "danger": {
+          DEFAULT: "var(--danger)",
+        },
+        "piccolo": {
           DEFAULT: "var(--piccolo)",
         },
-        hit: {
+        "hit": {
           DEFAULT: "var(--hit)",
         },
-        beerus: {
+        "beerus": {
           DEFAULT: "var(--beerus)",
         },
-        goku: {
+        "goku": {
           DEFAULT: "var(--goku)",
         },
-        gohan: {
+        "gohan": {
           DEFAULT: "var(--gohan)",
         },
-        bulma: {
+        "bulma": {
           DEFAULT: "var(--bulma)",
         },
-        trunks: {
+        "trunks": {
           DEFAULT: "var(--trunks)",
         },
-        goten: {
+        "goten": {
           DEFAULT: "var(--goten)",
         },
-        popo: {
+        "popo": {
           DEFAULT: "var(--popo)",
         },
-        jiren: {
+        "jiren": {
           DEFAULT: "var(--jiren)",
         },
-        jira: {
+        "jira": {
           DEFAULT: "var(--jira)",
         },
-        heles: {
+        "heles": {
           DEFAULT: "var(--heles)",
         },
-        zeno: {
+        "zeno": {
           DEFAULT: "var(--zeno)",
         },
         // special colors
-        progress: {
+        "progress": {
           DEFAULT: "var(--progress)",
         },
         // support colours
-        krillin: {
+        "krillin": {
           DEFAULT: "var(--krillin)",
           60: "var(--krillin-60)",
           10: "var(--krillin-10)",
         },
-        chichi: {
+        "chichi": {
           DEFAULT: "var(--chichi)",
           60: "var(--chichi-60)",
           10: "var(--chichi-10)",
         },
-        roshi: {
+        "roshi": {
           DEFAULT: "var(--roshi)",
           60: "var(--roshi-60)",
           10: "var(--roshi-10)",
         },
-        dodoria: {
+        "dodoria": {
           DEFAULT: "var(--dodoria)",
           60: "var(--dodoria-60)",
           10: "var(--dodoria-10)",
         },
-        cell: {
+        "cell": {
           DEFAULT: "var(--cell)",
           60: "var(--cell-60)",
           10: "var(--cell-10)",
         },
-        raditz: {
+        "raditz": {
           DEFAULT: "var(--raditz)",
           60: "var(--raditz-60)",
           10: "var(--raditz-10)",
         },
-        whis: {
+        "whis": {
           DEFAULT: "var(--whis)",
           60: "var(--whis-60)",
           10: "var(--whis-10)",
         },
-        frieza: {
+        "frieza": {
           DEFAULT: "var(--frieza)",
           60: "var(--frieza-60)",
           10: "var(--frieza-10)",
         },
-        nappa: {
+        "nappa": {
           DEFAULT: "var(--nappa)",
           60: "var(--nappa-60)",
           10: "var(--nappa-10)",
         },
       },
       borderRadius: {
+        "console": "var(--radius-console)",
         "moon-i-xs": "var(--radius-i-xs)",
         "moon-i-sm": "var(--radius-i-sm)",
         "moon-i-md": "var(--radius-i-md)",
@@ -111,6 +148,7 @@ export default definePreset((_options?: PresetMoonOptions) => {
         10000: "10000",
       },
       boxShadow: {
+        "hard": "var(--shadow-hard)",
         "moon-xs": "var(--shadow-xs)",
         "moon-sm": "var(--shadow-sm)",
         "moon-md": "var(--shadow-md)",
@@ -135,6 +173,8 @@ export default definePreset((_options?: PresetMoonOptions) => {
         moon: "var(--opacity-moon)",
       },
       fontFamily: {
+        "mono":
+          'var(--jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
         "averta":
           "var(--averta), -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen-Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif",
         "dm-sans":
