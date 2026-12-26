@@ -22,7 +22,7 @@ useHead({
 
 <template>
   <Html>
-    <Body class="bg-goku text-bulma font-regular font-dm-sans">
+    <Body>
       <ConfigProvider :use-id="useIdFunction">
         <UITooltipProvider>
           <NuxtLayout>
