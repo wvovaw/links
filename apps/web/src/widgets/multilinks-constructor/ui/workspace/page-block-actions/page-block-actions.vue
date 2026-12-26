@@ -12,18 +12,9 @@ const { isMobile } = useConstructorData();
 </script>
 
 <template>
-  <div class="z-1">
-    <div
-      class="h-fit w-10 flex"
-      :class="{
-        'absolute bottom-50% translate-y-50% -left-20 flex-col opacity-60 transition-opacity duration-300 hover:opacity-100 gap-2':
-          !isMobile,
-        'absolute bottom-0 right-0 flex-row w-fit translate-y-15 bg-zeno p-2 rounded-moon-i-sm gap-4': isMobile,
-      }"
-    >
-      <EditBlock v-if="isMobile" :block-id="selectedBlockId" />
-      <DuplicateBlock :block-id="selectedBlockId" />
-      <RemoveBlock :block-id="selectedBlockId" />
-    </div>
+  <div class="absolute -top-3 right-2 z-10 flex border border-accent bg-surface">
+    <EditBlock v-if="isMobile" :block-id="selectedBlockId" />
+    <DuplicateBlock :block-id="selectedBlockId" />
+    <RemoveBlock :block-id="selectedBlockId" />
   </div>
 </template>

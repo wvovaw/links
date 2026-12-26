@@ -1,6 +1,9 @@
 import { mount } from "@vue/test-utils";
+import { createPinia, setActivePinia } from "pinia";
 import { describe, expect, it } from "vitest";
+import { ref } from "vue";
 
+import { CONSTRUCTOR_INJECTION_KEY } from "../../model/provider";
 import PageBlock from "./page-block.vue";
 
 describe("PageBlock hidden affordance", () => {
@@ -25,6 +28,26 @@ describe("PageBlock hidden affordance", () => {
     expect(wrapper.find("[data-testid='page-block-hidden-badge']").exists()).toBe(false);
     expect(wrapper.html()).not.toContain("opacity-40");
     expect(wrapper.attributes("data-block-hidden")).toBe("false");
+  });
+});
+
+describe("PageBlock selection", () => {
+  it("draws a dashed accent outline and a numbered technical label for the selected block", () => {
+    const pinia = createPinia();
+    setActivePinia(pinia);
+    const wrapper = mount(PageBlock, {
+      props: { isSelected: true, isHidden: false, index: 4, isLast: false, label: "Button" },
+      slots: { default: "<p />" },
+      global: {
+        plugins: [pinia],
+        provide: { [CONSTRUCTOR_INJECTION_KEY]: { isMobile: ref(false) } },
+      },
+    });
+    const block = wrapper.get("[data-testid='page-block']");
+
+    expect(block.classes()).toContain("outline-dashed");
+    expect(block.classes()).toContain("outline-accent");
+    expect(wrapper.text()).toContain("05 / button");
   });
 });
 

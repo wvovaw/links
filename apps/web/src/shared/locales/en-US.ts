@@ -46,6 +46,9 @@ export default defineI18nLocale(async (_locale) => {
     "constructor.views.blocks": "blocks",
     "constructor.views.page": "page",
     "constructor.views.theme": "theme",
+    "constructor.blockActions.edit": "Edit block",
+    "constructor.blockActions.duplicate": "Duplicate block",
+    "constructor.blockActions.remove": "Remove block",
 
     "links.title": "Links",
     "links.subtitle": "Manage your links and track their performance",
