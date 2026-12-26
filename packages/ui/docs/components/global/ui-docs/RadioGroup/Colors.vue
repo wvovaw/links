@@ -7,7 +7,7 @@ import PreviewFrame from "../PreviewFrame.vue";
 <template>
   <PreviewFrame variant="outline">
     <div class="flex-rows flex flex-wrap justify-around gap-4">
-      <div class="w-full border border-beerus rounded-moon-s-md bg-gohan p-4 sm:w-xs">
+      <div class="w-full border border-line rounded-none bg-surface p-4 sm:w-xs">
         <h5 class="mb-2 text-moon-16">Define by group</h5>
         <UIRadioGroup color="piccolo">
           <span class="flex items-center space-x-2">
@@ -36,7 +36,7 @@ import PreviewFrame from "../PreviewFrame.vue";
           </span>
         </UIRadioGroup>
       </div>
-      <div class="w-full border border-beerus rounded-moon-s-md bg-gohan p-4 sm:w-xs">
+      <div class="w-full border border-line rounded-none bg-surface p-4 sm:w-xs">
         <h5 class="mb-2 text-moon-16">Override when needed</h5>
         <UIRadioGroup color="piccolo">
           <span class="flex items-center space-x-2">
@@ -49,7 +49,7 @@ import PreviewFrame from "../PreviewFrame.vue";
           </span>
           <span class="flex items-center space-x-2">
             <UIRadioGroupItem id="colors-12" value="3" color="chichi" />
-            <label for="colors-12">3 <i class="text-trunks">(overriden with "chichi")</i></label>
+            <label for="colors-12">3 <i class="text-muted">(overriden with "chichi")</i></label>
           </span>
           <span class="flex items-center space-x-2">
             <UIRadioGroupItem id="colors-13" value="4" />
@@ -57,7 +57,7 @@ import PreviewFrame from "../PreviewFrame.vue";
           </span>
           <span class="flex items-center space-x-2">
             <UIRadioGroupItem id="colors-14" value="5" color="roshi" />
-            <label for="colors-14">5 <i class="text-trunks">(overriden with "roshi")</i></label>
+            <label for="colors-14">5 <i class="text-muted">(overriden with "roshi")</i></label>
           </span>
           <span class="flex items-center space-x-2">
             <UIRadioGroupItem id="colors-15" value="6" />

@@ -17,7 +17,7 @@ const version = pack.version;
     <Body>
       <NavigationBar>
         <template #left>
-          <span class="flex flex items-center gap-2 text-center align-end text-2xl font-semibold font-averta">
+          <span class="flex flex items-center gap-2 text-center align-end text-2xl font-semibold font-dm-sans">
             {{ name }} <UITag size="xs">{{ version }}</UITag>
           </span>
         </template>

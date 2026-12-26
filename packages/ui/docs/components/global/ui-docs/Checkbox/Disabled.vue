@@ -8,15 +8,15 @@ import PreviewFrame from "../PreviewFrame.vue";
   <PreviewFrame>
     <span class="flex items-center space-x-2">
       <UICheckbox id="disabled-checkbox-00" class="peer" disabled />
-      <label for="disabled-checkbox-00" class="peer-disabled:text-trunks">Disabled</label>
+      <label for="disabled-checkbox-00" class="peer-disabled:text-muted">Disabled</label>
     </span>
     <span class="flex items-center space-x-2">
       <UICheckbox id="disabled-checkbox-01" class="peer" default-value disabled />
-      <label for="disabled-checkbox-00" class="peer-disabled:text-trunks">Disabled checked</label>
+      <label for="disabled-checkbox-00" class="peer-disabled:text-muted">Disabled checked</label>
     </span>
     <span class="flex items-center space-x-2">
       <UICheckbox id="disabled-checkbox-01" class="peer" checked="indeterminate" disabled />
-      <label for="disabled-checkbox-00" class="peer-disabled:text-trunks">Disabled indeterminate</label>
+      <label for="disabled-checkbox-00" class="peer-disabled:text-muted">Disabled indeterminate</label>
     </span>
   </PreviewFrame>
 </template>

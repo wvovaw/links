@@ -23,10 +23,10 @@ watch(
 
 <template>
   <aside
-    class="sticky top-0 h-100vh border-(l-1 beerus) bg-gohan transition-transform -translate-x-full sm:translate-x-0"
+    class="sticky top-0 h-100vh border-(l-1 line) bg-surface transition-transform -translate-x-full sm:translate-x-0"
   >
     <UIScrollArea as-child>
-      <div class="px-4 pt-4 text-bulma font-semibold">Table of Contents</div>
+      <div class="px-4 pt-4 text-ink font-semibold">Table of Contents</div>
       <Transition
         appear
         mode="out-in"
@@ -38,7 +38,7 @@ watch(
         leave-from-class="opacity-100"
         leave-to-class="opacity-0"
       >
-        <nav v-if="visible" class="flex gap-2 px-4 py-6 text-trunks">
+        <nav v-if="visible" class="flex gap-2 px-4 py-6 text-muted">
           <ul class="toc-h2 space-y-2" data-toc-h2>
             <li v-for="{ id, text, children } in tocLinks" :id="`toc-${id}`" :key="id">
               <NuxtLink :to="`#${id}`" class="cursor-pointer list-none last:mb-0">

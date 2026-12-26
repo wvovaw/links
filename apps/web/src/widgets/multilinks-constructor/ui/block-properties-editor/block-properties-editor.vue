@@ -123,10 +123,9 @@ const to = computed({
       <UIButton
         full-width
         variant="outline"
-        color="chichi"
         icon="i-lucide:trash-2"
         icon-pos="left"
-        class="lowercase"
+        class="lowercase border-danger! text-danger! hover:bg-accent-soft!"
         @click="removeBlock(selectedBlockId)"
       >
         {{ t("constructor.delete") }}

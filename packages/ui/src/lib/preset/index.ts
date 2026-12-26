@@ -45,105 +45,9 @@ export default definePreset((_options?: PresetMoonOptions) => {
         "overlay": {
           DEFAULT: "var(--overlay)",
         },
-        "piccolo": {
-          DEFAULT: "var(--piccolo)",
-        },
-        "hit": {
-          DEFAULT: "var(--hit)",
-        },
-        "beerus": {
-          DEFAULT: "var(--beerus)",
-        },
-        "goku": {
-          DEFAULT: "var(--goku)",
-        },
-        "gohan": {
-          DEFAULT: "var(--gohan)",
-        },
-        "bulma": {
-          DEFAULT: "var(--bulma)",
-        },
-        "trunks": {
-          DEFAULT: "var(--trunks)",
-        },
-        "goten": {
-          DEFAULT: "var(--goten)",
-        },
-        "popo": {
-          DEFAULT: "var(--popo)",
-        },
-        "jiren": {
-          DEFAULT: "var(--jiren)",
-        },
-        "jira": {
-          DEFAULT: "var(--jira)",
-        },
-        "heles": {
-          DEFAULT: "var(--heles)",
-        },
-        "zeno": {
-          DEFAULT: "var(--zeno)",
-        },
-        // special colors
-        "progress": {
-          DEFAULT: "var(--progress)",
-        },
-        // support colours
-        "krillin": {
-          DEFAULT: "var(--krillin)",
-          60: "var(--krillin-60)",
-          10: "var(--krillin-10)",
-        },
-        "chichi": {
-          DEFAULT: "var(--chichi)",
-          60: "var(--chichi-60)",
-          10: "var(--chichi-10)",
-        },
-        "roshi": {
-          DEFAULT: "var(--roshi)",
-          60: "var(--roshi-60)",
-          10: "var(--roshi-10)",
-        },
-        "dodoria": {
-          DEFAULT: "var(--dodoria)",
-          60: "var(--dodoria-60)",
-          10: "var(--dodoria-10)",
-        },
-        "cell": {
-          DEFAULT: "var(--cell)",
-          60: "var(--cell-60)",
-          10: "var(--cell-10)",
-        },
-        "raditz": {
-          DEFAULT: "var(--raditz)",
-          60: "var(--raditz-60)",
-          10: "var(--raditz-10)",
-        },
-        "whis": {
-          DEFAULT: "var(--whis)",
-          60: "var(--whis-60)",
-          10: "var(--whis-10)",
-        },
-        "frieza": {
-          DEFAULT: "var(--frieza)",
-          60: "var(--frieza-60)",
-          10: "var(--frieza-10)",
-        },
-        "nappa": {
-          DEFAULT: "var(--nappa)",
-          60: "var(--nappa-60)",
-          10: "var(--nappa-10)",
-        },
       },
       borderRadius: {
-        "console": "var(--radius-console)",
-        "moon-i-xs": "var(--radius-i-xs)",
-        "moon-i-sm": "var(--radius-i-sm)",
-        "moon-i-md": "var(--radius-i-md)",
-        "moon-s-xs": "var(--radius-s-xs)",
-        "moon-s-sm": "var(--radius-s-sm)",
-        "moon-s-md": "var(--radius-s-md)",
-        "moon-s-lg": "var(--radius-s-lg)",
+        console: "var(--radius-console)",
       },
       zIndex: {
         1: "1",
@@ -151,35 +55,11 @@ export default definePreset((_options?: PresetMoonOptions) => {
         10000: "10000",
       },
       boxShadow: {
-        "hard": "var(--shadow-hard)",
-        "moon-xs": "var(--shadow-xs)",
-        "moon-sm": "var(--shadow-sm)",
-        "moon-md": "var(--shadow-md)",
-        "moon-lg": "var(--shadow-lg)",
-        "moon-xl": "var(--shadow-xl)",
-        // TODO: This doesn't work well with UNOCSS, use this values as arbituary instead
-        // "inset": "0 0 0 1px inset var(--piccolo)",
-        // "interactive": "0 0 0 2px inset",
-        // "focus": `0 0 0 4px rgba(var(--piccolo), .13)`,
-        // "left": `var(--beerus) -6px 0px 9px -10px`,
-        // "input": "0 0 0 var(--border-width) var(--beerus) inset",
-        // "input-hov": "0 0 0 var(--border-i-width) rgb(var(--bulma) / 7%) inset, 0 0 0 var(--border-i-width) rgb(var(--beerus)) inset",
-        // "input-err": "0 0 0 var(--border-i-width) var(--chichi) inset",
-        // "input-focus": "0 0 0 var(--border-i-width) var(--piccolo) inset",
-        // "input-cell-focus": "0 0 0 var(--border-width) var(--bulma) inset",
-        // "textarea": "0 0 0 var(--border-width) var(--beerus)",
-        // "textarea-hov": "0 0 0 var(--border-i-width) rgb(var(--bulma) / 7%), 0 0 0 var(--border-i-width) rgb(var(--beerus))",
-        // "textarea-focus": "0 0 0 var(--border-i-width) var(--piccolo)",
-        // "textarea-err": "0 0 0 var(--border-i-width) var(--chichi)",
-      },
-      opacity: {
-        moon: "var(--opacity-moon)",
+        hard: "var(--shadow-hard)",
       },
       fontFamily: {
         "mono":
           'var(--jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-        "averta":
-          "var(--averta), -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen-Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif",
         "dm-sans":
           "var(--dm-sans), -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen-Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif",
       },

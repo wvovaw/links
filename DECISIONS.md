@@ -59,7 +59,7 @@ findings, records decisions and opens PRs. Subagents are project definitions in 
   skill (`~/.agents/skills/code-review`).
 
 Superpowers workflows and the pre-existing `.pi/agents` roster are not used. Each subagent works in
-its own git worktree under `/home/wvovaw/Dev/my/links-worktrees/<task-id>`; reviews run in a
+its own git worktree under `/tmp/opencode/worktrees/<task-id>`; reviews run in a
 separate detached worktree of the task commit.
 
 ## D-006 — Muse Ember via OpenRouter
@@ -78,3 +78,24 @@ from the user's `pi` auth and is stored only in the user-global OpenCode config
 **Decision:** Moon token aliases and dead preset entries are removed only in the cleanup task after
 all app screens have migrated. The public page font pin and the `no-ui-kit.test.ts` rule stay
 green throughout.
+
+## D-008 — F1 integration base and cleanup exceptions
+
+**Decision:** Task F1 (`feat/redesign-cleanup`) branches from `feat/redesign-integration` (E4 + C2 +
+D2 merged for full-tree verification because the parallel stacks are unmerged) and its PR targets
+that integration branch. F1 removes every legacy Moon colour, radius and shadow token from
+`theme.css` and the Uno preset, including the Averta typeface, with no retained CSS-variable or
+preset aliases. The component `color` prop values (`piccolo`, `hit`, `krillin`, `roshi`, `chichi`)
+remain API names only and map purely to semantic classes; the `text-moon-*` font-size scale, the
+`hard` shadow, the `console` radius and the DM Sans public-page pin stay.
+
+**Context:** The plan allows F1 to keep a minimal alias set for docs/public compatibility and
+requires documenting it. The sole compatibility exception is the docs-site mapping in
+`packages/ui/docs/assets/css/global.css`, which resolves the inline `var(--piccolo)`-style swatches
+in `packages/ui/docs/content/docs/components/*.md` (editing those tables reflows them through
+oxfmt) for exactly `bulma`, `chichi`, `hit`, `krillin`, `piccolo` and `roshi`; `theme.css` and the
+preset remain free of legacy aliases. No other removed token is referenced by the app, the public
+page theme or the docs examples; only the component prop enumeration and the type-size scale names
+remain as intentional API carries. The orchestrator accepts F1 as one PR at 897 changed lines
+(262 added, 635 deleted; binary font deletions are listed by git as `-`/`-` and are not counted),
+under the hard ~1,000-line cap and over the ~700-line plan target.

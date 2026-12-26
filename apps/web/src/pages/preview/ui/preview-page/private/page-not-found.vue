@@ -4,7 +4,7 @@ import { UIButton } from "@links/ui";
 
 <template>
   <div class="grid h-100vh w-100vw place-content-center">
-    <div class="rounded-moon-s-md bg-gohan p-12 space-y-5">
+    <div class="rounded-none border border-line bg-surface p-12 space-y-5">
       <div class="text-moon-24">Requested page not found</div>
       <div class="flex justify-center gap-4">
         <UIButton as-child variant="link">

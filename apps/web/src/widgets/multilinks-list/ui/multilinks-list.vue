@@ -199,10 +199,9 @@ async function remove(id: string) {
                 size="sm"
                 :data-page="item.value"
                 :variant="item.value === page ? 'outline' : 'ghost'"
-                :color="item.value === page ? 'hit' : 'piccolo'"
                 :aria-current="item.value === page ? 'page' : undefined"
                 class="w-8 px-0!"
-                :class="item.value === page ? 'bg-accent-soft!' : ''"
+                :class="item.value === page ? 'border-accent! text-accent! bg-accent-soft!' : ''"
               >
                 {{ item.value }}
               </UIButton>

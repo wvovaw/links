@@ -18,14 +18,14 @@ const previewUrl = computed(() => {
         <UIFileUpload.Dropzone v-slot="{ isOver }">
           <div
             class="grid h-24 w-24 cursor-pointer place-content-center overflow-hidden border-2 rounded-full border-dashed"
-            :class="[isOver ? 'border-piccolo' : avatar ? 'border-transparent' : 'border-beerus']"
+            :class="[isOver ? 'border-accent' : avatar ? 'border-transparent' : 'border-line']"
           >
             <img v-if="avatar" :src="previewUrl" class="h-full w-full object-cover" alt="avatar" />
-            <span v-else class="i-lucide:camera h-6 w-6 text-trunks" />
+            <span v-else class="i-lucide:camera h-6 w-6 text-muted" />
           </div>
         </UIFileUpload.Dropzone>
       </UIFileUpload.Root>
-      <span class="text-moon-14 text-trunks">Click to upload avatar</span>
+      <span class="text-moon-14 text-muted">Click to upload avatar</span>
     </div>
   </PreviewFrame>
 </template>

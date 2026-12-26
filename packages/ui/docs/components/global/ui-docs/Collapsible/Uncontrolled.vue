@@ -6,13 +6,13 @@ import PreviewFrame from "../PreviewFrame.vue";
 
 <template>
   <PreviewFrame>
-    <UICollapsible class="w-xs rounded-moon-s-sm bg-goku p-4">
+    <UICollapsible class="w-xs rounded-none bg-canvas p-4">
       <template #default="{ open }">
         <div class="flex flex-row items-center justify-between">
           <span class="text-moon-16 font-bold">Using `open` value provided by slot</span>
           <UICollapsibleTrigger>
             <div
-              class="grid h-10 w-10 cursor-pointer place-content-center rounded-moon-i-sm p-1 text-moon-18 transition-colors hover:(bg-jiren text-piccolo)"
+              class="grid h-10 w-10 cursor-pointer place-content-center rounded-none p-1 text-moon-18 transition-colors hover:(bg-accent-soft text-accent)"
             >
               <span
                 class="block transition-transform duration-200"

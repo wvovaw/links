@@ -29,10 +29,10 @@ const { copy, copied, isSupported } = useClipboard({ source: code });
 <template>
   <section class="my-5">
     <div
-      class="not-prose h-14 flex items-center gap-1.5 border border-b-0 border-beerus rounded-t-moon-s-xs bg-heles px-4 py-3"
+      class="not-prose h-14 flex items-center gap-1.5 border border-b-0 border-line rounded-none bg-line px-4 py-3"
     >
       <span :class="icons[lang]" class="h-5 w-5" />
-      <span class="grow text-moon-14 text-trunks">{{ filename }}</span>
+      <span class="grow text-moon-14 text-muted">{{ filename }}</span>
       <ClientOnly>
         <UIButton
           v-if="code && isSupported"
@@ -44,7 +44,7 @@ const { copy, copied, isSupported } = useClipboard({ source: code });
         />
       </ClientOnly>
     </div>
-    <div class="my-0 border border-beerus rounded-b-moon-s-xs rounded-t-none p-4">
+    <div class="my-0 border border-line rounded-none p-4">
       <slot />
     </div>
   </section>

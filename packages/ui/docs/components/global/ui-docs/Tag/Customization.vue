@@ -6,7 +6,7 @@ import PreviewFrame from "../PreviewFrame.vue";
 
 <template>
   <PreviewFrame>
-    <UITag class="rounded-none text-moon-14 shadow-bulma shadow-sm bg-frieza-60! text-cell! font-bold!">
+    <UITag class="rounded-none text-moon-14 bg-accent-soft! text-success! font-bold!">
       Customized
     </UITag>
   </PreviewFrame>

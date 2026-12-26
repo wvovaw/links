@@ -27,7 +27,7 @@ addRouteMiddleware(
 
 <template>
   <Html :data-theme="cookie.theme" dir="ltr">
-    <Body class="bg-goku text-bulma font-regular font-dm-sans">
+    <Body class="bg-canvas text-ink font-regular font-dm-sans">
       <ConfigProvider :use-id="useIdFunction">
         <UITooltipProvider>
           <NuxtLayout>

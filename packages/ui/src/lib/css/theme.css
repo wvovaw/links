@@ -25,88 +25,14 @@
 
   /* square geometry */
   --radius-console: 0;
-  --radius-i-xs: 0;
-  --radius-i-sm: 0;
-  --radius-i-md: 0;
-  --radius-s-xs: 0;
-  --radius-s-sm: 0;
-  --radius-s-md: 0;
-  --radius-s-lg: 0;
-
-  /* legacy shadow names stay resolvable (no elevation) until cleanup */
-  --shadow-xs: none;
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-  --shadow-xl: none;
 
   /* border-width */
   --border-width: 0.0625rem;
   --border-i-width: 0.125rem;
 
-  /* opacity */
-  --opacity-moon: 0.6;
-
   /* fonts */
-  --averta: "Averta Std";
   --dm-sans: "DM Sans";
   --jetbrains-mono: "JetBrains Mono";
-
-  /* legacy Moon aliases mapped onto semantic roles */
-  --piccolo: var(--accent);
-  --jiren: var(--accent-soft);
-  --hit: var(--accent);
-  --jira: var(--accent-soft);
-  --beerus: var(--line);
-  --gohan: var(--surface);
-  /* Historical constants stayed fixed across themes; components still read them until migrated. */
-  --goten: #fff;
-  --goku: var(--canvas);
-  --bulma: var(--ink);
-  --trunks: var(--muted);
-  --popo: #000;
-  --heles: var(--line);
-  --zeno: rgb(0 0 0 / 0.56);
-
-  /* special colors */
-  --progress: var(--line);
-
-  /* support colours */
-  --krillin: var(--accent);
-  --krillin-60: color-mix(in srgb, var(--accent) 56%, transparent);
-  --krillin-10: color-mix(in srgb, var(--accent) 8%, transparent);
-
-  --chichi: var(--danger);
-  --chichi-60: color-mix(in srgb, var(--danger) 56%, transparent);
-  --chichi-10: color-mix(in srgb, var(--danger) 8%, transparent);
-
-  --roshi: var(--success);
-  --roshi-60: color-mix(in srgb, var(--success) 56%, transparent);
-  --roshi-10: color-mix(in srgb, var(--success) 8%, transparent);
-
-  --dodoria: var(--danger);
-  --dodoria-60: color-mix(in srgb, var(--danger) 56%, transparent);
-  --dodoria-10: color-mix(in srgb, var(--danger) 8%, transparent);
-
-  --cell: var(--success);
-  --cell-60: color-mix(in srgb, var(--success) 56%, transparent);
-  --cell-10: color-mix(in srgb, var(--success) 8%, transparent);
-
-  --raditz: var(--muted);
-  --raditz-60: color-mix(in srgb, var(--muted) 56%, transparent);
-  --raditz-10: color-mix(in srgb, var(--muted) 8%, transparent);
-
-  --whis: var(--accent);
-  --whis-60: color-mix(in srgb, var(--accent) 56%, transparent);
-  --whis-10: color-mix(in srgb, var(--accent) 8%, transparent);
-
-  --frieza: var(--accent);
-  --frieza-60: color-mix(in srgb, var(--accent) 56%, transparent);
-  --frieza-10: color-mix(in srgb, var(--accent) 8%, transparent);
-
-  --nappa: var(--muted);
-  --nappa-60: color-mix(in srgb, var(--muted) 56%, transparent);
-  --nappa-10: color-mix(in srgb, var(--muted) 8%, transparent);
 }
 
 :root[data-theme="light"] {
@@ -123,20 +49,20 @@
 
 :root[data-theme="light"] .prose,
 :root[data-theme="dark"] .prose {
-  --un-prose-body: var(--trunks);
-  --un-prose-headings: var(--bulma);
-  --un-prose-links: var(--piccolo);
-  --un-prose-bold: var(--bulma);
-  --un-prose-counters: var(--trunks);
-  --un-prose-bullets: var(--trunks);
-  --un-prose-hr: var(--beerus);
-  --un-prose-quotes: var(--bulma);
-  --un-prose-quote-borders: var(--piccolo);
-  --un-prose-captions: var(--trunks);
-  --un-prose-code: var(--bulma);
-  --un-prose-code-bg: var(--heles);
-  --un-prose-th-borders: var(--beerus);
-  --un-prose-td-borders: var(--beerus);
+  --un-prose-body: var(--muted);
+  --un-prose-headings: var(--ink);
+  --un-prose-links: var(--accent);
+  --un-prose-bold: var(--ink);
+  --un-prose-counters: var(--muted);
+  --un-prose-bullets: var(--muted);
+  --un-prose-hr: var(--line);
+  --un-prose-quotes: var(--ink);
+  --un-prose-quote-borders: var(--accent);
+  --un-prose-captions: var(--muted);
+  --un-prose-code: var(--ink);
+  --un-prose-code-bg: var(--line);
+  --un-prose-th-borders: var(--line);
+  --un-prose-td-borders: var(--line);
 }
 
 :root[data-theme="light"] .prose :is(h1, h2, h3, h4, h5, h6) a,

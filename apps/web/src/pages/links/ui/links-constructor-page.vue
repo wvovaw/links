@@ -13,7 +13,7 @@ defineProps<{
     <Suspense>
       <MultilinksConstructor :link-id="linkId" />
       <template #fallback>
-        <LoadingSpinner class="mx-auto my-auto h-28 w-28 text-trunks" />
+        <LoadingSpinner class="mx-auto my-auto h-28 w-28 text-muted" />
       </template>
     </Suspense>
     <template #error="{ error }">

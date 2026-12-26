@@ -15,7 +15,7 @@ const text = computed(() => {
 
 <template>
   <SetPair v-slot="{ $slots }">
-    <div class="rounded-moon-s-sm bg-gohan p-4 space-y-2">
+    <div class="rounded-none bg-surface p-4 space-y-2">
       <component :is="$slots.default" />
     </div>
   </SetPair>
@@ -26,112 +26,112 @@ const text = computed(() => {
 
   <div class="space-y-5">
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-9">
+      <div class="border-(1 line dashed) text-moon-9">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-9 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-9-caption">
+      <div class="border-(1 line dashed) text-moon-9-caption">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-9-caption </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-10">
+      <div class="border-(1 line dashed) text-moon-10">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-10 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-10-caption">
+      <div class="border-(1 line dashed) text-moon-10-caption">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-10-caption </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-12">
+      <div class="border-(1 line dashed) text-moon-12">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-12 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-14">
+      <div class="border-(1 line dashed) text-moon-14">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-14 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-16">
+      <div class="border-(1 line dashed) text-moon-16">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-16 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-18">
+      <div class="border-(1 line dashed) text-moon-18">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-18 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-20">
+      <div class="border-(1 line dashed) text-moon-20">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-20 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-24">
+      <div class="border-(1 line dashed) text-moon-24">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-24 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-32">
+      <div class="border-(1 line dashed) text-moon-32">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-32 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-40">
+      <div class="border-(1 line dashed) text-moon-40">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-40 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-48">
+      <div class="border-(1 line dashed) text-moon-48">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-48 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-56">
+      <div class="border-(1 line dashed) text-moon-56">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-56 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-64">
+      <div class="border-(1 line dashed) text-moon-64">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-64 </UtilityTag>
     </Pair>
 
     <Pair>
-      <div class="border-(1 beerus dashed) text-moon-72">
+      <div class="border-(1 line dashed) text-moon-72">
         {{ text }}
       </div>
       <UtilityTag class="grid-1"> text-moon-72 </UtilityTag>

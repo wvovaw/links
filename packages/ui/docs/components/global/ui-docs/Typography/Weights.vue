@@ -6,7 +6,7 @@ import UtilityTag from "../UtilityTag";
   <div class="text-moon-20">
     <div class="items-ceneter flex gap-2 font-regular">
       regular
-      <span class="text-trunks font-light font-italic">default</span>
+      <span class="text-muted font-light font-italic">default</span>
       <UtilityTag>font-regular</UtilityTag>
     </div>
 

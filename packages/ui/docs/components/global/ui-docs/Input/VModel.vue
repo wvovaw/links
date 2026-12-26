@@ -17,9 +17,9 @@ watch([inp2], () => {
 <template>
   <PreviewFrame>
     <div class="flex-rows flex flex-wrap justify-around gap-4">
-      <div class="max-w-xs flex flex-col gap-2 border-(1 beerus) rounded-moon-s-sm p-4">
+      <div class="max-w-xs flex flex-col gap-2 border-(1 line) rounded-none p-4">
         <div class="space-y-2">
-          <label class="text-trunks" for="inp-1">Input something</label>
+          <label class="text-muted" for="inp-1">Input something</label>
           <div class="w-full flex gap-2">
             <UIInput id="inp-1" v-model="inp1" size="sm" full-width />
             <UIButton icon="i-lucide:iteration-cw" size="sm" aria-label="reset" @click="inp1 = ''" />
@@ -27,9 +27,9 @@ watch([inp2], () => {
           <div class="h-3">&rightarrow; {{ inp1 }}</div>
         </div>
       </div>
-      <div class="max-w-xs flex flex-col gap-2 border-(1 beerus) rounded-moon-s-sm p-4">
+      <div class="max-w-xs flex flex-col gap-2 border-(1 line) rounded-none p-4">
         <div class="space-y-2">
-          <label class="text-trunks" for="inp-2">Input 'Hello World!'</label>
+          <label class="text-muted" for="inp-2">Input 'Hello World!'</label>
           <div class="w-full flex gap-2">
             <UIInput
               id="inp-2"

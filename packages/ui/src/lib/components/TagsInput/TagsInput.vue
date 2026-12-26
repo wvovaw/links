@@ -71,7 +71,7 @@ provide("tagsInput", {
   box-shadow: 0 0 0 1px var(--accent);
 }
 .root[data-disabled] {
-  opacity: var(--opacity-moon);
+  opacity: 0.6;
   cursor: not-allowed;
 }
 </style>
