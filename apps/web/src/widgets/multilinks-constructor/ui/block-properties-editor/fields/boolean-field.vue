@@ -12,8 +12,8 @@ const model = defineModel<IBlockPropertyBoolean["value"]>();
 </script>
 
 <template>
-  <div class="flex items-center gap-2">
-    <label :for="id">
+  <div class="flex items-center justify-between gap-2">
+    <label :for="id" class="font-mono text-moon-12 font-medium text-muted lowercase">
       {{ field.label }}
     </label>
     <UICheckbox v-if="field.variant === 'checkbox'" :id="id" v-model="model" />

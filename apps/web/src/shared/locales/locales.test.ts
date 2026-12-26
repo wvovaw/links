@@ -58,6 +58,28 @@ describe("the account screens", () => {
   });
 });
 
+describe("the constructor inspector", () => {
+  it("has the same keys in both locales", async () => {
+    const constructorKeys = async (load: typeof enUS, name: string) =>
+      Object.keys((await load(name)) as Record<string, string>)
+        .filter((key) => key.startsWith("constructor."))
+        .toSorted();
+
+    expect(await constructorKeys(ruRU, "ru-RU")).toEqual(await constructorKeys(enUS, "en-US"));
+  });
+
+  it.each([
+    ["en-US", enUS],
+    ["ru-RU", ruRU],
+  ])("carries a non-empty constructor message in %s", async (locale, load) => {
+    const messages = (await load(locale)) as Record<string, string>;
+
+    for (const key of Object.keys(messages).filter((key) => key.startsWith("constructor."))) {
+      expect(messages[key]).toBeTruthy();
+    }
+  });
+});
+
 describe("the share dialog", () => {
   it("has the same keys in both locales", async () => {
     const shareKeys = async (load: typeof enUS, name: string) =>

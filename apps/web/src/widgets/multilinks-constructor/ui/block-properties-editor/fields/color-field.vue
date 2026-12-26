@@ -13,10 +13,10 @@ const debounce = useDebounceFn((f: () => void) => f(), 200);
 </script>
 
 <template>
-  <UIInputLabel :for="id">
+  <UIInputLabel :for="id" class="lowercase">
     {{ field.label }}
   </UIInputLabel>
-  <div class="flex flex-row gap-1">
+  <div class="flex flex-row gap-2">
     <input
       :model-value="model"
       :value="model"
@@ -41,9 +41,13 @@ input[type="color"] {
   box-sizing: border-box;
   height: 100%;
   aspect-ratio: 1/1;
-  border: 1px solid var(--beerus);
-  border-radius: var(--radius-i-sm);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
   overflow: hidden;
+}
+input[type="color"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 ::-webkit-color-swatch-wrapper {
   padding: 0;

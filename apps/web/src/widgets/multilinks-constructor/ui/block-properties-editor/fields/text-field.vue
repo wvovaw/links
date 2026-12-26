@@ -12,7 +12,7 @@ const model = defineModel<IBlockPropertyText["value"]>();
 </script>
 
 <template>
-  <UIInputLabel :for="id">
+  <UIInputLabel :for="id" class="lowercase">
     {{ field.label }}
   </UIInputLabel>
   <UITextArea

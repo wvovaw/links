@@ -12,7 +12,7 @@ const model = defineModel<IBlockPropertyUrl["value"]>();
 </script>
 
 <template>
-  <UIInputLabel :for="id">
+  <UIInputLabel :for="id" class="lowercase">
     {{ field.label }}
   </UIInputLabel>
   <UIInput :id="id" v-model="model" full-width type="url" />

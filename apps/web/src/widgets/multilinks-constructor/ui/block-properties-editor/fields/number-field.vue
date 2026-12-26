@@ -24,13 +24,13 @@ function stepValue(modifier: 1 | -1) {
 </script>
 
 <template>
-  <UIInputLabel :for="id">
+  <UIInputLabel :for="id" class="lowercase">
     {{ field.label }}
   </UIInputLabel>
   <div class="flex gap-2">
-    <UIButton variant="ghost" icon="i-lucide:minus" icon-pos="right" @click="stepValue(-1)" />
+    <UIButton variant="ghost" icon="i-lucide:minus" icon-pos="right" class="shrink-0" @click="stepValue(-1)" />
     <UIInput :id="id" v-model="model" full-width type="number" :min="field.min" :max="field.max" :step="field.step" />
-    <UIButton variant="ghost" icon="i-lucide:plus" icon-pos="right" @click="stepValue(1)" />
+    <UIButton variant="ghost" icon="i-lucide:plus" icon-pos="right" class="shrink-0" @click="stepValue(1)" />
   </div>
   <UIInputHint v-if="field.hint">
     {{ field.hint }}
