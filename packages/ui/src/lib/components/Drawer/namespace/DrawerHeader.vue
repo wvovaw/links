@@ -7,7 +7,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div class="grid gap-1.5 pb-4 text-center sm:text-left" :class="props.class">
+  <div class="grid gap-1.5 border-b border-line bg-field pb-3 text-center sm:text-left" :class="props.class">
     <slot />
   </div>
 </template>

@@ -7,14 +7,14 @@ import { ToastRoot, useForwardPropsEmits } from "reka-ui";
 import { computed } from "vue";
 
 const toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-moon-s-md border p-6 pr-8 shadow-moon-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[--reka-toast-swipe-end-x] data-[swipe=move]:translate-x-[--reka-toast-swipe-move-x] data-[swipe=move]:transition-none data-[state=open]:animate-toast-slide-in-up data-[state=closed]:animate-toast-hide data-[swipe=end]:animate-toast-swipe-out data-[state=open]:sm:animate-toast-slide-in-down",
+  "group pointer-events-auto relative flex w-full items-center justify-between gap-4 overflow-hidden rounded-none border p-4 pr-10 font-mono text-moon-14 transition-transform duration-150 motion-reduce:transition-none data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[--reka-toast-swipe-end-x] data-[swipe=move]:translate-x-[--reka-toast-swipe-move-x] data-[swipe=move]:transition-none motion-safe:data-[state=open]:animate-toast-slide-in-up motion-safe:data-[state=closed]:animate-toast-hide motion-safe:data-[swipe=end]:animate-toast-swipe-out motion-safe:data-[state=open]:sm:animate-toast-slide-in-down",
   {
     variants: {
       variant: {
-        default: "border border-beerus bg-goku text-bulma",
-        error: "border-2 border-chichi-10 bg-goku text-chichi",
-        warning: "border-2 border-krillin-10 bg-goku bg-opacity-90 text-krillin",
-        success: "border-2 border-roshi-10 bg-goku text-roshi",
+        default: "border-line-strong bg-surface text-ink",
+        error: "border-danger bg-surface text-danger",
+        warning: "border-accent bg-surface text-accent",
+        success: "border-success bg-surface text-success",
       },
     },
     defaultVariants: {
