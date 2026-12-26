@@ -16,6 +16,7 @@ import DateField from "./fields/date-field.vue";
 const constructorStore = useConstructorStore();
 const { selectedBlockId } = storeToRefs(constructorStore);
 const { getBlock, removeBlock } = constructorStore;
+const { t } = useI18n();
 
 const groupByGroupName = groupBy<BlockProperty>(["group"]);
 const groupedProperties = computed(() => {
@@ -34,27 +35,27 @@ const isFormBlock = computed(() => formBlockNames.includes(selectedBlock.value?.
  * The visibility controls reuse the property fields, so each needs a descriptor: only the label and
  * `withTime` are read. A schedule is not a property, which is why these are not part of the block.
  */
-const hiddenField: IBlockPropertyBoolean = {
+const hiddenField = computed<IBlockPropertyBoolean>(() => ({
   id: 0,
   type: "boolean",
-  label: "Hide this block",
+  label: t("constructor.visibility.hidden"),
   variant: "switch",
   defaultValue: false,
-};
-const fromField: IBlockPropertyDate = {
+}));
+const fromField = computed<IBlockPropertyDate>(() => ({
   id: 0,
   type: "date",
-  label: "Show from",
+  label: t("constructor.visibility.from"),
   withTime: true,
   defaultValue: null,
-};
-const toField: IBlockPropertyDate = {
+}));
+const toField = computed<IBlockPropertyDate>(() => ({
   id: 0,
   type: "date",
-  label: "Show until",
+  label: t("constructor.visibility.to"),
   withTime: true,
   defaultValue: null,
-};
+}));
 
 /**
  * A schedule lives on the block, so it is written there rather than through a property. A cleared
@@ -90,7 +91,7 @@ const to = computed({
 <template>
   <template v-if="selectedBlockId">
     <template v-for="(group, name) of groupedProperties" :key="name">
-      <OptionsSection :title="name ? name : 'Other'">
+      <OptionsSection :title="name ? name : t('constructor.other')">
         <div v-for="field of group" :key="field.id">
           <component
             :is="fieldsMap[field.type]"
@@ -103,16 +104,16 @@ const to = computed({
       <UISeparator />
     </template>
     <template v-if="isFormBlock && selectedBlockId">
-      <OptionsSection title="Submissions">
+      <OptionsSection :title="t('constructor.submissions')">
         <SubmissionsList :block-id="selectedBlockId" />
       </OptionsSection>
       <UISeparator />
     </template>
-    <OptionsSection title="Statistics">
+    <OptionsSection :title="t('constructor.statistics')">
       <BlockStats :block-id="selectedBlockId" />
     </OptionsSection>
     <UISeparator />
-    <OptionsSection title="Visibility">
+    <OptionsSection :title="t('constructor.visibility')">
       <BooleanField id="visibility-hidden" v-model="hidden" :field="hiddenField" />
       <DateField id="visibility-from" v-model="from" :field="fromField" />
       <DateField id="visibility-to" v-model="to" :field="toField" />
@@ -125,14 +126,15 @@ const to = computed({
         color="chichi"
         icon="i-lucide:trash-2"
         icon-pos="left"
+        class="lowercase"
         @click="removeBlock(selectedBlockId)"
       >
-        Delete
+        {{ t("constructor.delete") }}
       </UIButton>
     </div>
   </template>
-  <div v-else class="w-full flex flex-col items-center p-3">
-    <p class="my-6 text-moon-20 text-beerus font-semibold font-averta">Select a block to edit</p>
-    <SpiralArrow class="w-50% text-beerus" />
+  <div v-else class="flex w-full flex-col items-center gap-4 px-4 py-10 text-center">
+    <p class="font-mono text-moon-10 text-muted lowercase">{{ t("constructor.selectBlock") }}</p>
+    <SpiralArrow class="w-1/2 text-line-strong" aria-hidden="true" />
   </div>
 </template>

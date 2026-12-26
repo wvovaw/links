@@ -6,13 +6,14 @@ import { OptionsSection } from "../options-section";
 
 const constructorStore = useConstructorStore();
 const { title } = storeToRefs(constructorStore);
+const { t } = useI18n();
 </script>
 
 <template>
-  <OptionsSection title="Page properties">
+  <OptionsSection :title="t('constructor.page.properties')">
     <div>
-      <UIInputLabel for="page-title-input"> Page title </UIInputLabel>
-      <UIInput id="page-title-input" v-model="title" class="max-w-full w-full" />
+      <UIInputLabel for="page-title-input" class="lowercase">{{ t("constructor.pageTitle") }}</UIInputLabel>
+      <UIInput id="page-title-input" v-model="title" class="w-full max-w-full" />
     </div>
   </OptionsSection>
   <UISeparator />

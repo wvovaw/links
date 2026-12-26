@@ -13,6 +13,7 @@ interface IListFieldProps {
 }
 const props = defineProps<IListFieldProps>();
 const model = defineModel<IBlockPropertyList["value"]>();
+const { t } = useI18n();
 
 const rows = computed(() => listRows({ ...props.field, value: model.value }));
 const itemFields = computed(() => itemFieldsOf(props.field));
@@ -40,7 +41,9 @@ function remapOpen(transform: (index: number) => number | undefined) {
  * the reason a card went missing is visible where the row is filled in.
  */
 function markedField(itemField: BlockItemField): BlockItemField {
-  return itemField.required ? { ...itemField, label: `${itemField.label} (required)` } : itemField;
+  return itemField.required
+    ? { ...itemField, label: t("constructor.fields.list.requiredLabel", { label: itemField.label }) }
+    : itemField;
 }
 
 /** What a collapsed row shows instead of its contents: the first item field that holds something. */
@@ -131,38 +134,42 @@ function setRowValue(index: number, key: string, value: unknown) {
 </script>
 
 <template>
-  <div class="flex flex-col gap-2">
-    <UIInputLabel :for="id">
+  <div class="flex flex-col gap-3">
+    <UIInputLabel :for="id" class="lowercase">
       {{ field.label }}
     </UIInputLabel>
-    <p v-if="rows.length === 0" class="text-moon-14 text-trunks">No rows yet — add the first one.</p>
+    <p v-if="rows.length === 0" class="font-mono text-moon-12 text-muted">
+      {{ t("constructor.fields.list.empty") }}
+    </p>
     <AccordionRoot v-model="openRows" type="multiple" class="w-full flex flex-col gap-2">
       <AccordionItem
         v-for="(row, index) of rows"
         :key="index"
         :value="String(index)"
         data-testid="list-row"
-        class="border border-beerus rounded-moon-i-sm"
+        class="border border-line rounded-none bg-surface"
       >
         <div class="flex items-center gap-2 p-2">
           <AccordionHeader as="div" class="flex-1 min-w-0">
             <AccordionTrigger
               data-testid="list-row-toggle"
-              class="group w-full min-w-0 flex items-center gap-2 cursor-pointer text-start"
+              class="group w-full min-w-0 flex items-center gap-2 cursor-pointer text-start outline-none focus-visible:(outline-solid outline-2 outline-offset-[-2px] outline-accent)"
             >
               <span
-                class="i-lucide:chevron-down h-4 w-4 shrink-0 text-trunks transition-transform group-data-[state=open]:rotate-180"
+                class="i-lucide:chevron-down h-4 w-4 shrink-0 text-muted transition-transform group-data-[state=open]:rotate-180"
               />
-              <span class="shrink-0 text-moon-14 text-trunks">Row {{ index + 1 }}</span>
-              <span v-if="summaryOf(row)" data-testid="list-row-summary" class="truncate text-moon-14 text-bulma">
+              <span class="shrink-0 font-mono text-moon-10 text-muted lowercase">
+                {{ t("constructor.fields.list.row", { index: index + 1 }) }}
+              </span>
+              <span v-if="summaryOf(row)" data-testid="list-row-summary" class="truncate text-moon-12 text-ink">
                 {{ summaryOf(row) }}
               </span>
               <span
                 v-if="blankRequiredOf(row).length"
                 data-testid="list-row-required"
-                class="shrink-0 text-moon-12 text-chichi"
+                class="shrink-0 font-mono text-moon-10 text-danger"
               >
-                Required: {{ blankRequiredOf(row).join(", ") }}
+                {{ t("constructor.fields.list.required", { fields: blankRequiredOf(row).join(", ") }) }}
               </span>
             </AccordionTrigger>
           </AccordionHeader>
@@ -172,7 +179,7 @@ function setRowValue(index: number, key: string, value: unknown) {
               variant="ghost"
               size="sm"
               icon="i-lucide:arrow-up"
-              aria-label="Move row up"
+              :aria-label="t('constructor.fields.list.moveUp')"
               :disabled="index === 0"
               @click="moveRow(index, -1)"
             />
@@ -181,7 +188,7 @@ function setRowValue(index: number, key: string, value: unknown) {
               variant="ghost"
               size="sm"
               icon="i-lucide:arrow-down"
-              aria-label="Move row down"
+              :aria-label="t('constructor.fields.list.moveDown')"
               :disabled="index === rows.length - 1"
               @click="moveRow(index, 1)"
             />
@@ -190,7 +197,7 @@ function setRowValue(index: number, key: string, value: unknown) {
               variant="ghost"
               size="sm"
               icon="i-lucide:copy"
-              aria-label="Duplicate row"
+              :aria-label="t('constructor.fields.list.duplicate')"
               :disabled="rows.length >= maximumItems"
               @click="duplicateRow(index)"
             />
@@ -199,13 +206,13 @@ function setRowValue(index: number, key: string, value: unknown) {
               variant="ghost"
               size="sm"
               icon="i-lucide:trash-2"
-              aria-label="Remove row"
+              :aria-label="t('constructor.fields.list.remove')"
               :disabled="rows.length <= minimumItems"
               @click="removeRow(index)"
             />
           </div>
         </div>
-        <AccordionContent class="p-2 pt-0 flex flex-col gap-2">
+        <AccordionContent class="flex flex-col gap-3 border-t border-line p-2">
           <component
             :is="scalarFields[itemField.type]"
             v-for="itemField of itemFields"
@@ -221,11 +228,13 @@ function setRowValue(index: number, key: string, value: unknown) {
     <UIButton
       data-testid="list-add"
       variant="outline"
+      size="sm"
       icon="i-lucide:plus"
+      class="w-fit lowercase"
       :disabled="rows.length >= maximumItems"
       @click="addRow"
     >
-      Add row
+      {{ t("constructor.fields.list.add") }}
     </UIButton>
     <UIInputHint v-if="field.hint">
       {{ field.hint }}
