@@ -86,7 +86,7 @@ describe("MultilinksList", () => {
   it("shows the empty state instead of rows and the footer", () => {
     const wrapper = mountList([]);
 
-    expect(wrapper.text()).toContain("You have no links");
+    expect(wrapper.text()).toContain("links.empty.title");
     expect(wrapper.find("[data-per-page]").exists()).toBe(false);
   });
 });

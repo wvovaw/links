@@ -5,6 +5,17 @@ import enUS from "./en-US";
 import ruRU from "./ru-RU";
 
 /** Russian must carry English's keys, not a subset: a missing one falls back silently to English. */
+describe("the links screens", () => {
+  it("have the same keys in both locales", async () => {
+    const linksKeys = async (load: typeof enUS, name: string) =>
+      Object.keys((await load(name)) as Record<string, string>)
+        .filter((key) => key.startsWith("links."))
+        .toSorted();
+
+    expect(await linksKeys(ruRU, "ru-RU")).toEqual(await linksKeys(enUS, "en-US"));
+  });
+});
+
 describe("the share dialog", () => {
   it("has the same keys in both locales", async () => {
     const shareKeys = async (load: typeof enUS, name: string) =>

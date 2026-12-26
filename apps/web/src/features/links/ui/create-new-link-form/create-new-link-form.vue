@@ -7,6 +7,7 @@ import createNewLinkAndName from "../../api/create-new-link-and-name";
 import isLinkNameAvailable from "../../api/is-link-name-available";
 import { createLinkSchema } from "../../model/schema";
 
+const { t } = useI18n();
 const { push } = useRouter();
 const { toast } = useToast();
 
@@ -21,7 +22,7 @@ onUnmounted(() => {
 const onSubmit = handleSubmit(async (data) => {
   const available = await isLinkAvailableMem(data.slug);
   if (!available) {
-    setFieldError("slug", "This link name is taken or unavailable");
+    setFieldError("slug", t("links.form.slugTaken"));
     return;
   }
 
@@ -31,7 +32,7 @@ const onSubmit = handleSubmit(async (data) => {
   } catch (e: unknown) {
     if (e instanceof Error) {
       toast({
-        title: "Create link error",
+        title: t("links.form.error"),
         content: e.message,
         variant: "error",
       });
@@ -41,13 +42,13 @@ const onSubmit = handleSubmit(async (data) => {
 </script>
 
 <template>
-  <form class="flex flex-col gap-3" @submit.prevent="onSubmit">
+  <form class="flex flex-col gap-4" @submit.prevent="onSubmit">
     <UIForm.Field v-slot="{ componentField, errorMessage }" name="slug">
       <UIForm.Item>
         <UIForm.Control>
           <UIInsertInput
-            label="Link short name"
-            placeholder="some-unique-word"
+            :label="t('links.form.slug.label')"
+            :placeholder="t('links.form.slug.placeholder')"
             v-bind="componentField"
             :error="!!errorMessage"
             :error-message="errorMessage"
@@ -55,15 +56,15 @@ const onSubmit = handleSubmit(async (data) => {
           />
         </UIForm.Control>
         <UIForm.ErrorMessage v-show="errorMessage" />
-        <UIForm.Description v-show="!errorMessage"> This word will be in the url to the link </UIForm.Description>
+        <UIForm.Description v-show="!errorMessage">{{ t("links.form.slug.description") }}</UIForm.Description>
       </UIForm.Item>
     </UIForm.Field>
     <UIForm.Field v-slot="{ componentField, errorMessage }" name="title">
       <UIForm.Item>
         <UIForm.Control>
           <UIInsertInput
-            label="Link title"
-            placeholder="Descriptive page title"
+            :label="t('links.form.title.label')"
+            :placeholder="t('links.form.title.placeholder')"
             v-bind="componentField"
             :error="!!errorMessage"
             :error-message="errorMessage"
@@ -72,11 +73,13 @@ const onSubmit = handleSubmit(async (data) => {
         </UIForm.Control>
         <UIForm.ErrorMessage v-show="errorMessage" />
         <UIForm.Description v-show="!errorMessage">
-          This sentence is a page title, it's important for SEO
+          {{ t("links.form.title.description") }}
         </UIForm.Description>
       </UIForm.Item>
     </UIForm.Field>
-    <UIButton type="submit" :loading="isSubmitting" icon-pos="right" :disabled="isSubmitting"> Continue </UIButton>
-    <span class="text-center text-moon-10-caption text-trunks"> All the settings above can be changed later </span>
+    <UIButton type="submit" class="mt-1" full-width :loading="isSubmitting" icon-pos="right" :disabled="isSubmitting">
+      {{ t("links.form.submit") }}
+    </UIButton>
+    <span class="text-center text-moon-10 text-muted">{{ t("links.form.hint") }}</span>
   </form>
 </template>
