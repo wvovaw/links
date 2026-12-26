@@ -1,3 +1,4 @@
+import preset from "@links/ui/preset";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -12,9 +13,26 @@ const BLOCK_SOURCES = import.meta.glob("./**/*.vue", {
   eager: true,
 }) as Record<string, string>;
 
-/* The UI kit's palette tokens, as UnoCSS utilities (`text-chichi`, `bg-goku`, `border-beerus`, …). */
-const UI_KIT_COLOUR =
-  /\b(?:text|bg|border|ring|from|to|via)-(?:piccolo|jiren|hit|jira|beerus|gohan|goten|goku|bulma|trunks|popo|heles|zeno|krillin|chichi|roshi|dodoria|cell|raditz|whis|frieza|nappa)\b/;
+interface PresetTheme {
+  colors: Record<string, unknown>;
+  boxShadow: Record<string, unknown>;
+  borderRadius: Record<string, unknown>;
+  fontFamily: Record<string, unknown>;
+}
+
+const { theme } = preset() as { theme: PresetTheme };
+const names = (entries: Record<string, unknown>) =>
+  Object.keys(entries)
+    .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+
+/* The UI kit's preset utilities (`text-piccolo`, `bg-canvas`, `shadow-hard`, `font-mono`, …). */
+const UI_KIT_UTILITY = new RegExp(
+  `\\b(?:(?:text|bg|border|ring|from|to|via)-(?:${names(theme.colors)})` +
+    `|shadow-(?:${names(theme.boxShadow)})` +
+    `|rounded-(?:${names(theme.borderRadius)})` +
+    `|font-(?:${names(theme.fontFamily)}))\\b`,
+);
 
 describe("public block components", () => {
   it("finds the components to check", () => {
@@ -29,9 +47,9 @@ describe("public block components", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("never paint with the UI kit's palette", () => {
+  it("never paints with the UI kit's palette", () => {
     const offenders = Object.entries(BLOCK_SOURCES)
-      .filter(([, source]) => UI_KIT_COLOUR.test(source))
+      .filter(([, source]) => UI_KIT_UTILITY.test(source))
       .map(([file]) => file);
 
     expect(offenders).toEqual([]);
