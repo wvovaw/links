@@ -14,5 +14,5 @@ const delegatedProps = computed(() => {
 </script>
 
 <template>
-  <DropdownMenuSeparator v-bind="delegatedProps" class="-mx-1 my-1 h-px bg-beerus" :class="[props.class]" />
+  <DropdownMenuSeparator v-bind="delegatedProps" class="-mx-1 my-1 h-px bg-line" :class="[props.class]" />
 </template>

@@ -17,6 +17,7 @@
   --field-bg: light-dark(#f8f7f3, #0d0d0d);
   --success: light-dark(#1b7a4b, #3dd68c);
   --danger: light-dark(#d63218, #ff4b2b);
+  --overlay: light-dark(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.68));
 
   /* elevation: hairline borders and one hard offset shadow on primary actions */
   --hard: light-dark(#111111, #000000);

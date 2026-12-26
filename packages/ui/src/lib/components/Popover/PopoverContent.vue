@@ -32,7 +32,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   <PopoverPortal>
     <PopoverContent
       v-bind="forwarded"
-      class="w-72 p-4 z-[999999] overflow-hidden rounded-moon-s-md box-border bg-goku shadow-moon-lg focus:outline-none p-2 flex flex-col gap-1 data-[state=open]:(animate-in fade-in-0 zoom-in-95) data-[state=closed]:(animate-out fade-out-0 zoom-out-95) data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2"
+      class="w-72 z-[999999] overflow-hidden rounded-none border border-line-strong bg-surface p-4 box-border flex flex-col gap-1 font-mono text-moon-14 text-ink focus:outline-none motion-safe:data-[state=open]:(animate-in fade-in-0 zoom-in-95) motion-safe:data-[state=closed]:(animate-out fade-out-0 zoom-out-95) data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2"
       :class="props.class"
     >
       <slot />

@@ -18,7 +18,7 @@ const forwardedProps = useForwardProps(delegatedProps);
 <template>
   <DropdownMenuLabel
     v-bind="forwardedProps"
-    class="px-2 py-1.5 text-sm text-trunks flex items-center gap-2 select-none"
+    class="px-2 py-1.5 flex items-center gap-2 select-none font-mono text-moon-12 font-medium text-muted"
     :class="[inset && 'pl-4', props.class]"
   >
     <slot />

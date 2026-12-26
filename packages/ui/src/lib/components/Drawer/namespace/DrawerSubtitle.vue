@@ -13,7 +13,7 @@ const delegatedProps = computed(() => {
 </script>
 
 <template>
-  <DrawerDescription v-bind="delegatedProps" class="text-moon-14 text-trunks" :class="props.class">
+  <DrawerDescription v-bind="delegatedProps" class="text-moon-12 text-muted" :class="props.class">
     <slot />
   </DrawerDescription>
 </template>
