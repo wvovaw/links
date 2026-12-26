@@ -55,8 +55,8 @@ onMounted(loadPage);
   <main class="flex flex-1 flex-col gap-4 p-4 sm:gap-8 sm:p-10">
     <div class="mx-auto flex max-w-6xl w-full flex-wrap items-start justify-between gap-3">
       <div class="flex flex-col gap-1">
-        <h1 class="text-moon-24 font-semibold">{{ page?.title ?? t("stats.title") }}</h1>
-        <p v-if="page?.slug" class="text-moon-12 text-trunks">/{{ page.slug }}</p>
+        <h1 class="text-moon-20 font-semibold">{{ page?.title ?? t("stats.title") }}</h1>
+        <p v-if="page?.slug" class="text-moon-12 text-muted">/{{ page.slug }}</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -73,17 +73,17 @@ onMounted(loadPage);
     </div>
 
     <div class="mx-auto flex max-w-6xl w-full flex-col gap-4 sm:gap-6">
-      <UICard.Root v-if="failed" class="rounded-moon-s-md bg-gohan shadow-moon-sm">
-        <UICard.Body>
-          <p class="text-moon-14" data-testid="stats-failed">{{ t("stats.failed") }}</p>
+      <UICard.Root v-if="failed" class="min-w-0">
+        <UICard.Body class="p-4!">
+          <p class="text-moon-14 text-muted" data-testid="stats-failed">{{ t("stats.failed") }}</p>
         </UICard.Body>
       </UICard.Root>
 
       <template v-else-if="loading">
-        <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          <UISkeleton v-for="index of 4" :key="index" class="h-20 rounded-moon-s-md" />
+        <div class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+          <UISkeleton v-for="index of 4" :key="index" class="h-24" />
         </div>
-        <UISkeleton class="h-48 rounded-moon-s-md" />
+        <UISkeleton class="h-48" />
       </template>
 
       <template v-else-if="stats">
@@ -93,12 +93,12 @@ onMounted(loadPage);
         <div class="grid gap-4 lg:grid-cols-2 lg:items-start">
           <SourcesTable :sources="stats.sources" />
 
-          <UICard.Root class="rounded-moon-s-md bg-gohan shadow-moon-sm">
-            <UICard.Header>
-              <UICard.Title class="text-moon-16 font-semibold">{{ t("stats.blocks.title") }}</UICard.Title>
+          <UICard.Root class="min-w-0">
+            <UICard.Header class="border-b border-line">
+              <UICard.Title class="text-moon-14 font-semibold lowercase">{{ t("stats.blocks.title") }}</UICard.Title>
             </UICard.Header>
             <UICard.Body class="p-0">
-              <p v-if="!stats.blocks.length" class="px-4 pb-4 text-moon-12 text-trunks">
+              <p v-if="!stats.blocks.length" class="px-4 py-6 text-moon-12 text-muted">
                 {{ t("stats.blocks.empty") }}
               </p>
 
@@ -110,11 +110,13 @@ onMounted(loadPage);
                 </UITable.Header>
                 <UITable.Body>
                   <UITable.Row v-for="block of stats.blocks" :key="block.blockId" :data-block-id="block.blockId">
-                    <UITable.Cell class="font-semibold">
+                    <UITable.Cell class="px-4 py-3 font-semibold">
                       {{ blockNames[block.blockId] ?? block.blockId }}
                     </UITable.Cell>
-                    <UITable.Cell class="text-right">{{ block.clicks }}</UITable.Cell>
-                    <UITable.Cell class="text-right text-trunks">{{ block.visitors }}</UITable.Cell>
+                    <UITable.Cell class="px-4 py-3 text-right tabular-nums">{{ block.clicks }}</UITable.Cell>
+                    <UITable.Cell class="px-4 py-3 text-right text-muted tabular-nums">{{
+                      block.visitors
+                    }}</UITable.Cell>
                   </UITable.Row>
                 </UITable.Body>
               </UITable.Root>

@@ -28,9 +28,9 @@ const { t } = useI18n();
 const ARROWS: Record<MetricDelta["direction"], string> = { up: "↑", down: "↓", flat: "→" };
 
 const TONES: Record<MetricDelta["direction"], string> = {
-  up: "text-roshi",
-  down: "text-dodoria",
-  flat: "text-trunks",
+  up: "text-success",
+  down: "text-danger",
+  flat: "text-muted",
 };
 
 /** With no visits there is no rate: a dash on the card, and a zero rate that pointsDelta refuses as a baseline. */
@@ -81,6 +81,9 @@ const metrics = computed(() => {
     },
   ];
 });
+
+/** The primary metric gets the ink tile; the rest are quiet surface tiles beside it. */
+const grid = computed(() => (metrics.value.length === 4 ? "lg:grid-cols-5" : "lg:grid-cols-4"));
 </script>
 
 <template>
@@ -88,29 +91,37 @@ const metrics = computed(() => {
     Four across only where a card fits: it carries an icon, a wrapped label and the range's line, and a
     narrower window would rather stack them two by two than scroll the page sideways.
   -->
-  <dl class="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-4">
+  <dl class="grid grid-cols-2 gap-3 lg:gap-4" :class="grid">
     <UICard.Root
       v-for="metric of metrics"
       :key="metric.id"
       :data-metric="metric.id"
-      class="min-w-0 rounded-moon-s-md bg-gohan shadow-moon-sm"
+      class="relative min-w-0 overflow-hidden"
+      :class="metric.id === 'views' ? 'col-span-2 border-ink! bg-ink! text-canvas!' : 'bg-surface'"
     >
-      <!-- `pt-6`: a headerless body drops its top padding, and the stat card wants the frame on all four sides. -->
-      <UICard.Body class="flex min-w-0 items-start gap-3 pt-6">
+      <span v-if="metric.id === 'views'" class="absolute right-0 top-0 h-2.5 w-2.5 bg-accent" aria-hidden="true" />
+      <UICard.Body class="flex min-w-0 items-start gap-3 p-4!">
         <span
-          :class="metric.icon"
-          class="flex size-10 shrink-0 items-center justify-center rounded-full bg-jiren text-moon-20 text-piccolo"
+          :class="[metric.icon, metric.id === 'views' ? 'border-canvas text-canvas' : 'border-line bg-field text-ink']"
+          class="flex size-8 shrink-0 items-center justify-center border text-moon-14"
           aria-hidden="true"
         />
-        <div class="flex min-w-0 flex-col gap-1">
-          <dt class="text-moon-12 text-trunks">{{ metric.label }}</dt>
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <dt class="text-moon-12" :class="metric.id === 'views' ? 'text-canvas opacity-70' : 'text-muted'">
+            {{ metric.label }}
+          </dt>
           <dd class="flex flex-col gap-1">
-            <span class="text-moon-24 font-semibold">{{ metric.value }}</span>
+            <span
+              class="font-semibold tabular-nums tracking-tight"
+              :class="metric.id === 'views' ? 'text-moon-32' : 'text-moon-24'"
+            >
+              {{ metric.value }}
+            </span>
             <span
               v-if="metric.delta"
               data-delta
               class="self-start text-moon-12 font-medium"
-              :class="TONES[metric.delta.direction]"
+              :class="metric.id === 'views' ? 'text-canvas' : TONES[metric.delta.direction]"
               :title="t('stats.totals.previous')"
             >
               {{ ARROWS[metric.delta.direction] }} {{ `${metric.delta.value > 0 ? "+" : ""}${metric.delta.value}%` }}
@@ -122,6 +133,7 @@ const metrics = computed(() => {
           v-if="series"
           compact
           class="ms-auto hidden shrink-0 self-center sm:block"
+          :class="metric.id === 'views' ? 'text-canvas!' : ''"
           :points="series.points"
           :preset="series.preset"
           :now="series.now"
