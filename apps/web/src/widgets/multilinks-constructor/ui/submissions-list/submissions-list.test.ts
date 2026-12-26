@@ -61,7 +61,7 @@ describe("SubmissionsList", () => {
     const wrapper = mount(SubmissionsList, { props: { blockId: "b1" } });
     await flushPromises();
 
-    expect(wrapper.text()).toContain("nothing is emailed");
+    expect(wrapper.text()).toContain("constructor.submissions.note");
   });
 
   it("says there are none yet when the block holds nothing", async () => {
@@ -69,7 +69,7 @@ describe("SubmissionsList", () => {
     const wrapper = mount(SubmissionsList, { props: { blockId: "b1" } });
     await flushPromises();
 
-    expect(wrapper.text()).toContain("No submissions yet");
+    expect(wrapper.text()).toContain("constructor.submissions.empty");
     expect(wrapper.find("li").exists()).toBe(false);
   });
 
@@ -83,7 +83,7 @@ describe("SubmissionsList", () => {
     await flushPromises();
 
     expect(mocks.getLinkSubmissions).toHaveBeenLastCalledWith("link-1", "b2");
-    expect(wrapper.text()).toContain("No submissions yet");
+    expect(wrapper.text()).toContain("constructor.submissions.empty");
   });
 
   /*
@@ -95,7 +95,7 @@ describe("SubmissionsList", () => {
     const wrapper = mount(SubmissionsList, { props: { blockId: "b1" } });
     await flushPromises();
 
-    expect(wrapper.text()).toContain("Could not load submissions");
-    expect(wrapper.text()).not.toContain("No submissions yet");
+    expect(wrapper.text()).toContain("constructor.submissions.failed");
+    expect(wrapper.text()).not.toContain("constructor.submissions.empty");
   });
 });
