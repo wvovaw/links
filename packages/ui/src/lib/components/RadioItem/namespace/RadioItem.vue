@@ -6,21 +6,22 @@ import { type VariantProps, cva } from "cva";
 import RadioItemIndicator from "./RadioItemIndicator.vue";
 
 const radioItemVariants = cva(
-  "relative aspect-square h-4.5 w-4.5 rounded-full border border-trunks ring-offset-2 ring-offset-goku focus:outline-none focus-visible:ring-2 ring-bulma",
+  "relative aspect-square h-4.5 w-4.5 rounded-none border border-line-strong bg-field ring-offset-2 ring-offset-canvas transition-[border-color,box-shadow] duration-150 focus:outline-none focus-visible:(ring-2 ring-accent) disabled:(cursor-not-allowed opacity-60) data-[disabled]:(cursor-not-allowed opacity-60) motion-reduce:transition-none",
   {
     variants: {
       color: {
-        default: "data-[state=checked]:(border-bulma text-bulma) group-data-[state=checked]:(border-bulma text-bulma)",
+        default:
+          "data-[state=checked]:(border-accent text-accent bg-accent-soft) group-data-[state=checked]:(border-accent text-accent bg-accent-soft)",
         piccolo:
-          "data-[state=checked]:(border-piccolo text-piccolo) group-data-[state=checked]:(border-piccolo text-piccolo)",
-        hit: "data-[state=checked]:(border-hit text-hit) group-data-[state=checked]:(border-hit text-hit)",
+          "data-[state=checked]:(border-accent text-accent bg-accent-soft) group-data-[state=checked]:(border-accent text-accent bg-accent-soft)",
+        hit: "data-[state=checked]:(border-accent text-accent bg-accent-soft) group-data-[state=checked]:(border-accent text-accent bg-accent-soft)",
         chichi:
-          "data-[state=checked]:(border-chichi text-chichi) group-data-[state=checked]:(border-chichi text-chichi)",
+          "data-[state=checked]:(border-danger text-danger bg-accent-soft) group-data-[state=checked]:(border-danger text-danger bg-accent-soft)",
         krillin:
-          "data-[state=checked]:(border-krillin text-krillin) group-data-[state=checked]:(border-krillin text-krillin)",
-        roshi: "data-[state=checked]:(border-roshi text-roshi) group-data-[state=checked]:(border-roshi text-roshi)",
+          "data-[state=checked]:(border-accent text-accent bg-accent-soft) group-data-[state=checked]:(border-accent text-accent bg-accent-soft)",
+        roshi:
+          "data-[state=checked]:(border-success text-success bg-accent-soft) group-data-[state=checked]:(border-success text-success bg-accent-soft)",
       },
-      disabled: { true: "cursor-default opacity-60", false: "cursor-pointer" },
     },
     defaultVariants: {
       color: "default",

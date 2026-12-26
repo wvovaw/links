@@ -69,7 +69,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="block relative w-full max-w-full rounded-moon-i-sm">
+  <div class="block relative w-full max-w-full rounded-none">
     <select
       ref="selEl"
       v-model="modelValue"
@@ -81,11 +81,11 @@ onMounted(() => {
       <slot />
     </select>
     <label
-      class="absolute text-trunks transition-all ease-in-out duration-200 start-4 text-moon-12 top-3 pointer-events-none z-[2]"
+      class="absolute font-mono text-muted transition-all ease-in-out duration-200 start-3 text-moon-12 top-3 pointer-events-none z-[2]"
       >{{ label }}</label
     >
     <span
-      class="i-lucide:chevron-down absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-trunks flex-shrink-0 transition-transform text-moon-20"
+      class="i-lucide:chevron-down absolute top-1/2 end-3 -translate-y-1/2 z-5 pointer-events-none text-muted flex-shrink-0 transition-transform text-moon-20"
     />
   </div>
 </template>
