@@ -3,7 +3,7 @@ import { type VariantProps, cva } from "cva";
 import { type HTMLAttributes, computed, getCurrentInstance } from "vue";
 
 const badgeVariants = cva(
-  "flex items-center rounded-moon-i-xs gap-1 select-none uppercase font-medium data-[disabled]:opacity-60",
+  "flex items-center rounded-none gap-1 select-none font-mono font-medium data-[disabled]:opacity-60",
   {
     variants: {
       variant: {
@@ -11,24 +11,20 @@ const badgeVariants = cva(
         outline: "",
       },
       size: {
-        xs: "py-0 px-2 h-4 text-moon-9-caption font-semibold",
-        sm: "py-1 px-2 h-6 text-moon-10-caption font-semibold",
+        xs: "py-0 px-1.5 h-4 text-moon-10 font-semibold",
+        sm: "py-0.5 px-2 h-6 text-moon-12 font-semibold",
       },
       color: { default: "", piccolo: "", hit: "", roshi: "", chichi: "", krillin: "" },
     },
     compoundVariants: [
-      { color: "default", variant: "fill", class: "text-goku bg-bulma" },
-      { color: "default", variant: "outline", class: "border-(1 bulma)" },
-      { color: "piccolo", variant: "fill", class: "text-goku bg-piccolo" },
-      { color: "piccolo", variant: "outline", class: "text-piccolo border-(1 piccolo)" },
-      { color: "hit", variant: "fill", class: "text-goku bg-hit" },
-      { color: "hit", variant: "outline", class: "text-hit border-(1 hit)" },
-      { color: "chichi", variant: "fill", class: "text-goku bg-chichi" },
-      { color: "chichi", variant: "outline", class: "text-chichi border-(1 chichi-60)" },
-      { color: "krillin", variant: "fill", class: "text-goku bg-krillin" },
-      { color: "krillin", variant: "outline", class: "text-krillin border-(1 krillin-60)" },
-      { color: "roshi", variant: "fill", class: "text-goku bg-roshi" },
-      { color: "roshi", variant: "outline", class: "text-roshi border-(1 roshi-60)" },
+      { color: "default", variant: "fill", class: "text-canvas bg-ink" },
+      { color: "default", variant: "outline", class: "border-(1 line-strong) bg-field text-ink" },
+      { color: ["piccolo", "hit", "krillin"], variant: "fill", class: "text-on-accent bg-accent" },
+      { color: ["piccolo", "hit", "krillin"], variant: "outline", class: "text-accent border-(1 accent) bg-field" },
+      { color: "chichi", variant: "fill", class: "text-on-accent bg-danger" },
+      { color: "chichi", variant: "outline", class: "text-danger border-(1 danger) bg-field" },
+      { color: "roshi", variant: "fill", class: "text-on-accent bg-success" },
+      { color: "roshi", variant: "outline", class: "text-success border-(1 success) bg-field" },
     ],
     defaultVariants: {
       variant: "fill",
