@@ -84,14 +84,14 @@
                 <span class="phone-button"></span>
               </div>
             </div>
-            <span class="sketch-badge sketch-badge--bolt">
+            <span class="sketch-badge sketch-badge--bolt" data-sticker>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                   <path d="M9 15l6-6M8 12l-2 2a3 3 0 0 0 4 4l2-2M16 12l2-2a3 3 0 0 0-4-4l-2 2" />
                 </g>
               </svg>
             </span>
-            <span class="sketch-badge sketch-badge--note">
+            <span class="sketch-badge sketch-badge--note" data-sticker>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 4h16v16H4zM5 17l4.5-4.5 3 3L16 12l3.5 3.5" />
@@ -111,6 +111,9 @@
       <section data-section="how">
         <p class="micro-label">how it works</p>
         <h2>Three steps to your page</h2>
+        <svg class="sketch-stroke" viewBox="0 0 220 12" aria-hidden="true" focusable="false">
+          <path d="M4 8c48-5 108 2 212-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
         <ol class="steps">
           <li data-step>
             <span class="card-icon" aria-hidden="true">
@@ -157,6 +160,17 @@
       <section data-section="features">
         <p class="eyebrow">all inside</p>
         <h2>What a page is made of</h2>
+        <svg class="sketch-stroke" viewBox="0 0 220 12" aria-hidden="true" focusable="false">
+          <path
+            data-draw
+            pathLength="1"
+            d="M4 9c40-4 96 1 132-3 28-3 52 2 82 0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </svg>
         <ul class="features">
           <li data-feature>
             <span class="card-icon" aria-hidden="true">
@@ -230,37 +244,61 @@
       <section data-section="assembly">
         <p class="eyebrow">put it together</p>
         <h2>From scattered pieces to a finished page</h2>
+        <svg class="sketch-stroke" viewBox="0 0 220 12" aria-hidden="true" focusable="false">
+          <path
+            data-draw
+            pathLength="1"
+            d="M4 7c52-3 110 3 158-1 22-2 38 1 54 3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </svg>
         <p class="lead">Stickers, links, pictures and forms come together into a tidy page as you scroll.</p>
-        <div class="assembly-stage" aria-hidden="true">
-          <div class="phone-mock">
-            <span class="phone-notch"></span>
-            <span class="phone-avatar"></span>
-            <span class="phone-title"></span>
-            <span class="phone-line phone-line--short"></span>
-            <span class="phone-line"></span>
-            <span class="phone-tile phone-tile--accent"></span>
-            <span class="phone-tile"></span>
-            <span class="phone-button"></span>
+        <div class="assembly-track">
+          <div class="assembly-stage" data-motion-scene="assembly" aria-hidden="true">
+            <div class="phone-mock">
+              <span class="phone-notch"></span>
+              <span class="phone-avatar"></span>
+              <span class="phone-title"></span>
+              <span class="phone-line phone-line--short"></span>
+              <span class="phone-line"></span>
+              <span class="phone-tile phone-tile--accent"></span>
+              <span class="phone-tile"></span>
+              <span class="phone-button"></span>
+            </div>
+            <ul class="stickers">
+              <li class="sticker" data-sticker aria-hidden="true">links</li>
+              <li class="sticker" data-sticker aria-hidden="true">gallery</li>
+              <li class="sticker" data-sticker aria-hidden="true">form</li>
+              <li class="sticker" data-sticker aria-hidden="true">stats</li>
+              <li class="sticker" data-sticker aria-hidden="true">QR</li>
+              <li class="sticker" data-sticker aria-hidden="true">reviews</li>
+              <li class="sticker" data-sticker aria-hidden="true">products</li>
+              <li class="sticker" data-sticker aria-hidden="true">music</li>
+              <li class="sticker" data-sticker aria-hidden="true">video</li>
+              <li class="sticker" data-sticker aria-hidden="true">map</li>
+              <li class="sticker" data-sticker aria-hidden="true">FAQ</li>
+            </ul>
           </div>
-          <ul class="stickers">
-            <li class="sticker" aria-hidden="true">links</li>
-            <li class="sticker" aria-hidden="true">gallery</li>
-            <li class="sticker" aria-hidden="true">form</li>
-            <li class="sticker" aria-hidden="true">stats</li>
-            <li class="sticker" aria-hidden="true">QR</li>
-            <li class="sticker" aria-hidden="true">reviews</li>
-            <li class="sticker" aria-hidden="true">products</li>
-            <li class="sticker" aria-hidden="true">music</li>
-            <li class="sticker" aria-hidden="true">video</li>
-            <li class="sticker" aria-hidden="true">map</li>
-            <li class="sticker" aria-hidden="true">FAQ</li>
-          </ul>
         </div>
       </section>
 
       <section data-section="cta">
         <div class="cta-note">
           <h2>Ready to build your page?</h2>
+          <svg class="sketch-stroke" viewBox="0 0 220 12" aria-hidden="true" focusable="false">
+            <path
+              data-draw
+              pathLength="1"
+              d="M4 7c46-4 100 3 146-1 26-2 48 2 70 1"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
           <p>Sign in and add your first block — the rest comes together quickly.</p>
           <a class="button" href="%APP_URL%/sign-in" data-app-link>sign in</a>
         </div>

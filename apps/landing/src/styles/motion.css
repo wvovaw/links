@@ -1,0 +1,219 @@
+/* Pencil strokes */
+
+.sketch-stroke {
+  display: block;
+  width: 11rem;
+  height: 0.75rem;
+  margin: -0.9rem 0 1.25rem;
+  color: var(--accent);
+  overflow: visible;
+}
+.cta-note .sketch-stroke {
+  margin: -0.35rem auto 1rem;
+}
+
+/* Sticker 3D poses (used only while motion is active) */
+
+[data-motion-ready] .hero-visual .sketch-badge--bolt {
+  --p-rot: -8deg;
+  --p-x: -14px;
+  --p-y: 26px;
+}
+[data-motion-ready] .hero-visual .sketch-badge--note {
+  --p-rot: 6deg;
+  --p-x: 18px;
+  --p-y: -22px;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(1) {
+  --sx: -28px;
+  --sy: -24px;
+  --sr: -16deg;
+  --fr: -1.5deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(2) {
+  --sx: -38px;
+  --sy: -4px;
+  --sr: 14deg;
+  --fr: 1.5deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(3) {
+  --sx: -24px;
+  --sy: 24px;
+  --sr: -10deg;
+  --fr: -2deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(4) {
+  --sx: -36px;
+  --sy: 2px;
+  --sr: 12deg;
+  --fr: 2deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(5) {
+  --sx: -22px;
+  --sy: 28px;
+  --sr: -18deg;
+  --fr: -1.5deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(6) {
+  --sx: 28px;
+  --sy: -26px;
+  --sr: 16deg;
+  --fr: 1.5deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(7) {
+  --sx: 38px;
+  --sy: -2px;
+  --sr: -12deg;
+  --fr: -2deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(8) {
+  --sx: 24px;
+  --sy: 26px;
+  --sr: 12deg;
+  --fr: 2deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(9) {
+  --sx: 36px;
+  --sy: 4px;
+  --sr: -16deg;
+  --fr: -1.5deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(10) {
+  --sx: 26px;
+  --sy: 28px;
+  --sr: 14deg;
+  --fr: 1.5deg;
+}
+[data-motion-ready] .assembly-stage .sticker:nth-child(11) {
+  --sx: 0px;
+  --sy: 34px;
+  --sr: -12deg;
+  --fr: -1.5deg;
+}
+
+/* Pencil strokes draw in as their section enters */
+
+[data-motion-ready="css"] [data-draw] {
+  stroke-dasharray: 1;
+  animation: draw-stroke linear both;
+  animation-timeline: view(block);
+  animation-range: entry 10% entry 90%;
+}
+[data-motion-ready="js"] [data-draw] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-motion-ready="js"] [data-draw].is-drawn {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.8s ease-out;
+}
+
+/* Scroll choreography on desktop */
+
+@media (min-width: 861px) {
+  [data-motion-ready] .assembly-track {
+    position: relative;
+    min-height: 185vh;
+  }
+  [data-motion-ready] .assembly-stage {
+    position: sticky;
+    top: clamp(1rem, 7vh, 4rem);
+    perspective: 900px;
+    transform-style: preserve-3d;
+  }
+  [data-motion-ready] .assembly-stage .sticker {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  [data-motion-ready] .hero-visual {
+    perspective: 800px;
+  }
+  [data-motion-ready] .hero-visual [data-sticker] {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  [data-motion-ready="css"] .assembly-track {
+    view-timeline-name: --assembly;
+    view-timeline-axis: block;
+  }
+  [data-motion-ready="css"] .assembly-stage .sticker {
+    animation: sticker-gather linear both;
+    animation-timeline: --assembly;
+    animation-range: contain 0% contain 100%;
+  }
+  [data-motion-ready="css"] .hero-visual [data-sticker] {
+    animation: hero-drift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100vh;
+  }
+
+  [data-motion-ready="js"] .assembly-stage .sticker {
+    --p: var(--assembly-progress, 0);
+    --k: calc(1 - var(--p));
+    opacity: calc(0.55 + 0.45 * var(--p));
+    transform: translate3d(calc(var(--sx) * var(--k)), calc(var(--sy) * var(--k)), calc(90px * var(--k)))
+      rotate(calc(var(--sr) * var(--k) + var(--fr) * var(--p))) rotateX(calc(10deg * var(--k)));
+  }
+  [data-motion-ready="js"] .hero-visual [data-sticker] {
+    --p: var(--page-progress, 0);
+    transform: translate3d(calc(var(--p-x) * var(--p)), calc(var(--p-y) * var(--p)), calc(40px * var(--p)))
+      rotate(var(--p-rot));
+  }
+}
+
+@keyframes sticker-gather {
+  from {
+    opacity: 0.55;
+    transform: translate3d(var(--sx), var(--sy), 90px) rotate(var(--sr)) rotateX(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--fr));
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--p-rot));
+  }
+  to {
+    transform: translate3d(var(--p-x), var(--p-y), 40px) rotate(var(--p-rot));
+  }
+}
+
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion-ready] .assembly-track {
+    min-height: 0;
+  }
+  [data-motion-ready] .assembly-stage {
+    position: static;
+  }
+  [data-motion-ready] .assembly-stage .sticker,
+  [data-motion-ready] .hero-visual [data-sticker],
+  [data-motion-ready] [data-draw] {
+    animation: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+  [data-motion-ready] .assembly-stage .sticker {
+    opacity: 1;
+    transform: rotate(var(--fr, 0deg));
+  }
+  [data-motion-ready] .hero-visual [data-sticker] {
+    transform: rotate(var(--p-rot, 0deg));
+  }
+  [data-motion-ready] [data-draw] {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}
