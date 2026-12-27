@@ -23,20 +23,21 @@
     <link rel="stylesheet" href="/src/styles/fonts.css" />
     <link rel="stylesheet" href="/src/styles/tokens.css" />
     <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/sections.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">К содержанию</a>
 
     <header class="site-header">
       <a class="brand" href="/ru/">
-        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <svg class="brand-mark" width="24" height="24" viewBox="-3 -3 30 30" aria-hidden="true" focusable="false">
           <rect width="24" height="24" fill="currentColor" />
           <g fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="square">
             <path d="M10 14l4-4" />
             <path d="M11 8l1.5-1.5a3.5 3.5 0 015 5L16 13" />
             <path d="M13 16l-1.5 1.5a3.5 3.5 0 01-5-5L8 11" />
           </g>
-          <rect x="17" y="3" width="4" height="4" fill="var(--accent)" />
+          <rect x="19" y="-3" width="7" height="7" fill="var(--accent)" />
         </svg>
         <span>links</span>
       </a>
@@ -56,14 +57,41 @@
             задай ей своё настроение и смотри, кто пришёл и откуда.
           </p>
           <a class="primary-action" href="%APP_URL%/ru/sign-in" data-app-link>войти</a>
-          <p class="scroll-hint">листай ниже</p>
+          <p class="scroll-hint">
+            <svg class="scroll-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v16M6 14l6 6 6-6" />
+            </svg>
+            <span>листай ниже</span>
+          </p>
         </div>
         <div class="hero-stage" aria-hidden="true">
-          <div class="phone-frame">
-            <span class="phone-row"></span>
-            <span class="phone-row"></span>
-            <span class="phone-row"></span>
-            <span class="phone-row"></span>
+          <div class="stage-meta">
+            <span>превью :: телефон :: 1:1</span>
+            <span class="stage-tag">телефон</span>
+          </div>
+          <div class="phone-area">
+            <span class="dim-label">[ 342 × 552 ]</span>
+            <div class="phone-frame">
+              <span class="corner-mark corner-mark--tl"></span>
+              <span class="corner-mark corner-mark--tr"></span>
+              <span class="corner-mark corner-mark--bl"></span>
+              <span class="corner-mark corner-mark--br"></span>
+              <div class="phone-screen">
+                <div class="phone-profile">
+                  <span class="phone-avatar"></span>
+                  <span class="phone-profile-lines"><span></span><span></span></span>
+                </div>
+                <div class="phone-row phone-row--solid"><span>ссылки</span></div>
+                <div class="phone-row"><span>товары</span></div>
+                <div class="phone-row"><span>музыка</span></div>
+                <div class="phone-tiles"><span></span><span></span><span></span><span></span></div>
+                <div class="phone-form"><span class="phone-input"></span><span class="phone-go"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <span>x: 380 y: 148</span>
+            <span>масштаб: 100%</span>
           </div>
         </div>
       </section>
@@ -99,7 +127,15 @@
         </div>
         <div class="features-grid">
           <article class="feature" data-feature>
-            <p class="index" aria-hidden="true">01</p>
+            <div class="feature-head">
+              <p class="index" aria-hidden="true">01</p>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" />
+                  <path d="M3 9h18M9 9v12" />
+                </svg>
+              </span>
+            </div>
             <h3>Конструктор блоков</h3>
             <p>
               Ссылки, соцсети, галереи, видео, музыка, карта, FAQ, товары, обратный отсчёт — добавляй, меняй местами и
@@ -107,17 +143,42 @@
             </p>
           </article>
           <article class="feature" data-feature>
-            <p class="index" aria-hidden="true">02</p>
+            <div class="feature-head">
+              <p class="index" aria-hidden="true">02</p>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="8" height="8" />
+                  <rect x="13" y="3" width="8" height="8" />
+                  <rect x="3" y="13" width="8" height="8" />
+                  <rect x="13" y="13" width="8" height="8" />
+                </svg>
+              </span>
+            </div>
             <h3>Своя тема</h3>
             <p>Фон, акцент, шрифт, радиус, подложка и стиль кнопок — у каждой страницы свой характер.</p>
           </article>
           <article class="feature" data-feature>
-            <p class="index" aria-hidden="true">03</p>
+            <div class="feature-head">
+              <p class="index" aria-hidden="true">03</p>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </span>
+            </div>
             <h3>Формы и заявки</h3>
             <p>Принимай сообщения и собирай почту прямо на странице: ответы сохраняются у тебя.</p>
           </article>
           <article class="feature" data-feature>
-            <p class="index" aria-hidden="true">04</p>
+            <div class="feature-head">
+              <p class="index" aria-hidden="true">04</p>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 20h20M5 20v-6M10 20V8M15 20V5M20 20v-9" />
+                </svg>
+              </span>
+            </div>
             <h3>Статистика и источники</h3>
             <p>
               Смотри просмотры, посетителей по дням и клики по блокам — и откуда пришли люди: поиск, соцсети, рефералы,
@@ -125,7 +186,17 @@
             </p>
           </article>
           <article class="feature" data-feature>
-            <p class="index" aria-hidden="true">05</p>
+            <div class="feature-head">
+              <p class="index" aria-hidden="true">05</p>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                  <path d="M14 14h3v3h-3M20 14v3M14 20h2M18 18h3v3h-3" />
+                </svg>
+              </span>
+            </div>
             <h3>Шаринг с метками и QR-кодом</h3>
             <p>Копируй ссылку с UTM-метками под каждый канал или покажи QR-код.</p>
           </article>
@@ -196,7 +267,12 @@
               </div>
             </div>
           </div>
-          <div class="focus-frame" data-focus-frame aria-hidden="true"></div>
+          <div class="focus-frame" data-focus-frame aria-hidden="true">
+            <span class="corner-mark corner-mark--tl"></span>
+            <span class="corner-mark corner-mark--tr"></span>
+            <span class="corner-mark corner-mark--bl"></span>
+            <span class="corner-mark corner-mark--br"></span>
+          </div>
           <p class="readout" data-meta="step" aria-hidden="true">секция 01 / 04</p>
         </div>
       </section>

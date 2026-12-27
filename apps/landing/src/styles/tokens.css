@@ -11,4 +11,13 @@
   --field-bg: #f8f7f3;
   --success: #1b7a4b;
   --hard: #111111;
+
+  --font: "JetBrains Mono", monospace;
+  --dot: rgba(17, 17, 17, 0.16);
+  --radius: 0px;
+  --header-h: 48px;
+  --control-h: 40px;
+  --shadow-hard: 2px 2px 0 var(--hard);
+  --page-max: 1120px;
+  --gutter: 24px;
 }

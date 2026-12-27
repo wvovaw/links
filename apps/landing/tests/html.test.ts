@@ -128,6 +128,10 @@ describe.each(Object.keys(pages) as Locale[])("%s page", (locale) => {
     expect(document.querySelectorAll("h1")).toHaveLength(1);
   });
 
+  it("serves the console favicon from the landing asset prefix", () => {
+    expect(document.querySelector('link[rel="icon"]')?.getAttribute("href")).toBe("/_landing/favicon.svg");
+  });
+
   it("marks decorative svgs, block labels and readouts as hidden", () => {
     const svgs = Array.from(document.querySelectorAll("svg"));
     expect(svgs.length).toBeGreaterThan(0);
