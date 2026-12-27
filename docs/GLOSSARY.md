@@ -61,7 +61,7 @@ guessing synonyms. Maintained with the project `domain-modeling` skill
   removed at the cleanup stage.
 - **Console design** — the sharp, light-first, monochrome product design selected in
   `docs/specs/2026-12-26-strict-console-redesign-design.md`; "I" is its light base, "H" its dark
-  theme, "G" a reserved future landing-page direction.
+  theme, "G" its graph-paper direction for the **Landing page**.
 
 ## Analytics and forms
 
