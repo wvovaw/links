@@ -14,6 +14,7 @@ workspace libraries — a UI kit and a blocks factory.
 | -------------------- | ---------------- | ---------------------------------------------------------------- |
 | `apps/backend`       | `@links/backend` | NestJS API                                                       |
 | `apps/web`           | `@links/web`     | Nuxt frontend: constructor, public pages, docs                   |
+| `apps/landing`       | `@links/landing` | static Vite landing page for `/` and `/ru/`                      |
 | `packages/ui`        | `@links/ui`      | Vue component library + UnoCSS preset, built with unbuild/mkdist |
 | `packages/blocks`    | `@links/blocks`  | block factory/registry and block schema migrations               |
 | `packages/codestyle` | `codestyle`      | shared oxlint + oxfmt configs                                    |

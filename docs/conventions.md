@@ -86,6 +86,13 @@ fresh clone must be built before anything importing the preset runs, the web tes
   those variables live in `src/shared/blocks/components/controls/` (input, textarea, button, label).
 - Content (MDC docs) lives in `apps/web/content/`; `packages/ui/docs/` is a separate Nuxt site.
 
+## apps/landing — static landing page
+
+A static Vite + vanilla TypeScript app, independent of `apps/web`, `@links/ui` and `@links/blocks`
+(no imports from them). It owns exact `/` (English) and `/ru/` (Russian), with inline copy in the two
+HTML entries and every emitted asset under `/_landing/`. `build/html-env.ts` resolves the
+`%APP_URL%` and `%SITE_URL%` placeholders at build time; `.env.example` documents both variables.
+
 ## apps/backend — data and migrations
 
 - TypeORM over **better-sqlite3**, writing a gitignored `data.sqlite` next to the package. Options
@@ -145,8 +152,9 @@ components. Read it before touching block schemas.
 
 ## Ports
 
-Backend, web, the UI docs site and the blocks watcher all run from `pnpm dev`; ports are the ones
-configured per package, and `NUXT_PUBLIC_BACKEND_URL` must agree with the backend's port.
+Backend, web, the UI docs site, the blocks watcher and the landing all run from `pnpm dev`. Nuxt
+stays on 3000, backend on 3001, UI docs on 3002, landing dev on 5173 and landing preview on 4173;
+ports are configured per package, and `NUXT_PUBLIC_BACKEND_URL` must agree with the backend's port.
 
 ## Orchestration
 
