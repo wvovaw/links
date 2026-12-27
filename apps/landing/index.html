@@ -4,24 +4,218 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Links — everything you make on one page</title>
+    <meta
+      name="description"
+      content="Gather your socials, sites, content, products and forms on one page. Ready-made blocks, your own theme, replies and source stats."
+    />
+    <meta property="og:title" content="Links — everything you make on one page" />
+    <meta
+      property="og:description"
+      content="Gather your socials, sites, content, products and forms on one page. Ready-made blocks, your own theme, replies and source stats."
+    />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/_landing/favicon.svg" />
     <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="alternate" hreflang="en" href="%SITE_URL%/" />
+    <link rel="alternate" hreflang="ru" href="%SITE_URL%/ru/" />
+    <link rel="alternate" hreflang="x-default" href="%SITE_URL%/" />
     <link rel="stylesheet" href="/src/styles/fonts.css" />
     <link rel="stylesheet" href="/src/styles/tokens.css" />
     <link rel="stylesheet" href="/src/styles/base.css" />
   </head>
   <body>
-    <header>
-      <a href="/">links</a>
-      <a href="/ru/" data-locale-link hreflang="ru" lang="ru">Русский</a>
-      <a href="%APP_URL%/sign-in" data-app-link>sign in</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="/">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" fill="currentColor" />
+          <g fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="square">
+            <path d="M10 14l4-4" />
+            <path d="M11 8l1.5-1.5a3.5 3.5 0 015 5L16 13" />
+            <path d="M13 16l-1.5 1.5a3.5 3.5 0 01-5-5L8 11" />
+          </g>
+          <rect x="17" y="3" width="4" height="4" fill="var(--accent)" />
+        </svg>
+        <span>links</span>
+      </a>
+      <div class="header-actions">
+        <a href="/ru/" data-locale-link hreflang="ru" lang="ru">Русский</a>
+        <a href="%APP_URL%/sign-in" data-app-link>sign in</a>
+      </div>
     </header>
-    <main>
-      <section data-section="hero">
-        <h1>Put everything you make on one page</h1>
-        <p>Socials, sites, posts, products, music and forms in one place.</p>
+
+    <main id="main">
+      <section class="hero" data-section="hero">
+        <div class="hero-copy">
+          <p class="micro-label">everything you make, one page</p>
+          <h1>Put everything you make on one page</h1>
+          <p class="lead">
+            Socials, sites, posts, products, music and forms in one place. Build a page from blocks in minutes, make it
+            feel like you, and see who came and where from.
+          </p>
+          <a class="primary-action" href="%APP_URL%/sign-in" data-app-link>sign in</a>
+          <p class="scroll-hint">scroll down</p>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <div class="phone-frame">
+            <span class="phone-row"></span>
+            <span class="phone-row"></span>
+            <span class="phone-row"></span>
+            <span class="phone-row"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="how" data-section="how">
+        <div class="section-head">
+          <p class="micro-label">how it works</p>
+          <h2>Three steps to your page</h2>
+        </div>
+        <ol class="steps">
+          <li class="step" data-step>
+            <p class="index" aria-hidden="true">01</p>
+            <h3>Build</h3>
+            <p>
+              Add links to your socials and sites, pictures, video, music, products, a map and forms from ready-made
+              blocks.
+            </p>
+          </li>
+          <li class="step" data-step>
+            <p class="index" aria-hidden="true">02</p>
+            <h3>Style</h3>
+            <p>Pick a background, accent, font, corner radius and button style. The page fits your taste.</p>
+          </li>
+          <li class="step" data-step>
+            <p class="index" aria-hidden="true">03</p>
+            <h3>Share</h3>
+            <p>Publish at a short address, share a link tagged for each channel or show a QR code.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="features" data-section="features">
+        <div class="section-head">
+          <p class="eyebrow">all inside</p>
+          <h2>What a page is made of</h2>
+        </div>
+        <div class="features-grid">
+          <article class="feature" data-feature>
+            <p class="index" aria-hidden="true">01</p>
+            <h3>Block constructor</h3>
+            <p>
+              Links, socials, galleries, video, music, a map, FAQ, products, a countdown — add, reorder and edit without
+              code.
+            </p>
+          </article>
+          <article class="feature" data-feature>
+            <p class="index" aria-hidden="true">02</p>
+            <h3>Your own theme</h3>
+            <p>Background, accent, font, radius, scrim and button style — every page gets its own character.</p>
+          </article>
+          <article class="feature" data-feature>
+            <p class="index" aria-hidden="true">03</p>
+            <h3>Forms and replies</h3>
+            <p>Take messages and collect email addresses right on the page; replies are stored with you.</p>
+          </article>
+          <article class="feature" data-feature>
+            <p class="index" aria-hidden="true">04</p>
+            <h3>Stats and sources</h3>
+            <p>
+              See views, visitors per day and clicks by block — and where people came from: search, social, referrals,
+              campaigns.
+            </p>
+          </article>
+          <article class="feature" data-feature>
+            <p class="index" aria-hidden="true">05</p>
+            <h3>Tagged shares and QR codes</h3>
+            <p>Copy a link with UTM tags for each channel or show a QR code.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="focus" data-section="focus" data-motion-scene="focus">
+        <div class="section-head">
+          <p class="micro-label">under the lens</p>
+          <h2>Every block comes into focus</h2>
+          <p class="lead">
+            Scroll through the page as the constructor sees it: sections sharpen into place, the frame locks on to the
+            active block and the readouts follow.
+          </p>
+        </div>
+        <div class="focus-stage">
+          <div class="focus-page">
+            <div class="focus-step" data-focus-step>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">links</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">products</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">music</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="focus-step" data-focus-step>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">gallery</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">video</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">reviews</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="focus-step" data-focus-step>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">form</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">stats</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">map</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="focus-step" data-focus-step>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">QR</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+              <div class="block-row">
+                <p class="block-label" aria-hidden="true">FAQ</p>
+                <span class="block-bar" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="focus-frame" data-focus-frame aria-hidden="true"></div>
+          <p class="readout" data-meta="step" aria-hidden="true">section 01 / 04</p>
+        </div>
+      </section>
+
+      <section class="cta" data-section="cta">
+        <h2>Ready to build your page?</h2>
+        <p>Sign in and add your first block — the rest comes together quickly.</p>
+        <a class="primary-action" href="%APP_URL%/sign-in" data-app-link>sign in</a>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <p>Links — pages built from blocks</p>
+      <a href="%APP_URL%/sign-in" data-app-link>sign in</a>
+    </footer>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
