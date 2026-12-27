@@ -6,7 +6,7 @@
 
 **Tech Stack:** NestJS + TypeORM + better-sqlite3 (backend); Nuxt + Vue 3 + UnoCSS `@links/ui` + `@unovis/vue` (web); vitest + supertest + `@vue/test-utils` (tests).
 
-**Spec:** `docs/specs/2026-11-18-analytics-dashboard-design.md`
+**Spec:** `docs/designs/2026-11-18-analytics-dashboard-design.md`
 
 ## Global Constraints
 

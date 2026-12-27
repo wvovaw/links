@@ -6,7 +6,7 @@
 
 **Tech Stack:** NestJS with `class-validator`, TypeORM over better-sqlite3, multer through `FileInterceptor`, vitest + supertest against the in-memory database (`apps/backend/test/`), Bruno collection in `apps/backend/.bruno` for real HTTP and file behaviour.
 
-**Spec:** [`../specs/2026-11-13-block-catalog-design.md`](../specs/2026-11-13-block-catalog-design.md)
+**Spec:** [`../../designs/2026-11-13-block-catalog-design.md`](../../designs/2026-11-13-block-catalog-design.md)
 
 ## Global Constraints
 

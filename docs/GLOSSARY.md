@@ -55,9 +55,10 @@ synonyms.
 - **Moon tokens** — legacy Dragon Ball–named variables (`--piccolo`, `--goku`, `--beerus`, …) from
   the old Moon design system. They are compatibility aliases mapped to semantic tokens and are
   removed at the cleanup stage.
-- **Console design** — the sharp, light-first, monochrome product design selected in
-  `docs/specs/2026-12-26-strict-console-redesign-design.md`; "I" is its light base, "H" its dark
-  theme, "G" a reserved future landing-page direction.
+- **Console design** — the sharp, light-first, monochrome product design; its current rules live in
+  [`docs/specs/product-ui.md`](specs/product-ui.md), its selection in
+  [`docs/designs/2026-12-26-strict-console-redesign-design.md`](designs/2026-12-26-strict-console-redesign-design.md)
+  ("I" is its light base, "H" its dark theme, "G" a reserved future landing-page direction).
 
 ## Analytics and forms
 

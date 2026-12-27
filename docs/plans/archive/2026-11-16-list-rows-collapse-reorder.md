@@ -12,7 +12,7 @@ so any number of rows may be open) and the component keeps the open set itself, 
 **Tech Stack:** Vue 3 `<script setup>` + TypeScript, `reka-ui` accordion primitives, `@vue/test-utils`
 with `vitest` under `happy-dom`, oxlint/oxfmt.
 
-**Spec:** `docs/specs/2026-11-16-list-rows-collapse-reorder-design.md`
+**Spec:** `docs/designs/2026-11-16-list-rows-collapse-reorder-design.md`
 
 ## Global Constraints
 

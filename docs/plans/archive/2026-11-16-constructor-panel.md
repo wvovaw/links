@@ -6,7 +6,7 @@
 
 **Tech Stack:** Nuxt 4 + Vue 3 SFC (Composition API), Pinia, `@links/ui` (reka-ui based Sheets/Tooltips/ScrollArea), UnoCSS, Vitest + happy-dom through `@nuxt/test-utils`.
 
-**Spec:** `docs/specs/2026-11-16-constructor-panel-design.md`
+**Spec:** `docs/designs/2026-11-16-constructor-panel-design.md`
 
 ## Global Constraints
 

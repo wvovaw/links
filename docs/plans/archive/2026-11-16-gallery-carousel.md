@@ -6,7 +6,7 @@
 
 **Tech Stack:** TypeScript block schema (`packages/blocks`, tsdown), Vue 3 SFC Composition API (`apps/web`), plain CSS from page theme custom properties, Vitest.
 
-**Spec:** `docs/specs/2026-11-16-gallery-carousel-design.md`
+**Spec:** `docs/designs/2026-11-16-gallery-carousel-design.md`
 
 ## Global Constraints
 

@@ -10,7 +10,7 @@ only a daily-rotating SHA-256 hash. Sources are stored raw and classified on rea
 **Tech Stack:** NestJS 12 + TypeORM + better-sqlite3 (backend), Nuxt 4 + Vue 3 + Pinia + UnoCSS
 (`@links/ui`) for the screens, vitest + supertest + `@vue/test-utils` for tests.
 
-**Spec:** `docs/specs/2026-11-17-visitor-analytics-design.md`
+**Spec:** `docs/designs/2026-11-17-visitor-analytics-design.md`
 
 ## Global Constraints
 

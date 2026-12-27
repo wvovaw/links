@@ -37,6 +37,10 @@ goals, non-goals, anti-goals, approaches considered, rejected alternatives or im
 Those belong to the iteration's design doc ([`../designs/`](../designs/)) and plan
 ([`../plans/`](../plans/)).
 
-Older dated `*-design.md` files in this directory predate the spec/design split; treat them as
-iteration design docs to mine for durable product rules, then move them to `docs/designs/` or
-delete them.
+The current specs, one per durable product area:
+
+- [`analytics.md`](analytics.md) — collection, visitor hash, dashboards.
+- [`blocks.md`](blocks.md) — block schema, catalog, migrations, page theme.
+- [`constructor.md`](constructor.md) — the owner-facing editor.
+- [`links.md`](links.md) — the link entity, links list, sharing, public page.
+- [`product-ui.md`](product-ui.md) — the console design system.

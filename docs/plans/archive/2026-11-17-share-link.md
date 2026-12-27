@@ -1,6 +1,6 @@
 # Plan: sharing a page with tags
 
-Spec: `docs/specs/2026-11-17-share-link-design.md`.
+Spec: `docs/designs/2026-11-17-share-link-design.md`.
 Everything lands in `apps/web`. No backend change, no new dependency (`uqr` is already here).
 
 ## Task 1 — the URL builder

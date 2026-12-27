@@ -13,7 +13,7 @@ link DTO supplies the "Updated" column.
 **Tech Stack:** NestJS + TypeORM (backend); Nuxt + Vue 3 + UnoCSS `@links/ui` (web); vitest +
 `@vue/test-utils` + supertest (tests).
 
-**Spec:** `docs/specs/2026-11-18-links-page-dashboard-design.md`
+**Spec:** `docs/designs/2026-11-18-links-page-dashboard-design.md`
 
 ## Global Constraints
 

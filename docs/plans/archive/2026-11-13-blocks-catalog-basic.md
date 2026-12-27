@@ -6,7 +6,7 @@
 
 **Tech Stack:** `@links/blocks` (tsdown, vitest), Vue 3 + Nuxt with UnoCSS (`presetIcons`, `simple-icons` collection added here), vitest + happy-dom.
 
-**Spec:** [`../specs/2026-11-13-block-catalog-design.md`](../specs/2026-11-13-block-catalog-design.md)
+**Spec:** [`../../designs/2026-11-13-block-catalog-design.md`](../../designs/2026-11-13-block-catalog-design.md)
 
 ## Global Constraints
 
