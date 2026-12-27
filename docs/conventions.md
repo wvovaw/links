@@ -151,10 +151,12 @@ procedure, and the interview → spec → plan regulation is in [`docs/planning.
 live in [`docs/specs/`](specs/) and are permanent; active plans live in [`docs/plans/`](plans/) and
 move to [`docs/plans/archive/`](plans/archive/) when the cycle is merged. Role prompts are in
 [`.agents/roles/`](../.agents/roles/), domain vocabulary in [`docs/GLOSSARY.md`](GLOSSARY.md). The
-orchestrator writes `LEDGER.md` (progress, pre-flight scan, deferred findings, notes) and
-`DECISIONS.md` (decisions it took); both serve one delivery cycle only and are deleted when the cycle
-is merged. Workers and native subagents escalate serious forks to the orchestrator instead of
-choosing silently.
+orchestrator copies `LEDGER.md` (progress, pre-flight scan, deferred findings, notes) and
+`DECISIONS.md` (decisions it took) from `docs/templates/` into its own workspace at cycle start; both
+are gitignored coordinator-local files, serve one cycle only and are deleted when the cycle is
+merged, so they never appear on task branches or in worker worktrees. Workers get the decisions they
+need quoted in their brief and escalate serious forks to the orchestrator instead of choosing
+silently.
 
 ## Roles
 

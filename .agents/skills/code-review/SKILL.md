@@ -34,7 +34,8 @@ Use the paths named in the brief, in this order:
 
 1. The task brief (`.scratch/tasks/<task>.md`) and the plan section it quotes.
 2. The spec under `docs/specs/` named by the brief or plan.
-3. `DECISIONS.md` for decisions already taken in this cycle — do not re-litigate them.
+3. The decisions quoted in the brief or review package (copied from the orchestrator's cycle
+   decision log) — do not re-litigate them.
 4. If the brief names no spec and the task is not obviously self-contained, ask the orchestrator.
 
 ### 3. Identify the standards sources

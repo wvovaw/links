@@ -7,16 +7,17 @@ procedure lives in [`.agents/skills/orca-orchestration/SKILL.md`](../.agents/ski
 
 ## Artifacts
 
-| Artifact            | Location                                  | Lifetime                       | Owner                    |
-| ------------------- | ----------------------------------------- | ------------------------------ | ------------------------ |
-| Design spec         | `docs/specs/YYYY-MM-DD-<topic>-design.md` | permanent                      | orchestrator + user      |
-| Implementation plan | `docs/plans/YYYY-MM-DD-<topic>.md`        | one cycle, archived on merge   | orchestrator + user      |
-| Plan archive        | `docs/plans/archive/`                     | permanent                      | repo                     |
-| Role prompts        | `.agents/roles/<role>.md`                 | permanent                      | repo                     |
-| Ledger              | `LEDGER.md`                               | one cycle, deleted when merged | orchestrator             |
-| Decision log        | `DECISIONS.md`                            | one cycle, deleted when merged | orchestrator             |
-| Run scratch         | `.scratch/tasks/`, `reports/`, `reviews/` | one run, deleted at cycle end  | orchestrator             |
-| PR evidence         | PR body/comments, CI artifacts            | permanent                      | implementer/orchestrator |
+| Artifact            | Location                                        | Lifetime                       | Owner                    |
+| ------------------- | ----------------------------------------------- | ------------------------------ | ------------------------ |
+| Design spec         | `docs/specs/YYYY-MM-DD-<topic>-design.md`       | permanent                      | orchestrator + user      |
+| Implementation plan | `docs/plans/YYYY-MM-DD-<topic>.md`              | one cycle, archived on merge   | orchestrator + user      |
+| Plan archive        | `docs/plans/archive/`                           | permanent                      | repo                     |
+| Role prompts        | `.agents/roles/<role>.md`                       | permanent                      | repo                     |
+| Ledger              | `LEDGER.md` (coordinator workspace, ignored)    | one cycle, deleted when merged | orchestrator             |
+| Decision log        | `DECISIONS.md` (coordinator workspace, ignored) | one cycle, deleted when merged | orchestrator             |
+| Cycle templates     | `docs/templates/LEDGER.md`, `DECISIONS.md`      | permanent                      | repo                     |
+| Run scratch         | `.scratch/` (ignored, coordinator workspace)    | one run, deleted at cycle end  | orchestrator             |
+| PR evidence         | PR body/comments, CI artifacts                  | permanent                      | implementer/orchestrator |
 
 ### Specs
 
@@ -51,20 +52,48 @@ end.
 - `LEDGER.md` is the orchestrator's working memory: task table, pre-flight conflict scan, deferred
   findings, notes/open questions and an append-only progress log. It is updated on every wake and
   is the recovery map after a context compaction. The orchestrator never re-dispatches a completed
-  task from memory; it reads the ledger and `git log`.
+  task from memory; it reads the ledger, Orca's task/worker state and `git log`.
 - `DECISIONS.md` is the decision log: every fork the orchestrator settled itself (or after asking
   the user), with why, alternatives and impact. It is the source of truth for decisions; the ledger
   points at `D-xxx` entries instead of duplicating them.
 - Orchestrator notes that are not decisions (blockers, links to evidence, questions for the user)
   live in the ledger's notes section.
+- Both files start from their templates in `docs/templates/` and live at the root of the
+  **coordinator's workspace**. They are gitignored, local and never committed. Only the orchestrator
+  writes them; workers never edit or read them.
+
+### Cycle files across branches and worktrees
+
+Branch switches, rebases and merges must never touch the cycle log, so the ledger and decision log
+are not tracked files:
+
+- `LEDGER.md`, `DECISIONS.md` and the coordinator's `.scratch/tasks|reviews/` live in the
+  coordinator's own workspace (the checkout or worktree the orchestrator chat runs in). They are
+  listed in `.gitignore`, so `git switch`, `git rebase`, `git merge` and `git pull` in that workspace
+  leave them alone; task branches and PRs never contain them and cannot conflict on them.
+- Workers run in separate Orca worktrees and never see those files. The orchestrator puts the task's
+  relevant decisions and constraints into the task brief, and sends any new decision to a running
+  worker with `send`; reviewer briefs carry the decisions that constrain the review. Worker
+  escalations arrive by Orca mail (`ask`); the orchestrator records the answer in `DECISIONS.md`
+  and passes it back.
+- An implementer writes its report to `.scratch/reports/<task-id>.md` in its own worktree (ignored
+  there too); the reviewer reads it there, and the ledger keeps the worktree path and commit range.
+  The orchestrator's review package lives in `.scratch/reviews/<task-id>.diff` and is passed by
+  absolute path.
+- Keep the coordinator workspace on its own branch/checkout and never check out task branches in
+  it. If the coordinator workspace is replaced, copy `LEDGER.md`, `DECISIONS.md` and `.scratch/`
+  to the new workspace before discarding the old one. Do not run `git clean -fdx` in the coordinator
+  workspace while a cycle is active: it deletes ignored cycle files.
+- One coordinator chat and one cycle per workspace; two concurrent cycles use two coordinator
+  workspaces so their ledgers cannot overwrite each other.
 
 ### Work scratch
 
-`.scratch/` is the repo's gitignored scratch space. The orchestrator keeps per-run files under it:
-`.scratch/tasks/` (task briefs), `.scratch/reports/` (implementer reports) and `.scratch/reviews/`
-(review diff packages), plus any other artifact too large or transient for the orchestrator's
-context. Artifacts are handed to workers by file path, never pasted wholesale into dispatches. Never
-reference `.scratch/` or `/tmp` from a PR; final evidence belongs in the PR or CI.
+`.scratch/` is the repo's gitignored scratch space. In the coordinator workspace it holds
+`.scratch/tasks/` (task briefs) and `.scratch/reviews/` (diff packages); an implementer worktree
+holds its own `.scratch/reports/` for its report. Artifacts are handed to workers by file path,
+never pasted wholesale into dispatches. Never reference `.scratch/` or `/tmp` from a PR; final
+evidence belongs in the PR or CI.
 
 ## Roles
 

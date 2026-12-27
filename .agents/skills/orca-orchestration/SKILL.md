@@ -24,8 +24,10 @@ Durable rules, artifact locations and role definitions are in
    follow `docs/planning.md`: interview, spec approval, plan approval, then execution.
 4. Self-review the plan: spec coverage, step ambiguity, cross-task type consistency, review focus
    and proportion. Fix the plan inline.
-5. Create the cycle files from their templates if absent: `LEDGER.md` and `DECISIONS.md`. Read
-   `DECISIONS.md` so you do not reopen settled decisions.
+5. Create the cycle files from their templates if absent by copying `docs/templates/LEDGER.md` to
+   `LEDGER.md` and `docs/templates/DECISIONS.md` to `DECISIONS.md` in the coordinator workspace. Both
+   root files are gitignored and local to that workspace; never commit them or put them on a task
+   branch. Read `DECISIONS.md` so you do not reopen settled decisions.
 6. Create the Run and one Task per plan task:
 
 ```text
@@ -38,11 +40,13 @@ ORCA orchestration task-create --environment local --task-title "<task>" \
    internal consistency) and write the tables to `LEDGER.md`. Rule on each conflict before dispatch
    — the spec is the binding authority — and record the decision in `DECISIONS.md`. Record the Run
    and plan/spec paths in the ledger identity block.
-8. Write each task brief to `.scratch/tasks/<task-id>.md` from the plan section. It must be
-   self-contained: `Goal`, `Role` path (`.agents/roles/implementer.md`), base branch and worktree,
-   scope and out-of-scope, files/interfaces, acceptance criteria with evidence, required skills,
-   verification commands, budget, report path (`.scratch/reports/<task-id>.md`), decision protocol and
-   report format. Never paste the whole plan or files into the brief.
+8. Write each task brief to `.scratch/tasks/<task-id>.md` in the coordinator workspace from the
+   plan section. It must be self-contained: `Goal`, `Role` path (`.agents/roles/implementer.md`), base
+   branch and worktree, scope and out-of-scope, files/interfaces, acceptance criteria with evidence,
+   required skills, verification commands, budget, report path (`.scratch/reports/<task-id>.md` in
+   the worker's worktree), the task-relevant decisions quoted from `DECISIONS.md` (workers in other
+   worktrees cannot see that file), decision protocol and report format. Never paste the whole plan
+   or files into the brief.
 
 ## Dispatch
 
@@ -75,11 +79,14 @@ ORCA orchestration worker-start --environment local --task <task_id> \
   scope, visual direction, public contracts, budget or adds an external dependency, ask the user
   first (keep the worker waiting with `send --thread-id`). After answering a task-level fork, append
   a `D-xxx` entry to `DECISIONS.md` yourself.
-- Update `LEDGER.md` on every wake: task table status, progress log line, deferred notes.
-- After context compaction, read `LEDGER.md`, `task-list`, `worker-list` and `git log` instead of
-  trusting memory; never re-dispatch a completed task.
-- Record implementer reports to their report paths and keep worker replies short; read artifacts
-  from files, not into the orchestrator context unless needed for a decision.
+- Update `LEDGER.md` on every wake: task table status, progress log line, deferred notes. Only the
+  orchestrator writes `LEDGER.md` and `DECISIONS.md`; they live in the coordinator workspace and are
+  never committed, so they survive branch switches and rebases there and never appear in worker
+  worktrees.
+- After context compaction, read `LEDGER.md`, `task-list`, `worker-list`, `dispatch-show` and
+  `git log` instead of trusting memory; never re-dispatch a completed task.
+- Keep worker replies short; read reports from `.scratch/reports/<task-id>.md` in the worker
+  worktree and keep review packages in `.scratch/reviews/` in the coordinator workspace.
 
 ## Review loop
 
@@ -90,9 +97,11 @@ On `worker_done`:
 2. Build a review package in `.scratch/reviews/<task-id>.diff` with the commit list, stat and
    `git diff <base>...<head>` plus the brief and report paths.
 3. Start a fresh read-only reviewer worker (`--agent opencode2`,
-   `--model openrouter/meta/muse-ember-1.1 --effort xhigh`) in the task worktree (or with access to
-   the diff package) with the brief, report, review package and spec path. Tell it to read
-   `.agents/roles/reviewer.md`, which follows `.agents/skills/code-review/SKILL.md`.
+   `--model openrouter/meta/muse-ember-1.1 --effort xhigh`) in the task worktree with the brief,
+   report path (`.scratch/reports/<task-id>.md`), review package path, spec path and the
+   task-relevant decisions quoted from `DECISIONS.md` (the reviewer's worktree does not contain
+   that file). Tell it to read `.agents/roles/reviewer.md`, which follows
+   `.agents/skills/code-review/SKILL.md`.
 4. On `BLOCK`: send the P1 findings verbatim to the **same** implementer dispatch
    (`send --to dispatch:<id> --subject '<task> fixes' --body '<findings>'`). The implementer verifies
    each finding, may push back with evidence, fixes valid ones, re-runs covering tests and updates
@@ -113,5 +122,6 @@ On `worker_done`:
   `merge-base..HEAD` with the deferred-minor and parked lists. Send the full finding list to one
   fix worker, then one scoped re-review; no second fix wave — residual findings go to the user.
 - When the user has merged the work, verify `master`, move the plan to `docs/plans/archive/`, delete
-  `LEDGER.md`, `DECISIONS.md` and the cycle's `.scratch/tasks|reports|reviews` files. Leave
-  `docs/specs/` in place.
+  the coordinator-local `LEDGER.md`, `DECISIONS.md` and the cycle's `.scratch/tasks|reviews` files.
+  Leave `docs/specs/` in place. If the coordinator workspace is ever replaced mid-cycle, copy those
+  ignored files to the new workspace first.

@@ -17,7 +17,8 @@ decision authority.
 3. Load the task-relevant project skills from `.agents/skills/` named in the brief before the first
    edit (`vue-best-practices`, `vue-testing-best-practices`, `vue-pinia-best-practices`, `unocss`,
    `nestjs-best-practices` when the task touches that area).
-4. Read `DECISIONS.md` so you do not reopen decisions already taken.
+4. Read the decisions quoted in your brief so you do not reopen decisions already taken (the
+   orchestrator's decision log lives outside your worktree).
 
 ## Rules
 
@@ -73,7 +74,8 @@ report file, then reply with the same short status contract.
 
 ## Report
 
-Write the full report to the report path named in the brief:
+Write the full report to the report path named in the brief (`.scratch/reports/<task-id>.md` in
+your worktree):
 
 - Outcome (what changed or what you attempted if blocked).
 - Files changed.

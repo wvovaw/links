@@ -22,8 +22,10 @@ the relevant code and [`GLOSSARY.md`](GLOSSARY.md).
   when an answer is vague. "I don't know" is a real answer.
 - If a question cannot be answered by talking (visual feel, shape of an interaction, a layout), stop
   grilling and build a throwaway prototype first; then return to the interview.
-- Record domain terms that came up and could be ambiguous in [`GLOSSARY.md`](GLOSSARY.md) — canonical
-  spelling, one or two sentences, and what it is not if confusion is likely.
+- Use the project [`domain-modeling`](../.agents/skills/domain-modeling/SKILL.md) skill while
+  grilling: challenge terms against [`GLOSSARY.md`](GLOSSARY.md), sharpen overloaded words, and
+  update the glossary inline as each term resolves — canonical spelling, one or two sentences, and
+  rejected synonyms under `_Avoid_` if confusion is likely.
 - The session ends when the frontier is empty, every fact is looked up and nothing is left silently
   assumed, and the user confirms the shared understanding. Grilling itself writes no workspace
   files; it produces a clearer idea in the conversation.

@@ -3,21 +3,27 @@
 Working ledger for the **current delivery cycle**, maintained by the orchestrator. It is the
 orchestrator's recovery map after compaction and the user's view of progress while work runs.
 
+Copy this template to `LEDGER.md` in the coordinator's workspace at cycle start. The root file is
+gitignored and orchestrator-local: never commit it, never put it on a task branch, and never edit it
+from a worker worktree. It survives branch switches, rebases and worktree merges in the coordinator
+checkout because git does not track it. Workers get the decisions and context they need from their
+task brief, not from this file.
+
 - One file, one cycle: when the cycle is merged, move the plan to `docs/plans/archive/` and delete
   `LEDGER.md`, `DECISIONS.md` and the cycle's `.scratch/tasks|reports|reviews` files. Specs
   (`docs/specs/`) stay permanent.
 - Update the task table on every wake and append to the progress log; never rewrite earlier lines.
 - Decisions themselves live in `DECISIONS.md`. The ledger records which `D-xxx` applies and keeps
   operational notes, deferred findings and open questions.
-- After a context compaction, trust this ledger, `orca orchestration task-list` and `git log` over
-  memory, and resume from the last unfinished line.
+- After a context compaction, trust this ledger, `orca orchestration task-list` / `worker-list` and
+  `git log` over memory, and resume from the last unfinished line.
 
 ## Identity
 
 - Plan: `docs/plans/YYYY-MM-DD-<topic>.md`
 - Spec: `docs/specs/YYYY-MM-DD-<topic>-design.md`
 - Orca Run: `<run_id>`
-- Base commit: `<sha>`
+- Coordinator workspace: `<absolute path>` (branch `<branch>`, base commit `<sha>`)
 
 ## Tasks
 
@@ -56,7 +62,7 @@ P2 notes and parked findings that the final whole-branch review must triage:
 
 Append only, one line per event:
 
-- `<task>`: dispatched `<dispatch_id>` (`<role>`, `<model>`); branch `<branch>`.
+- `<task>`: dispatched `<dispatch_id>` (`<role>`, `<model>`); branch `<branch>`, worktree `<path>`.
 - `<task>`: `worker_done` — status, commits, tests; evidence checked.
 - `<task>`: review by `<dispatch_id>` — `BLOCK | OK with notes | OK`; P1 list.
 - `<task>`: fix round `<r>/5` — findings addressed / open; re-review verdict.
