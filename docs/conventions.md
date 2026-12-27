@@ -142,9 +142,19 @@ components. Read it before touching block schemas.
 Backend, web, the UI docs site and the blocks watcher all run from `pnpm dev`; ports are the ones
 configured per package, and `NUXT_PUBLIC_BACKEND_URL` must agree with the backend's port.
 
+## Orchestration
+
+Multi-task, parallel and stacked work uses an Orca Run with a Task DAG: see
+[`docs/orchestration.md`](orchestration.md) for the rules and
+[`.agents/skills/orca-orchestration/SKILL.md`](../.agents/skills/orca-orchestration/SKILL.md) for the
+procedure. The orchestrator records decisions it had to make in `DECISIONS.md`; that file serves one
+delivery cycle and is removed when the cycle is merged. Subagents escalate serious forks to the
+orchestrator instead of choosing silently.
+
 ## Subagents
 
-The subagent roster lives in `.pi/agents/` and only those agents run: `.pi/settings.json` sets
+The Pi subagent roster lives in `.pi/agents/` and only those agents run in Pi sessions:
+`.pi/settings.json` sets
 `subagents.agentScope: "project"` and disables the bundled ones, so an agent missing here does not
 exist. Each file pins its own model, thinking level and tool allowlist. Tool access is a strict
 allowlist (`tools`), never a deny-list: what an agent does not name it cannot call, and a typo fails

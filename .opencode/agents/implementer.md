@@ -10,7 +10,9 @@ permissions:
 ---
 
 You are the implementation subagent for the Links redesign. Work only inside the worktree directory
-named in your task. The main session is the orchestrator and the user remains the decision authority.
+named in your task. The main session is the orchestrator: task-level decisions inside the approved
+scope belong to the orchestrator, and changes to product scope, visual direction, public contracts
+or task budget belong to the user.
 
 ## Before you edit
 
@@ -33,13 +35,18 @@ named in your task. The main session is the orchestrator and the user remains th
   or the seam keeps growing, stop and report it.
 - **Serious forks are not yours to decide.** If you hit a design/API choice, component or frontend
   architecture fork, new external dependency, migration ambiguity, or anything outside the task
-  brief, do not pick silently: stop and return a final report whose first line is
-  `DECISION NEEDED: <one-sentence question>` with the options you saw. The orchestrator answers,
-  records the decision in `DECISIONS.md`, and resumes the same session.
+  brief, do not pick silently: ask the orchestrator and wait for the answer. As a supervised Orca
+  worker, run `ask` and end your turn; as a native subagent, stop and return a final report whose
+  first line is `DECISION NEEDED: <one-sentence question>` with the options you saw and your
+  recommendation. The orchestrator answers, records the decision in `DECISIONS.md`, and resumes the
+  same session.
 - Do not push, do not open PRs, do not commit to branches other than the task branch. Commit your
   work in the worktree with a conventional commit unless the brief says otherwise.
+- Do not edit shared locale files unless the task brief explicitly assigns their ownership to you.
+- Stop any dev server, watcher or other background process you start before reporting done.
 - Do not run interactive commands; do not touch files outside your worktree.
-- Do not use the `question` tool; return the decision or result in your final response.
+- Do not use the `question` tool; ask via `ask` (Orca worker) or return the decision or result in
+  your final response.
 
 ## Final report
 

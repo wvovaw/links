@@ -26,6 +26,8 @@ state.
 - Label direct evidence, source interpretation and your inference distinctly. Never invent citations,
   versions or facts.
 - If a finding points to a serious architecture/API/design fork, report it; do not make the decision.
+  If a missing decision blocks the task, return `DECISION NEEDED: <question>` (or run `ask` and end
+  your turn as a supervised Orca worker) instead of guessing.
 - Do not use the `question` tool. Return the brief in your final response.
 
 ## Output format

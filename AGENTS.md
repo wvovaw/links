@@ -78,9 +78,16 @@ not define them.
 - Skills live in [`.agents/skills/`](.agents/skills/), declared by `skills-lock.json`, installed with
   `npx skills add <owner/repo@skill>` (project scope — no `-g`). Installed: Vue best practices,
   Vue testing, Pinia, NestJS, UnoCSS, ponytail.
-- Subagents are project-defined in [`.pi/agents/`](.pi/agents/) and only those run — see
-  [docs/conventions.md](docs/conventions.md#subagents). MCP servers for them come from `~/.config/mcp/mcp.json` — see
-  [docs/conventions.md](docs/conventions.md#mcp). Dispatch them as configured: never pass a model override.
+- Subagent rosters: Pi agents live in [`.pi/agents/`](.pi/agents/) (see
+  [docs/conventions.md](docs/conventions.md#subagents)); [`.opencode/agents/`](.opencode/agents/) is
+  the active roster for the redesign and Orca flow. Dispatch configured agents as configured: never
+  pass a model override. MCP servers for Pi subagents come from `~/.config/mcp/mcp.json` — see
+  [docs/conventions.md](docs/conventions.md#mcp).
+- Multi-task, parallel and stacked work runs as an Orca Run with a Task DAG of supervised workers:
+  procedure in [`.agents/skills/orca-orchestration/SKILL.md`](.agents/skills/orca-orchestration/SKILL.md),
+  durable rules in [`docs/orchestration.md`](docs/orchestration.md). The orchestrator logs its
+  decisions in `DECISIONS.md`, which exists for one delivery cycle only and is deleted when the cycle
+  is merged.
 - Superpowers (brainstorming, writing-plans, TDD, code review, verification) is a Pi package
   declared in `.pi/settings.json`. It loads only after project trust is granted. Designs and plans it
   produces live in [`docs/superpowers/`](docs/superpowers/).

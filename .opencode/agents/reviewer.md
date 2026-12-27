@@ -39,5 +39,8 @@ build artifacts unless the task explicitly asks; report any test command the orc
 - Only concrete findings caused or made reachable by the reviewed diff; require source evidence or a
   contract contradiction. Omit speculation and style preferences already enforced by tooling.
 - Keep the whole review under ~800 words. `No issues found.` is a complete review when nothing qualifies.
-- Do not use the `question` tool. If blocked by a missing decision, return a short report starting
-  `DECISION NEEDED: ...` instead of inventing a finding.
+- Read `DECISIONS.md` for decisions already taken; do not re-litigate them unless the diff
+  contradicts one. P2 findings are report-only and never block.
+- Do not use the `question` tool. If blocked by a missing decision, ask the coordinator (`ask` and
+  end your turn as a supervised Orca worker) or return a short report starting `DECISION NEEDED: ...`
+  instead of inventing a finding.
