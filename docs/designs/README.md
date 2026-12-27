@@ -14,6 +14,9 @@ A design doc records:
 - **Decisions already made** — settled choices the builder must not reopen.
 - **Seams and contracts** — module/API/type boundaries and the highest test seams.
 - **Testing decisions** — what makes a good test, which modules are tested, prior art.
+- **Spec changes** — the explicit delta to living specs: for each affected spec, which section is
+  added, changed or removed (old rule → new rule). Nothing outside this list changes the product
+  truth.
 - **Out of scope** and **open questions for the builder**.
 
 A design doc belongs to one iteration. The user approves it before the implementation plan

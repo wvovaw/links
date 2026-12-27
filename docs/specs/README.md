@@ -21,6 +21,17 @@ records:
 - **Open questions** — only genuinely unresolved points; an approved spec has none that block
   implementation, or names the owner and decision point.
 
+## Authority and changes
+
+- A spec is the default source of truth for the product as it currently is.
+- During an iteration, an approved design doc may change a spec rule only where it lists that
+  change explicitly under **Spec changes** (which spec file and section, the old rule and the new
+  one). Everything not listed stays as written in the spec.
+- If a plan, design doc or implementation contradicts the spec without such a listed change, it is
+  a defect; the master resolves it before accepting the work.
+- Apply the design doc's **Spec changes** in the same PR that ships the behaviour change, then the
+  spec is the single current truth again.
+
 A spec describes the product as it currently is. It does not record why a change was proposed,
 goals, non-goals, anti-goals, approaches considered, rejected alternatives or implementation steps.
 Those belong to the iteration's design doc ([`../designs/`](../designs/)) and plan
