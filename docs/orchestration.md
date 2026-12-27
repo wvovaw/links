@@ -37,6 +37,28 @@ are defined at the top of that file.
   outcome as the decision.
 - `DECISIONS.md` is removed once the cycle is merged. Do not link it from permanent docs.
 
+## Composition with Superpowers
+
+Superpowers (declared in `.pi/settings.json`, with specs and plans in `docs/superpowers/`) stays
+the planning and quality layer; this flow owns execution transport.
+
+- `brainstorming` and `writing-plans` still produce the spec and plan in `docs/superpowers/` before
+  execution starts. Orca orchestration turns that plan into a Run and Tasks.
+- `test-driven-development`, `verification-before-completion`, `receiving-code-review` and
+  `systematic-debugging` remain per-task practices inside workers.
+- Do not run Superpowers `subagent-driven-development` or `executing-plans` alongside Orca workers
+  for the same plan: that would double-dispatch every task and create a second ledger. Those skills
+  apply only when work really executes as native subagents in one session.
+- Superpowers' "Rulings, not stalls" belongs to the orchestrator: the orchestrator decides
+  task-level forks and records them in `DECISIONS.md` instead of `.superpowers/sdd/*/progress.md`.
+  Its four stop conditions (irreversible/destructive action, security-sensitive action, outward
+  side effect such as push/merge/publish, plan broken enough that every path is a guess) still go
+  to the user.
+- Superpowers `using-git-worktrees` detects an existing linked worktree and does not create another;
+  workers in Orca-managed worktrees follow that. The coordinator does not create worktrees by hand.
+- `requesting-code-review`'s generic reviewer dispatch is replaced by the read-only reviewer worker
+  from `.opencode/agents/reviewer.md`; do not run a second independent review of the same task.
+
 ## Stacks and merges
 
 - One task is one PR, based on the previous branch of its stack, within the task budget declared in

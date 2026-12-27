@@ -10,8 +10,11 @@ description: >
 
 # Orca orchestration
 
-Durable rules (roles, decisions, stacks, shared files, evidence) live in
-[`docs/orchestration.md`](../../../docs/orchestration.md). This skill is the procedure.
+Durable rules (roles, decisions, stacks, shared files, evidence, composition with Superpowers)
+live in [`docs/orchestration.md`](../../../docs/orchestration.md). This skill is the procedure.
+Superpowers keeps ownership of brainstorming, spec/plan writing and TDD/verification practices;
+this skill replaces its execution transport (`subagent-driven-development` / `executing-plans`)
+once the plan is turned into Orca Tasks.
 
 ## Before the first worker
 
