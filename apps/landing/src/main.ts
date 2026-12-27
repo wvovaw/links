@@ -17,9 +17,21 @@ const mode = resolveMotion({ reducedMotion, scrollDriven, intersectionObserver }
 
 if (mode !== "off") {
   const updateDraw = initDraw(mode);
-  initFocus({ onProgress: updateDraw });
-  if (mode === "js") initReveal();
+  const focus = initFocus({ onProgress: updateDraw });
+  const disposeReveal = initReveal(mode);
 
-  document.documentElement.dataset.motionMode = mode;
-  document.documentElement.dataset.motionReady = "";
+  const root = document.documentElement;
+  root.dataset.motionMode = mode;
+  root.dataset.motionReady = "";
+  focus.refresh();
+
+  window.addEventListener(
+    "pagehide",
+    (event) => {
+      if (event.persisted) return;
+      focus.dispose();
+      disposeReveal();
+    },
+    { once: true },
+  );
 }

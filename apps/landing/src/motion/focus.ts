@@ -7,12 +7,18 @@ type FocusOptions = {
   onProgress?: (progress: number) => void;
 };
 
-export function initFocus({ onProgress = () => {} }: FocusOptions = {}): () => void {
+type FocusController = {
+  refresh: () => void;
+  dispose: () => void;
+};
+
+export function initFocus({ onProgress = () => {} }: FocusOptions = {}): FocusController {
+  const noop: FocusController = { refresh: () => {}, dispose: () => {} };
   const scene = document.querySelector<HTMLElement>('[data-motion-scene="focus"]');
   const frame = document.querySelector<HTMLElement>("[data-focus-frame]");
   const steps = Array.from(document.querySelectorAll<HTMLElement>("[data-focus-step]"));
   const firstStep = steps[0];
-  if (!scene || !frame || !firstStep) return () => {};
+  if (!scene || !frame || !firstStep) return noop;
 
   const stage = scene.querySelector<HTMLElement>(".focus-stage");
   const readout = document.querySelector<HTMLElement>('[data-meta="step"]');
@@ -44,14 +50,16 @@ export function initFocus({ onProgress = () => {} }: FocusOptions = {}): () => v
   };
 
   const setActive = (index: number) => {
-    if (index === active) return;
-    active = index;
-    for (const [stepIndex, step] of steps.entries()) {
-      step.toggleAttribute("data-active", stepIndex === index);
+    if (index === active && !offsetsDirty) return;
+    if (index !== active) {
+      active = index;
+      for (const [stepIndex, step] of steps.entries()) {
+        step.toggleAttribute("data-active", stepIndex === index);
+      }
+      if (readout) readout.textContent = formatReadout(index);
     }
     if (offsetsDirty) measure();
-    frame.style.transform = `translateY(${offsets[index] ?? 0}px)`;
-    if (readout) readout.textContent = formatReadout(index);
+    frame.style.transform = `translateY(${offsets[active] ?? 0}px)`;
   };
 
   const reset = () => {
@@ -88,22 +96,40 @@ export function initFocus({ onProgress = () => {} }: FocusOptions = {}): () => v
     schedule();
   };
 
+  const resizeObserver =
+    typeof ResizeObserver === "undefined"
+      ? null
+      : new ResizeObserver(() => {
+          offsetsDirty = true;
+          schedule();
+        });
+  resizeObserver?.observe(scene);
+
+  const refresh = () => {
+    offsetsDirty = true;
+    if (!desktop.matches || reduced.matches) {
+      reset();
+      return;
+    }
+    update();
+  };
+
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", applyEnvironment, { passive: true });
   desktop.addEventListener("change", applyEnvironment);
   reduced.addEventListener("change", applyEnvironment);
 
-  if (desktop.matches && !reduced.matches) {
-    update();
-  } else {
-    reset();
-  }
+  refresh();
 
-  return () => {
-    window.removeEventListener("scroll", schedule);
-    window.removeEventListener("resize", applyEnvironment);
-    desktop.removeEventListener("change", applyEnvironment);
-    reduced.removeEventListener("change", applyEnvironment);
-    cancelAnimationFrame(frameId);
+  return {
+    refresh,
+    dispose: () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", applyEnvironment);
+      desktop.removeEventListener("change", applyEnvironment);
+      reduced.removeEventListener("change", applyEnvironment);
+      resizeObserver?.disconnect();
+      cancelAnimationFrame(frameId);
+    },
   };
 }
