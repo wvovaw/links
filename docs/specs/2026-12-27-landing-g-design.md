@@ -11,9 +11,9 @@ The landing page is the public marketing page of Links itself. It is not a **Pub
 `/<slug>`: that is a page an owner builds. The landing page presents the product and sends the
 visitor to sign in, which is where creating a page starts.
 
-This spec covers variant **G — graph paper / sketch**. Variant **I — console, light** is built in
-parallel on its own branch and gets its own spec; the two branches are independent and one of them is
-merged after comparison.
+This spec covers variant **G — graph paper / sketch**. Variant **I — console, light** has its own
+spec and plan, built in parallel; the two implementations are independent and one of them is merged
+after comparison.
 
 ## Solution
 
@@ -316,8 +316,8 @@ branch, spec and plan; both variants share only the decisions in this spec that 
 
 ## Decisions already made
 
-- Direction G (graph paper / sketch) for this branch; direction I (console, light) is a sibling
-  branch built in parallel; only one is merged later.
+- Direction G (graph paper / sketch) for this spec; direction I (console, light) has its own spec
+  and plan built in parallel; only one is merged later.
 - Separate application `apps/landing`, vanilla TypeScript + Vite, not Nuxt, not blocks, not using
   `@links/ui`.
 - Root domain ownership: landing serves `/` and `/ru/`; Nuxt owns `/dashboard`, `/links`,
