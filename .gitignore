@@ -17,9 +17,6 @@ node_modules
 # Scratch space for throwaway probes
 .scratch
 
-# Orchestrator per-cycle decision log (copied from docs/templates at cycle start)
-/DECISIONS.md
-
 # Logs
 logs
 *.log

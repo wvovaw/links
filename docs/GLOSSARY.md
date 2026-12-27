@@ -1,9 +1,8 @@
 # Glossary
 
 Canonical terms for this repository. Keep definitions short and point to the code or doc that owns
-the detail. When writing a spec, plan, task brief, commit or code name, use these terms instead of
-guessing synonyms. Maintained with the project `domain-modeling` skill
-([`.agents/skills/domain-modeling/SKILL.md`](../.agents/skills/domain-modeling/SKILL.md)).
+the detail. When writing a spec, plan, commit or code name, use these terms instead of guessing
+synonyms.
 
 ## Product and domain
 
@@ -78,16 +77,3 @@ guessing synonyms. Maintained with the project `domain-modeling` skill
 - **Form submission** — a stored reply from a public page form: kind `contact` (name, email,
   message) or `subscribe` (email), tied to a link and block. No IP or cookie is stored with it.
 - **Bruno collection** — `apps/backend/.bruno`, the HTTP checks for real backend behaviour.
-
-## Workflow
-
-- **Orchestrator** — the user-facing chat that owns the spec, plan, Orca Run/Tasks, workers,
-  decisions, review loop and PRs. It does not implement code itself.
-- **Worker** — a supervised Orca agent session launched for one task or review, in its own worktree.
-- **Role** — a prompt file in `.agents/roles/` that a worker follows (`implementer`, `reviewer`).
-- **Spec** — approved design document in `docs/specs/` (permanent).
-- **Plan** — approved task breakdown in `docs/plans/` (active for one cycle, archived on merge).
-- **Task brief** — self-contained dispatch prompt for one task in `.scratch/tasks/`.
-- **Decision log** — decisions the orchestrator took in `DECISIONS.md` for one cycle.
-- **Orca Task** — one task of a Run in Orca: holds status, dependencies, dispatch and result; the
-  single task tracker for a cycle. **Decision gate** — an Orca question that blocks a task until resolved.

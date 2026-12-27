@@ -8,18 +8,16 @@ Knowledge that is expensive to rediscover. Versions are deliberately absent — 
 - English markdown, one topic per file, real paths. **No version numbers in prose** — link `.nvmrc`,
   `package.json#packageManager`/`engines`, or a package's `package.json` instead.
 - Lowercase `docs/` at the repo root is the only documentation directory. `AGENTS.md` stays short;
-  detail belongs here, procedures in `.agents/skills/`.
+  detail belongs here. Domain vocabulary is in [`GLOSSARY.md`](GLOSSARY.md), specs in
+  [`specs/`](specs/), plans in [`plans/`](plans/).
 - Docs describe the repo as it is. When behaviour changes, the doc change ships with the same
   commit.
 
 ## Tooling
 
-- **Agent skills are vendored in `.agents/skills/`** and committed; any skill a brief, role or doc
-  requires must exist there. Matt Pocock's workflow skills are adapted to this repo's
-  `docs/specs/`, `docs/plans/`, `docs/GLOSSARY.md`, `docs/templates/` and `.scratch/` layout. When
-  writing agent-facing docs/skills, use the project `writing-for-agents` skill. When touching UI,
-  `ui-taste`, `frontend-design` and `prototype` are project-local; an approved spec/design contract
-  overrides their generic aesthetic defaults.
+- **Project skills live in `.agents/skills/`** and are committed: Vue best practices/testing/Pinia,
+  NestJS, UnoCSS and ponytail, declared in `skills-lock.json`. Workflow skills, roles and
+  orchestration are global agent setup, not part of this repo.
 - **oxlint + oxfmt**, not eslint/prettier. Each package extends the shared `codestyle` package via
   its own `oxlint.config.*` / `oxfmt.config.*` and passes it explicitly with `--config`.
 - `lint` / `fmt` are read-only; `lint:fix` / `fmt:write` are the writing variants. CI runs the
@@ -147,36 +145,3 @@ components. Read it before touching block schemas.
 
 Backend, web, the UI docs site and the blocks watcher all run from `pnpm dev`; ports are the ones
 configured per package, and `NUXT_PUBLIC_BACKEND_URL` must agree with the backend's port.
-
-## Orchestration
-
-Multi-task, parallel and stacked work is led by the orchestrator as an Orca Run with a Task DAG:
-see [`docs/orchestration.md`](orchestration.md) for the rules and
-[`.agents/skills/orca-orchestration/SKILL.md`](../.agents/skills/orca-orchestration/SKILL.md) for the
-procedure, and the interview → spec → plan regulation is in [`docs/planning.md`](planning.md). Specs
-live in [`docs/specs/`](specs/) and are permanent; active plans live in [`docs/plans/`](plans/) and
-move to [`docs/plans/archive/`](plans/archive/) when the cycle is merged. Role prompts are in
-[`.agents/roles/`](../.agents/roles/), domain vocabulary in [`docs/GLOSSARY.md`](GLOSSARY.md). The
-task state lives in Orca Run/Tasks (statuses, results, dispatches, decision gates) with no custom
-ledger; the orchestrator copies `DECISIONS.md` (decisions it took) from `docs/templates/` into its
-own workspace at cycle start. It is a gitignored coordinator-local file, serves one cycle only and
-is deleted when the cycle is merged, so it never appears on task branches or in worker worktrees.
-Workers get the decisions they need quoted in their brief and escalate serious forks to the
-orchestrator instead of choosing silently.
-
-## Roles
-
-Role prompts are plain markdown in [`.agents/roles/`](../.agents/roles/), one file per role with
-`name`, `description`, `model` and `effort` frontmatter. The orchestrator reads the frontmatter for
-default launch options and points the worker at the role file in its task brief; Orca starts a
-top-level agent session, so there are no `.opencode/agents/` or `.pi/agents/` rosters and no
-harness-specific subagent config to keep in sync.
-
-A role file is a prompt, not an enforcement boundary. Read-only roles are enforced by their brief,
-the review of their output and the absence of write work in their task. Add new roles by creating
-`<role>.md` in `.agents/roles/` and referencing it from `docs/orchestration.md` and the orchestration
-skill; keep the prompt harness-neutral.
-
-Model and effort defaults live in the role frontmatter. The orchestrator passes them on
-`worker-start`; overriding for one task is allowed when task complexity or a stuck fix loop warrants
-it, and the override is recorded in the task result (or `DECISIONS.md` if it is a real choice).
