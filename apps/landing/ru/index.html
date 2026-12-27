@@ -4,27 +4,171 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/_landing/favicon.svg" />
-    <link rel="canonical" href="%SITE_URL%/ru/" />
     <title>Links — всё, что ты делаешь, на одной странице</title>
+    <meta
+      name="description"
+      content="Собери соцсети, сайты, контент, товары и формы на одной странице. Готовые блоки, своя тема, заявки и статистика источников."
+    />
+    <link rel="canonical" href="%SITE_URL%/ru/" />
+    <link rel="alternate" hreflang="en" href="%SITE_URL%/" />
+    <link rel="alternate" hreflang="ru" href="%SITE_URL%/ru/" />
+    <link rel="alternate" hreflang="x-default" href="%SITE_URL%/" />
+    <meta property="og:title" content="Links — всё, что ты делаешь, на одной странице" />
+    <meta
+      property="og:description"
+      content="Собери соцсети, сайты, контент, товары и формы на одной странице. Готовые блоки, своя тема, заявки и статистика источников."
+    />
+    <meta property="og:url" content="%SITE_URL%/ru/" />
+    <meta property="og:type" content="website" />
   </head>
   <body>
-    <header data-section="header">
-      <a class="brand" href="/ru/">Links</a>
+    <a class="skip-link" href="#main">К содержанию</a>
+    <header>
+      <a class="brand" href="/ru/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="3" fill="currentColor" />
+          <circle cx="23.5" cy="8.5" r="3.5" fill="var(--bolt)" stroke="var(--paper)" stroke-width="1.5" />
+          <path
+            d="M11 9v14h10M11 16h7"
+            fill="none"
+            stroke="var(--paper)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Links</span>
+      </a>
       <nav>
         <a href="/" hreflang="en" lang="en" data-locale-link>English</a>
         <a href="%APP_URL%/ru/sign-in" data-app-link>войти</a>
       </nav>
     </header>
-    <main>
+    <main id="main">
       <section data-section="hero">
         <p class="eyebrow">всё своё — на одной странице</p>
         <h1>Собери всё, что делаешь в интернете, на одной странице</h1>
-        <p>
+        <p class="lead">
           Соцсети, сайты, статьи, товары, музыка и формы — в одном месте. Собери страницу из блоков за пару минут, задай
           ей своё настроение и смотри, кто пришёл и откуда.
         </p>
+        <div class="hero-actions">
+          <a class="button" href="%APP_URL%/ru/sign-in" data-app-link>войти</a>
+          <p class="scroll-hint">
+            <svg viewBox="0 0 16 28" width="16" height="28" aria-hidden="true" focusable="false">
+              <path
+                d="M8 2v22M2 18l6 7 6-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>листай ниже</span>
+          </p>
+        </div>
+      </section>
+
+      <section data-section="how">
+        <p class="micro-label">как это работает</p>
+        <h2>Три шага — и страница готова</h2>
+        <ol class="steps">
+          <li data-step>
+            <p class="step-index">01</p>
+            <h3>Собери</h3>
+            <p>Добавь ссылки на соцсети и сайты, картинки, видео, музыку, товары, карту и формы — из готовых блоков.</p>
+          </li>
+          <li data-step>
+            <p class="step-index">02</p>
+            <h3>Оформи</h3>
+            <p>Выбери фон, акцент, шрифт, радиус и стиль кнопок. Страница подстроится под тебя.</p>
+          </li>
+          <li data-step>
+            <p class="step-index">03</p>
+            <h3>Поделись</h3>
+            <p>Опубликуй по короткому адресу, отправь ссылку с метками под конкретный канал или покажи QR-код.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section data-section="features">
+        <p class="eyebrow">всё уже внутри</p>
+        <h2>Из чего состоит страница</h2>
+        <ul class="features">
+          <li data-feature>
+            <p class="feature-index">01</p>
+            <h3>Конструктор блоков</h3>
+            <p>
+              Ссылки, соцсети, галереи, видео, музыка, карта, FAQ, товары, обратный отсчёт — добавляй, меняй местами и
+              редактируй без кода.
+            </p>
+          </li>
+          <li data-feature>
+            <p class="feature-index">02</p>
+            <h3>Своя тема</h3>
+            <p>Фон, акцент, шрифт, радиус, подложка и стиль кнопок — у каждой страницы свой характер.</p>
+          </li>
+          <li data-feature>
+            <p class="feature-index">03</p>
+            <h3>Формы и заявки</h3>
+            <p>Принимай сообщения и собирай почту прямо на странице: ответы сохраняются у тебя.</p>
+          </li>
+          <li data-feature>
+            <p class="feature-index">04</p>
+            <h3>Статистика и источники</h3>
+            <p>
+              Смотри просмотры, посетителей по дням и клики по блокам — и откуда пришли люди: поиск, соцсети, рефералы,
+              рассылки.
+            </p>
+          </li>
+          <li data-feature>
+            <p class="feature-index">05</p>
+            <h3>Шаринг с метками и QR-кодом</h3>
+            <p>Копируй ссылку с UTM-метками под каждый канал или покажи QR-код.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section data-section="assembly">
+        <p class="eyebrow">собери как конструктор</p>
+        <h2>Из разбросанных кусочков — в готовую страницу</h2>
+        <p class="lead">Стикеры, ссылки, картинки и формы сами собираются в аккуратную страницу, пока ты листаешь.</p>
+        <div class="assembly-stage" aria-hidden="true">
+          <div class="phone-mock">
+            <span class="phone-mark"></span>
+            <span class="phone-line phone-line--short"></span>
+            <span class="phone-line"></span>
+            <span class="phone-tile"></span>
+            <span class="phone-tile"></span>
+            <span class="phone-line"></span>
+          </div>
+          <ul class="stickers">
+            <li class="sticker" aria-hidden="true">ссылки</li>
+            <li class="sticker" aria-hidden="true">галерея</li>
+            <li class="sticker" aria-hidden="true">форма</li>
+            <li class="sticker" aria-hidden="true">статистика</li>
+            <li class="sticker" aria-hidden="true">QR</li>
+            <li class="sticker" aria-hidden="true">отзывы</li>
+            <li class="sticker" aria-hidden="true">товары</li>
+            <li class="sticker" aria-hidden="true">музыка</li>
+            <li class="sticker" aria-hidden="true">видео</li>
+            <li class="sticker" aria-hidden="true">карта</li>
+            <li class="sticker" aria-hidden="true">FAQ</li>
+          </ul>
+        </div>
+      </section>
+
+      <section data-section="cta">
+        <h2>Готово собрать свою страницу?</h2>
+        <p>Войди и добавь первый блок — остальное соберётся само.</p>
+        <a class="button" href="%APP_URL%/ru/sign-in" data-app-link>войти</a>
       </section>
     </main>
+    <footer>
+      <p class="footer-brand">Links — страницы из блоков</p>
+      <a href="%APP_URL%/ru/sign-in" data-app-link>войти</a>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

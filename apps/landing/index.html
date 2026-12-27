@@ -4,27 +4,174 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/_landing/favicon.svg" />
-    <link rel="canonical" href="%SITE_URL%/" />
     <title>Links — everything you make on one page</title>
+    <meta
+      name="description"
+      content="Gather your socials, sites, content, products and forms on one page. Ready-made blocks, your own theme, replies and source stats."
+    />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="alternate" hreflang="en" href="%SITE_URL%/" />
+    <link rel="alternate" hreflang="ru" href="%SITE_URL%/ru/" />
+    <link rel="alternate" hreflang="x-default" href="%SITE_URL%/" />
+    <meta property="og:title" content="Links — everything you make on one page" />
+    <meta
+      property="og:description"
+      content="Gather your socials, sites, content, products and forms on one page. Ready-made blocks, your own theme, replies and source stats."
+    />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:type" content="website" />
   </head>
   <body>
-    <header data-section="header">
-      <a class="brand" href="/">Links</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="3" fill="currentColor" />
+          <circle cx="23.5" cy="8.5" r="3.5" fill="var(--bolt)" stroke="var(--paper)" stroke-width="1.5" />
+          <path
+            d="M11 9v14h10M11 16h7"
+            fill="none"
+            stroke="var(--paper)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Links</span>
+      </a>
       <nav>
         <a href="/ru/" hreflang="ru" lang="ru" data-locale-link>Русский</a>
         <a href="%APP_URL%/sign-in" data-app-link>sign in</a>
       </nav>
     </header>
-    <main>
+    <main id="main">
       <section data-section="hero">
         <p class="eyebrow">everything you make, one page</p>
         <h1>Put everything you make on one page</h1>
-        <p>
+        <p class="lead">
           Socials, sites, posts, products, music and forms in one place. Build a page from blocks in minutes, make it
           feel like you, and see who came and where from.
         </p>
+        <div class="hero-actions">
+          <a class="button" href="%APP_URL%/sign-in" data-app-link>sign in</a>
+          <p class="scroll-hint">
+            <svg viewBox="0 0 16 28" width="16" height="28" aria-hidden="true" focusable="false">
+              <path
+                d="M8 2v22M2 18l6 7 6-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>scroll down</span>
+          </p>
+        </div>
+      </section>
+
+      <section data-section="how">
+        <p class="micro-label">how it works</p>
+        <h2>Three steps to your page</h2>
+        <ol class="steps">
+          <li data-step>
+            <p class="step-index">01</p>
+            <h3>Build</h3>
+            <p>
+              Add links to your socials and sites, pictures, video, music, products, a map and forms from ready-made
+              blocks.
+            </p>
+          </li>
+          <li data-step>
+            <p class="step-index">02</p>
+            <h3>Style</h3>
+            <p>Pick a background, accent, font, corner radius and button style. The page fits your taste.</p>
+          </li>
+          <li data-step>
+            <p class="step-index">03</p>
+            <h3>Share</h3>
+            <p>Publish at a short address, share a link tagged for each channel or show a QR code.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section data-section="features">
+        <p class="eyebrow">all inside</p>
+        <h2>What a page is made of</h2>
+        <ul class="features">
+          <li data-feature>
+            <p class="feature-index">01</p>
+            <h3>Block constructor</h3>
+            <p>
+              Links, socials, galleries, video, music, a map, FAQ, products, a countdown — add, reorder and edit without
+              code.
+            </p>
+          </li>
+          <li data-feature>
+            <p class="feature-index">02</p>
+            <h3>Your own theme</h3>
+            <p>Background, accent, font, radius, scrim and button style — every page gets its own character.</p>
+          </li>
+          <li data-feature>
+            <p class="feature-index">03</p>
+            <h3>Forms and replies</h3>
+            <p>Take messages and collect email addresses right on the page; replies are stored with you.</p>
+          </li>
+          <li data-feature>
+            <p class="feature-index">04</p>
+            <h3>Stats and sources</h3>
+            <p>
+              See views, visitors per day and clicks by block — and where people came from: search, social, referrals,
+              campaigns.
+            </p>
+          </li>
+          <li data-feature>
+            <p class="feature-index">05</p>
+            <h3>Tagged shares and QR codes</h3>
+            <p>Copy a link with UTM tags for each channel or show a QR code.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section data-section="assembly">
+        <p class="eyebrow">put it together</p>
+        <h2>From scattered pieces to a finished page</h2>
+        <p class="lead">Stickers, links, pictures and forms come together into a tidy page as you scroll.</p>
+        <div class="assembly-stage" aria-hidden="true">
+          <div class="phone-mock">
+            <span class="phone-mark"></span>
+            <span class="phone-line phone-line--short"></span>
+            <span class="phone-line"></span>
+            <span class="phone-tile"></span>
+            <span class="phone-tile"></span>
+            <span class="phone-line"></span>
+          </div>
+          <ul class="stickers">
+            <li class="sticker" aria-hidden="true">links</li>
+            <li class="sticker" aria-hidden="true">gallery</li>
+            <li class="sticker" aria-hidden="true">form</li>
+            <li class="sticker" aria-hidden="true">stats</li>
+            <li class="sticker" aria-hidden="true">QR</li>
+            <li class="sticker" aria-hidden="true">reviews</li>
+            <li class="sticker" aria-hidden="true">products</li>
+            <li class="sticker" aria-hidden="true">music</li>
+            <li class="sticker" aria-hidden="true">video</li>
+            <li class="sticker" aria-hidden="true">map</li>
+            <li class="sticker" aria-hidden="true">FAQ</li>
+          </ul>
+        </div>
+      </section>
+
+      <section data-section="cta">
+        <h2>Ready to build your page?</h2>
+        <p>Sign in and add your first block — the rest comes together quickly.</p>
+        <a class="button" href="%APP_URL%/sign-in" data-app-link>sign in</a>
       </section>
     </main>
+    <footer>
+      <p class="footer-brand">Links — pages built from blocks</p>
+      <a href="%APP_URL%/sign-in" data-app-link>sign in</a>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
