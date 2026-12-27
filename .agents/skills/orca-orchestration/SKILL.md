@@ -21,7 +21,7 @@ Durable rules, artifact locations and role definitions are in
    at once, `recovery-and-cleanup` for failed/unknown workers, `placement-and-remote` for another
    machine or project.
 3. Read the approved spec (`docs/specs/`) and plan (`docs/plans/`). If the user wants new work,
-   settle the design and write the spec first; only plan after the spec is approved.
+   follow `docs/planning.md`: interview, spec approval, plan approval, then execution.
 4. Self-review the plan: spec coverage, step ambiguity, cross-task type consistency, review focus
    and proportion. Fix the plan inline.
 5. Create the cycle files from their templates if absent: `LEDGER.md` and `DECISIONS.md`. Read
@@ -38,10 +38,10 @@ ORCA orchestration task-create --environment local --task-title "<task>" \
    internal consistency) and write the tables to `LEDGER.md`. Rule on each conflict before dispatch
    — the spec is the binding authority — and record the decision in `DECISIONS.md`. Record the Run
    and plan/spec paths in the ledger identity block.
-8. Write each task brief to `.orca/tasks/<task-id>.md` from the plan section. It must be
+8. Write each task brief to `.scratch/tasks/<task-id>.md` from the plan section. It must be
    self-contained: `Goal`, `Role` path (`.agents/roles/implementer.md`), base branch and worktree,
    scope and out-of-scope, files/interfaces, acceptance criteria with evidence, required skills,
-   verification commands, budget, report path (`.orca/reports/<task-id>.md`), decision protocol and
+   verification commands, budget, report path (`.scratch/reports/<task-id>.md`), decision protocol and
    report format. Never paste the whole plan or files into the brief.
 
 ## Dispatch
@@ -87,12 +87,12 @@ On `worker_done`:
 
 1. Check evidence in the reply/report: commit, files, commands and results. Re-run a check only for
    a gap or contradiction. Update the ledger.
-2. Build a review package in `.orca/reviews/<task-id>.diff` with the commit list, stat and
+2. Build a review package in `.scratch/reviews/<task-id>.diff` with the commit list, stat and
    `git diff <base>...<head>` plus the brief and report paths.
 3. Start a fresh read-only reviewer worker (`--agent opencode2`,
    `--model openrouter/meta/muse-ember-1.1 --effort xhigh`) in the task worktree (or with access to
    the diff package) with the brief, report, review package and spec path. Tell it to read
-   `.agents/roles/reviewer.md`.
+   `.agents/roles/reviewer.md`, which follows `.agents/skills/code-review/SKILL.md`.
 4. On `BLOCK`: send the P1 findings verbatim to the **same** implementer dispatch
    (`send --to dispatch:<id> --subject '<task> fixes' --body '<findings>'`). The implementer verifies
    each finding, may push back with evidence, fixes valid ones, re-runs covering tests and updates
@@ -112,5 +112,6 @@ On `worker_done`:
 - After all tasks are accepted, run the final whole-branch review: fresh reviewer worker over
   `merge-base..HEAD` with the deferred-minor and parked lists. Send the full finding list to one
   fix worker, then one scoped re-review; no second fix wave — residual findings go to the user.
-- When the user has merged the work, verify `master`, then delete `LEDGER.md`, `DECISIONS.md` and
-  `.orca/`. Leave `docs/specs/` and `docs/plans/` in place.
+- When the user has merged the work, verify `master`, move the plan to `docs/plans/archive/`, delete
+  `LEDGER.md`, `DECISIONS.md` and the cycle's `.scratch/tasks|reports|reviews` files. Leave
+  `docs/specs/` in place.

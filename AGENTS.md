@@ -77,13 +77,15 @@ not define them.
 
 - Skills live in [`.agents/skills/`](.agents/skills/), declared by `skills-lock.json`, installed with
   `npx skills add <owner/repo@skill>` (project scope — no `-g`). Installed: Vue best practices,
-  Vue testing, Pinia, NestJS, UnoCSS, ponytail.
+  Vue testing, Pinia, NestJS, UnoCSS, ponytail. Project-local: `orca-orchestration` (workflow
+  procedure) and `code-review` (two-axis reviewer method).
 - The orchestrator owns multi-task, parallel and stacked work as an Orca Run with a Task DAG of
   supervised workers. Roles are prompts in [`.agents/roles/`](.agents/roles/), not harness subagent
   configs. Procedure in
   [`.agents/skills/orca-orchestration/SKILL.md`](.agents/skills/orca-orchestration/SKILL.md), durable
-  rules in [`docs/orchestration.md`](docs/orchestration.md), specs in [`docs/specs/`](docs/specs/),
-  plans in [`docs/plans/`](docs/plans/).
+  rules in [`docs/orchestration.md`](docs/orchestration.md), interview → spec → plan regulation in
+  [`docs/planning.md`](docs/planning.md), specs in [`docs/specs/`](docs/specs/), active plans in
+  [`docs/plans/`](docs/plans/), domain vocabulary in [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
 - `LEDGER.md` (orchestrator progress and recovery ledger) and `DECISIONS.md` (decisions the
-  orchestrator made) serve one delivery cycle only and are deleted when the cycle is merged; specs
-  and plans stay.
+  orchestrator made) serve one delivery cycle only and are deleted when the cycle is merged; plans
+  move to `docs/plans/archive/`; specs stay.

@@ -4,6 +4,11 @@ One plan per feature or cycle: `YYYY-MM-DD-<topic>.md`. A plan is written from a
 [`../specs/`](../specs/) and approved by the user before execution. The orchestrator turns its tasks
 into Orca Tasks and dispatch briefs.
 
+Plans are **active-cycle documents**, not permanent docs. When the cycle is merged, move the plan
+file to [`archive/`](archive/) together with any decision archive; `LEDGER.md`, `DECISIONS.md` and
+the cycle's `.scratch/` files are deleted. The archive keeps a historical record without cluttering
+the active plan directory.
+
 Every plan starts with:
 
 - **Goal**, **Architecture** and **Spec** (path to the design doc).
@@ -22,4 +27,5 @@ Each task names:
 
 Before dispatch the orchestrator runs the plan self-review (spec coverage, step ambiguity, type
 consistency, review focus, proportion) and the pre-flight conflict scan recorded in `LEDGER.md`.
-See [`../orchestration.md`](../orchestration.md) for the full workflow.
+The full interview → spec → plan regulation is in [`../planning.md`](../planning.md); the execution
+workflow is in [`../orchestration.md`](../orchestration.md).

@@ -147,11 +147,14 @@ configured per package, and `NUXT_PUBLIC_BACKEND_URL` must agree with the backen
 Multi-task, parallel and stacked work is led by the orchestrator as an Orca Run with a Task DAG:
 see [`docs/orchestration.md`](orchestration.md) for the rules and
 [`.agents/skills/orca-orchestration/SKILL.md`](../.agents/skills/orca-orchestration/SKILL.md) for the
-procedure. Specs live in [`docs/specs/`](specs/), plans in [`docs/plans/`](plans/), role prompts in
-[`.agents/roles/`](../.agents/roles/). The orchestrator writes `LEDGER.md` (progress, pre-flight
-scan, deferred findings, notes) and `DECISIONS.md` (decisions it took); both serve one delivery cycle
-only and are deleted when the cycle is merged, while specs and plans stay. Workers and native
-subagents escalate serious forks to the orchestrator instead of choosing silently.
+procedure, and the interview → spec → plan regulation is in [`docs/planning.md`](planning.md). Specs
+live in [`docs/specs/`](specs/) and are permanent; active plans live in [`docs/plans/`](plans/) and
+move to [`docs/plans/archive/`](plans/archive/) when the cycle is merged. Role prompts are in
+[`.agents/roles/`](../.agents/roles/), domain vocabulary in [`docs/GLOSSARY.md`](GLOSSARY.md). The
+orchestrator writes `LEDGER.md` (progress, pre-flight scan, deferred findings, notes) and
+`DECISIONS.md` (decisions it took); both serve one delivery cycle only and are deleted when the cycle
+is merged. Workers and native subagents escalate serious forks to the orchestrator instead of
+choosing silently.
 
 ## Roles
 

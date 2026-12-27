@@ -3,8 +3,9 @@
 Working ledger for the **current delivery cycle**, maintained by the orchestrator. It is the
 orchestrator's recovery map after compaction and the user's view of progress while work runs.
 
-- One file, one cycle: delete it together with `DECISIONS.md` and `.orca/` when the cycle is merged.
-  Specs (`docs/specs/`) and plans (`docs/plans/`) are permanent and stay.
+- One file, one cycle: when the cycle is merged, move the plan to `docs/plans/archive/` and delete
+  `LEDGER.md`, `DECISIONS.md` and the cycle's `.scratch/tasks|reports|reviews` files. Specs
+  (`docs/specs/`) stay permanent.
 - Update the task table on every wake and append to the progress log; never rewrite earlier lines.
 - Decisions themselves live in `DECISIONS.md`. The ledger records which `D-xxx` applies and keeps
   operational notes, deferred findings and open questions.

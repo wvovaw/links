@@ -3,7 +3,7 @@
 Spec: `docs/specs/2026-12-26-strict-console-redesign-design.md`
 Prototype reference: branch `prototype/ui-redesign`, `docs/superpowers/prototypes/2026-12-26-ui-redesign/`
 (variant **I** = light base, **H** = dark theme; **G** is reserved for the future landing page).
-Decisions archive (made during planning): `docs/plans/2026-12-26-redesign-console-decisions.md`;
+Decisions archive (made during planning): `docs/plans/archive/2026-12-26-redesign-console-decisions.md`;
 active-cycle orchestrator log: `DECISIONS.md`.
 
 ## Delivery rules

@@ -17,9 +17,6 @@ node_modules
 # Scratch space for throwaway probes
 .scratch
 
-# Orca orchestration scratch (task briefs, reports, review packages)
-.orca
-
 # Logs
 logs
 *.log

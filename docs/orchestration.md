@@ -10,11 +10,12 @@ procedure lives in [`.agents/skills/orca-orchestration/SKILL.md`](../.agents/ski
 | Artifact            | Location                                  | Lifetime                       | Owner                    |
 | ------------------- | ----------------------------------------- | ------------------------------ | ------------------------ |
 | Design spec         | `docs/specs/YYYY-MM-DD-<topic>-design.md` | permanent                      | orchestrator + user      |
-| Implementation plan | `docs/plans/YYYY-MM-DD-<topic>.md`        | permanent                      | orchestrator + user      |
+| Implementation plan | `docs/plans/YYYY-MM-DD-<topic>.md`        | one cycle, archived on merge   | orchestrator + user      |
+| Plan archive        | `docs/plans/archive/`                     | permanent                      | repo                     |
 | Role prompts        | `.agents/roles/<role>.md`                 | permanent                      | repo                     |
 | Ledger              | `LEDGER.md`                               | one cycle, deleted when merged | orchestrator             |
 | Decision log        | `DECISIONS.md`                            | one cycle, deleted when merged | orchestrator             |
-| Run scratch         | `.orca/` (gitignored)                     | one run, deleted at cycle end  | orchestrator             |
+| Run scratch         | `.scratch/tasks/`, `reports/`, `reviews/` | one run, deleted at cycle end  | orchestrator             |
 | PR evidence         | PR body/comments, CI artifacts            | permanent                      | implementer/orchestrator |
 
 ### Specs
@@ -22,7 +23,8 @@ procedure lives in [`.agents/skills/orca-orchestration/SKILL.md`](../.agents/ski
 A spec is written before implementation and approved by the user. It records intent and why, goals,
 non-goals and anti-goals, constraints, the approaches considered with their trade-offs, decisions
 already made, and what is left to the builder. It is not a plan: it says what must be true, not how
-to type it. Format and naming are in [`docs/specs/README.md`](specs/README.md).
+to type it. Format and naming are in [`docs/specs/README.md`](specs/README.md); the interview → spec →
+plan regulation is in [`docs/planning.md`](planning.md).
 
 ### Plans and tasks
 
@@ -38,10 +40,11 @@ A plan is written from the approved spec and approved before execution. Every pl
 - **Self-review:** before dispatch, the orchestrator checks spec coverage, step ambiguity, type
   consistency between tasks, review focus and proportion, then fixes the plan inline.
 
-The plan is the durable task list. Before dispatch, the orchestrator writes a self-contained task
-brief for each task into `.orca/tasks/` from the plan section, adding the role path, worktree/branch,
-report path and decision protocol. Specs and plans stay in the repository; briefs and reports are
-scratch.
+The plan is the active task list for one cycle. Before dispatch, the orchestrator writes a
+self-contained task brief for each task into `.scratch/tasks/` from the plan section, adding the role
+path, worktree/branch, report path and decision protocol. Specs are permanent; plans move to
+`docs/plans/archive/` when the cycle is merged; briefs and reports are scratch and deleted at cycle
+end.
 
 ### Ledger, decisions and notes
 
@@ -57,10 +60,11 @@ scratch.
 
 ### Work scratch
 
-`.orca/` is gitignored and holds ephemeral per-run files: task briefs, implementer reports, review
-diff packages and other artifacts too large or transient for the orchestrator's context. Artifacts
-are handed to workers by file path, never pasted wholesale into dispatches. Never reference
-`.orca/` or `/tmp` from a PR; final evidence belongs in the PR or CI.
+`.scratch/` is the repo's gitignored scratch space. The orchestrator keeps per-run files under it:
+`.scratch/tasks/` (task briefs), `.scratch/reports/` (implementer reports) and `.scratch/reviews/`
+(review diff packages), plus any other artifact too large or transient for the orchestrator's
+context. Artifacts are handed to workers by file path, never pasted wholesale into dispatches. Never
+reference `.scratch/` or `/tmp` from a PR; final evidence belongs in the PR or CI.
 
 ## Roles
 
@@ -74,8 +78,9 @@ starts a top-level worker session and the brief tells it which role file to foll
   fix code itself: controller fixes skip review and pollute coordination context.
 - **Implementer** — one task, its own worktree/branch; writes code/tests and commits, runs the
   gate, reports evidence. Escalates serious forks instead of choosing silently.
-- **Reviewer** — fresh read-only worker per task; checks spec compliance and code quality and
-  returns `Verdict: BLOCK | OK with notes | OK`.
+- **Reviewer** — fresh read-only worker per task; follows
+  [`.agents/skills/code-review/SKILL.md`](../.agents/skills/code-review/SKILL.md) (two axes:
+  Standards and Spec) and returns `Verdict: BLOCK | OK with notes | OK`.
 - **Scaling roles** — add a `<role>.md` in `.agents/roles/` with `name`, `description`, `model`,
   `effort` frontmatter and the prompt; reference it from this file and the orchestration skill.
   Future roles such as `scout`, `researcher`, `orchestrator` or `debugger` are added the same way.
@@ -116,8 +121,9 @@ ledger.
    worker reviews the complete diff, including the deferred-minor list and parked items. Fixes are
    one worker for the whole finding list, followed by one scoped re-review; there is no second fix
    wave — residual findings go to the user.
-10. **Finish** — when the user has merged the work, verify the final state on `master`, delete
-    `LEDGER.md`, `DECISIONS.md` and `.orca/`, and leave specs and plans in place.
+10. **Finish** — when the user has merged the work, verify the final state on `master`, move the
+    plan to `docs/plans/archive/`, delete `LEDGER.md`, `DECISIONS.md` and the cycle's `.scratch/`
+    files, and leave specs in place.
 
 ## Decisions
 
@@ -144,11 +150,11 @@ turn) with the question, options and recommendation, and waits.
 - P2 findings are report-only: fix only when small (roughly ten lines) and scope-neutral; otherwise
   record as deferred tech debt for the final review.
 - Workers stop dev servers, watchers and other background processes they start before reporting.
-- Evidence lives in the PR body/comments or CI; never link ephemeral `/tmp` or `.orca/` files.
+- Evidence lives in the PR body/comments or CI; never link ephemeral `/tmp` or `.scratch/` files.
 
-## Practices adopted in this workflow
+## Practices
 
-These came from the Superpowers toolkit and are kept as rules here:
+The workflow keeps these practices:
 
 - Spec before build and user approval of spec and plan.
 - Plans that pin interfaces, global constraints and a review-focus list instead of prose.
