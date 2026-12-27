@@ -436,6 +436,23 @@ main > .cta {
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 14px 14px;
 }
+.focus-hairlines {
+  position: absolute;
+  top: 10px;
+  left: var(--focus-pad-x);
+  width: 96px;
+  height: 20px;
+  overflow: visible;
+  color: var(--muted);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.focus-hairlines path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
 .focus-page {
   display: grid;
   gap: 8px;
@@ -449,7 +466,7 @@ main > .cta {
   border: 1px solid var(--line);
   background: var(--surface);
 }
-.focus-step:first-child {
+.focus-step[data-active] {
   border-color: var(--line-strong);
   background: var(--accent-soft);
   outline: 1px dashed var(--accent);
@@ -471,10 +488,10 @@ main > .cta {
   height: 8px;
   background: var(--line);
 }
-.focus-step:first-child .block-label {
+.focus-step[data-active] .block-label {
   color: var(--ink);
 }
-.focus-step:first-child .block-bar {
+.focus-step[data-active] .block-bar {
   background: var(--line-strong);
 }
 .focus-frame {

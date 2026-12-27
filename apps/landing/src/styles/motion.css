@@ -1,0 +1,100 @@
+/* Motion enhancement — progressive over the sharp static composition. */
+
+/* Desktop sticky focus stage, only after feature detection. */
+@media (min-width: 961px) {
+  html[data-motion-ready] .focus {
+    grid-template-rows: 1fr;
+    min-height: 190vh;
+  }
+  html[data-motion-ready] .focus-stage {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+/* CSS scroll-driven path (view timelines). */
+html[data-motion-ready][data-motion-mode="css"] :is(.hero-copy, .hero-stage, .section-head, .step, .feature, .cta) {
+  animation: reveal-in linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 75%;
+}
+@media (min-width: 961px) {
+  html[data-motion-ready][data-motion-mode="css"] .focus-hairlines {
+    view-timeline-name: --focus-hairlines;
+  }
+  html[data-motion-ready][data-motion-mode="css"] [data-draw] {
+    animation: draw-in linear both;
+    animation-timeline: --focus-hairlines;
+    animation-range: entry 0% cover 55%;
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* JS fallback: IntersectionObserver reveal, scroll progress strokes. */
+html[data-motion-ready][data-motion-mode="js"] :is(.hero-copy, .hero-stage, .section-head, .step, .feature, .cta) {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(10px);
+}
+html[data-motion-ready][data-motion-mode="js"]
+  :is(.hero-copy, .hero-stage, .section-head, .step, .feature, .cta).is-revealed {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition:
+    opacity 0.35s ease-out,
+    filter 0.35s ease-out,
+    transform 0.35s ease-out;
+}
+
+html[data-motion-ready] .focus-frame {
+  transition: transform 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion-ready] .focus {
+    grid-template-rows: none;
+    min-height: 0;
+  }
+  html[data-motion-ready] .focus-stage {
+    position: relative;
+    top: auto;
+  }
+  html[data-motion-ready] *,
+  html[data-motion-ready] *::before,
+  html[data-motion-ready] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html[data-motion-ready] :is(.hero-copy, .hero-stage, .section-head, .step, .feature, .cta) {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  html[data-motion-ready] [data-draw] {
+    stroke-dashoffset: 0 !important;
+  }
+  html[data-motion-ready] .focus-frame {
+    transform: none !important;
+  }
+}
