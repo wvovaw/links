@@ -515,9 +515,6 @@ footer a {
     gap: 0.75rem;
     width: 100%;
   }
-  .sticker {
-    justify-self: auto;
-  }
 }
 @media (max-width: 520px) {
   .stickers {

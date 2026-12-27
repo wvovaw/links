@@ -191,7 +191,7 @@ describe.each<Locale>(["en", "ru"])("landing page (%s)", (locale) => {
     const document = readPage(locale);
 
     const appLinks = [...document.querySelectorAll("[data-app-link]")];
-    expect(appLinks.length).toBeGreaterThanOrEqual(1);
+    expect(appLinks).toHaveLength(4);
     for (const link of appLinks) {
       expect(link.tagName).toBe("A");
       expect(link.getAttribute("href")).toBe(page.appHref);

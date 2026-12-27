@@ -24,7 +24,7 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="/">
+      <div class="brand">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="3" fill="currentColor" />
           <g fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -34,7 +34,7 @@
           <circle cx="25" cy="7" r="4" fill="var(--bolt)" stroke="var(--ink)" stroke-width="1.5" />
         </svg>
         <span>Links</span>
-      </a>
+      </div>
       <nav>
         <a class="nav-link" href="/ru/" hreflang="ru" lang="ru" data-locale-link>Русский</a>
         <a class="button button--header" href="%APP_URL%/sign-in" data-app-link>sign in</a>
@@ -112,7 +112,15 @@
         <p class="micro-label">how it works</p>
         <h2>Three steps to your page</h2>
         <svg class="sketch-stroke" viewBox="0 0 220 12" aria-hidden="true" focusable="false">
-          <path d="M4 8c48-5 108 2 212-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <path
+            data-draw
+            pathLength="1"
+            d="M4 8c48-5 108 2 212-3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
         </svg>
         <ol class="steps">
           <li data-step>

@@ -35,7 +35,7 @@ Documentation in this repo contains **no runtime or package version numbers**.
 | Command          | Meaning                                                                 |
 | ---------------- | ----------------------------------------------------------------------- |
 | `pnpm install`   | workspace install (does **not** build the libraries — run `pnpm build`) |
-| `pnpm dev`       | parallel dev servers: backend, web, ui docs, blocks watcher             |
+| `pnpm dev`       | parallel dev servers: backend, web, ui docs, landing, blocks watcher    |
 | `pnpm build`     | recursive build in dependency order, `@links/ui` included               |
 | `pnpm lint`      | lint, **read-only**                                                     |
 | `pnpm lint:fix`  | lint with autofix — edits files                                         |
