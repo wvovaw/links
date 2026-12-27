@@ -12,6 +12,8 @@
   --field-bg: #fbf8ee;
   --radius: 3px;
   --shadow: 2px 2px 0 var(--ink);
+  --shadow-accent: 2px 2px 0 var(--accent);
+  --grid-line: rgba(86, 120, 160, 0.22);
   --font-body: "Golos Text", system-ui, sans-serif;
   --font-hand: "Caveat", cursive;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;

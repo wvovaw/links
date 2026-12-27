@@ -242,6 +242,20 @@ describe.each<Locale>(["en", "ru"])("landing page (%s)", (locale) => {
     }
   });
 
+  it("serves the G favicon and marks decorative art as hidden", () => {
+    const document = readPage(locale);
+
+    const icon = document.querySelector('link[rel="icon"]');
+    expect(icon?.getAttribute("type")).toBe("image/svg+xml");
+    expect(icon?.getAttribute("href")).toBe("/_landing/favicon.svg");
+
+    const decorative = [...document.querySelectorAll("svg, .hero-visual, .assembly-stage, .sticker, .card-icon")];
+    expect(decorative.length).toBeGreaterThan(0);
+    for (const element of decorative) {
+      expect(element.getAttribute("aria-hidden")).toBe("true");
+    }
+  });
+
   it("contains the approved copy deck", () => {
     const document = readPage(locale);
     const text = normalizedText(document);

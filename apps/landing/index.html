@@ -23,50 +23,88 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header>
+    <header class="site-header">
       <a class="brand" href="/">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="3" fill="currentColor" />
-          <circle cx="23.5" cy="8.5" r="3.5" fill="var(--bolt)" stroke="var(--paper)" stroke-width="1.5" />
-          <path
-            d="M11 9v14h10M11 16h7"
-            fill="none"
-            stroke="var(--paper)"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+          <g fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 19a4.5 4.5 0 0 0 6.36 0l2.7-2.7a4.5 4.5 0 0 0-6.36-6.36l-1.54 1.54" />
+            <path d="M18 13a4.5 4.5 0 0 0-6.36 0l-2.7 2.7a4.5 4.5 0 0 0 6.36 6.36l1.54-1.54" />
+          </g>
+          <circle cx="25" cy="7" r="4" fill="var(--bolt)" stroke="var(--ink)" stroke-width="1.5" />
         </svg>
         <span>Links</span>
       </a>
       <nav>
-        <a href="/ru/" hreflang="ru" lang="ru" data-locale-link>Русский</a>
-        <a href="%APP_URL%/sign-in" data-app-link>sign in</a>
+        <a class="nav-link" href="/ru/" hreflang="ru" lang="ru" data-locale-link>Русский</a>
+        <a class="button button--header" href="%APP_URL%/sign-in" data-app-link>sign in</a>
       </nav>
     </header>
     <main id="main">
       <section data-section="hero">
-        <p class="eyebrow">everything you make, one page</p>
-        <h1>Put everything you make on one page</h1>
-        <p class="lead">
-          Socials, sites, posts, products, music and forms in one place. Build a page from blocks in minutes, make it
-          feel like you, and see who came and where from.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="%APP_URL%/sign-in" data-app-link>sign in</a>
-          <p class="scroll-hint">
-            <svg viewBox="0 0 16 28" width="16" height="28" aria-hidden="true" focusable="false">
-              <path
-                d="M8 2v22M2 18l6 7 6-7"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">everything you make, one page</p>
+            <h1>Put everything you make on one page</h1>
+            <p class="lead">
+              Socials, sites, posts, products, music and forms in one place. Build a page from blocks in minutes, make
+              it feel like you, and see who came and where from.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="%APP_URL%/sign-in" data-app-link>sign in</a>
+              <p class="scroll-hint">
+                <svg viewBox="0 0 16 28" width="16" height="28" aria-hidden="true" focusable="false">
+                  <path
+                    d="M8 2v22M2 18l6 7 6-7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>scroll down</span>
+              </p>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="paper-sheet">
+              <span class="tape"></span>
+              <div class="phone-mock">
+                <span class="phone-notch"></span>
+                <span class="phone-avatar"></span>
+                <span class="phone-title"></span>
+                <span class="phone-line phone-line--short"></span>
+                <span class="phone-line"></span>
+                <span class="phone-row">
+                  <span class="phone-tile phone-tile--accent"></span>
+                  <span class="phone-tile"></span>
+                </span>
+                <span class="phone-line phone-line--short"></span>
+                <span class="phone-button"></span>
+              </div>
+            </div>
+            <span class="sketch-badge sketch-badge--bolt">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M9 15l6-6M8 12l-2 2a3 3 0 0 0 4 4l2-2M16 12l2-2a3 3 0 0 0-4-4l-2 2" />
+                </g>
+              </svg>
+            </span>
+            <span class="sketch-badge sketch-badge--note">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16v16H4zM5 17l4.5-4.5 3 3L16 12l3.5 3.5" />
+                  <circle cx="9" cy="9" r="1.6" fill="currentColor" stroke="none" />
+                </g>
+              </svg>
+            </span>
+            <svg class="sketch-arrow" viewBox="0 0 72 48" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8c18 2 38 10 52 28M44 34l13 3-4-12" />
+              </g>
             </svg>
-            <span>scroll down</span>
-          </p>
+          </div>
         </div>
       </section>
 
@@ -75,6 +113,13 @@
         <h2>Three steps to your page</h2>
         <ol class="steps">
           <li data-step>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13.5v6M13.5 16.5h6" />
+                </g>
+              </svg>
+            </span>
             <p class="step-index">01</p>
             <h3>Build</h3>
             <p>
@@ -83,11 +128,25 @@
             </p>
           </li>
           <li data-step>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 4l6 6-9 9H5v-6l9-9zM4 20h16" />
+                </g>
+              </svg>
+            </span>
             <p class="step-index">02</p>
             <h3>Style</h3>
             <p>Pick a background, accent, font, corner radius and button style. The page fits your taste.</p>
           </li>
           <li data-step>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12h16M12 4l8 8-8 8" />
+                </g>
+              </svg>
+            </span>
             <p class="step-index">03</p>
             <h3>Share</h3>
             <p>Publish at a short address, share a link tagged for each channel or show a QR code.</p>
@@ -100,6 +159,13 @@
         <h2>What a page is made of</h2>
         <ul class="features">
           <li data-feature>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 15l6-6M8 12l-2 2a3 3 0 0 0 4 4l2-2M16 12l2-2a3 3 0 0 0-4-4l-2 2" />
+                </g>
+              </svg>
+            </span>
             <p class="feature-index">01</p>
             <h3>Block constructor</h3>
             <p>
@@ -108,16 +174,37 @@
             </p>
           </li>
           <li data-feature>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c0 4-4 5.5-4 9a4 4 0 0 0 8 0c0-3.5-4-5-4-9zM12 12v7" />
+                </g>
+              </svg>
+            </span>
             <p class="feature-index">02</p>
             <h3>Your own theme</h3>
             <p>Background, accent, font, radius, scrim and button style — every page gets its own character.</p>
           </li>
           <li data-feature>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 5h17v14h-17zM4 7l8 6 8-6" />
+                </g>
+              </svg>
+            </span>
             <p class="feature-index">03</p>
             <h3>Forms and replies</h3>
             <p>Take messages and collect email addresses right on the page; replies are stored with you.</p>
           </li>
           <li data-feature>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />
+                </g>
+              </svg>
+            </span>
             <p class="feature-index">04</p>
             <h3>Stats and sources</h3>
             <p>
@@ -126,6 +213,13 @@
             </p>
           </li>
           <li data-feature>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM15 15h5v5h-5z" />
+                </g>
+              </svg>
+            </span>
             <p class="feature-index">05</p>
             <h3>Tagged shares and QR codes</h3>
             <p>Copy a link with UTM tags for each channel or show a QR code.</p>
@@ -139,12 +233,14 @@
         <p class="lead">Stickers, links, pictures and forms come together into a tidy page as you scroll.</p>
         <div class="assembly-stage" aria-hidden="true">
           <div class="phone-mock">
-            <span class="phone-mark"></span>
+            <span class="phone-notch"></span>
+            <span class="phone-avatar"></span>
+            <span class="phone-title"></span>
             <span class="phone-line phone-line--short"></span>
             <span class="phone-line"></span>
+            <span class="phone-tile phone-tile--accent"></span>
             <span class="phone-tile"></span>
-            <span class="phone-tile"></span>
-            <span class="phone-line"></span>
+            <span class="phone-button"></span>
           </div>
           <ul class="stickers">
             <li class="sticker" aria-hidden="true">links</li>
@@ -163,9 +259,11 @@
       </section>
 
       <section data-section="cta">
-        <h2>Ready to build your page?</h2>
-        <p>Sign in and add your first block — the rest comes together quickly.</p>
-        <a class="button" href="%APP_URL%/sign-in" data-app-link>sign in</a>
+        <div class="cta-note">
+          <h2>Ready to build your page?</h2>
+          <p>Sign in and add your first block — the rest comes together quickly.</p>
+          <a class="button" href="%APP_URL%/sign-in" data-app-link>sign in</a>
+        </div>
       </section>
     </main>
     <footer>
