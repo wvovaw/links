@@ -28,7 +28,10 @@ guessing synonyms. Maintained with the project `domain-modeling` skill
 - **Public page** (also **visitor page**) — the page rendered at `/<slug>` for visitors. It is
   styled only by page theme variables and block components under `src/shared/blocks/components/`;
   those components must not use `@links/ui` or its UnoCSS preset utilities.
-  _Avoid_: site, landing page (reserved for future G), user page.
+  _Avoid_: site, landing page, user page.
+- **Landing page** — the public marketing page of Links itself. It presents the product and leads
+  to the **Product UI**; it is not a **Public page**.
+  _Avoid_: main page, home page, user page.
 - **Preview** — the owner-facing preview of a link inside the constructor or preview page; it is
   not the public URL until the link is published.
 - **Product UI** (also **console**) — the authenticated app chrome: auth, dashboard, links list,
