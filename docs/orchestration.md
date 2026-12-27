@@ -49,10 +49,14 @@ end.
 
 ### Ledger, decisions and notes
 
-- `LEDGER.md` is the orchestrator's working memory: task table, pre-flight conflict scan, deferred
-  findings, notes/open questions and an append-only progress log. It is updated on every wake and
-  is the recovery map after a context compaction. The orchestrator never re-dispatches a completed
-  task from memory; it reads the ledger, Orca's task/worker state and `git log`.
+- `LEDGER.md` is the orchestrator's working memory: plan-task → Orca-task/dispatch map, pre-flight
+  conflict scan, deferred findings, notes/open questions and an append-only progress log. It is
+  updated on every wake and is the recovery map after a context compaction. Orca Tasks are the
+  scheduling source of truth: each plan task becomes one Orca Task with its blocking edges as
+  `--deps`, and workers are started only for tasks `task-list --ready` reports. The ledger never
+  replaces Orca state; on every wake and after compaction the orchestrator reconciles it with
+  `task-list`, `worker-list`, `dispatch-show` and `git log`, and never re-dispatches a completed
+  task from memory.
 - `DECISIONS.md` is the decision log: every fork the orchestrator settled itself (or after asking
   the user), with why, alternatives and impact. It is the source of truth for decisions; the ledger
   points at `D-xxx` entries instead of duplicating them.

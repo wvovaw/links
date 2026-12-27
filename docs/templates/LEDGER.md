@@ -9,6 +9,12 @@ from a worker worktree. It survives branch switches, rebases and worktree merges
 checkout because git does not track it. Workers get the decisions and context they need from their
 task brief, not from this file.
 
+Orca is the source of truth for the Task graph, dependencies, dispatch ids and dispatch state
+(`orca orchestration task-list`, `worker-list`, `dispatch-show`, `dispatch-show --task`). This
+ledger maps plan tasks to Orca Task ids and is the orchestrator's recovery map and evidence/notes
+log. Start work only from `task-list --ready`; reconcile the table against Orca on every wake and
+after compaction.
+
 - One file, one cycle: when the cycle is merged, move the plan to `docs/plans/archive/` and delete
   `LEDGER.md`, `DECISIONS.md` and the cycle's `.scratch/tasks|reports|reviews` files. Specs
   (`docs/specs/`) stay permanent.
@@ -27,9 +33,9 @@ task brief, not from this file.
 
 ## Tasks
 
-| Task | Title | Deps | Worker / dispatch | Branch / PR | Status | Review | Decision |
-| ---- | ----- | ---- | ----------------- | ----------- | ------ | ------ | -------- |
-| T1   |       |      |                   |             |        |        |          |
+| Plan task | Orca task | Title | Deps | Worker / dispatch | Branch / PR | Status | Review | Decision |
+| --------- | --------- | ----- | ---- | ----------------- | ----------- | ------ | ------ | -------- |
+| T1        | `task_…`  |       |      | `ctx_…`           |             |        |        |          |
 
 Status values: `pending`, `running`, `awaiting-review`, `fixing`, `accepted`, `blocked`, `merged`.
 
@@ -62,6 +68,7 @@ P2 notes and parked findings that the final whole-branch review must triage:
 
 Append only, one line per event:
 
+- `<task>`: Orca task `<task_id>` created (deps: `<blocking plan tasks>`); brief `.scratch/tasks/<task-id>.md`.
 - `<task>`: dispatched `<dispatch_id>` (`<role>`, `<model>`); branch `<branch>`, worktree `<path>`.
 - `<task>`: `worker_done` — status, commits, tests; evidence checked.
 - `<task>`: review by `<dispatch_id>` — `BLOCK | OK with notes | OK`; P1 list.

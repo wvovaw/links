@@ -39,7 +39,9 @@ ORCA orchestration task-create --environment local --task-title "<task>" \
 7. Run the pre-flight conflict scan (every pair of tasks sharing a file/interface, every task's
    internal consistency) and write the tables to `LEDGER.md`. Rule on each conflict before dispatch
    — the spec is the binding authority — and record the decision in `DECISIONS.md`. Record the Run
-   and plan/spec paths in the ledger identity block.
+   id, plan/spec paths and the plan-task → Orca-task id map in the ledger identity/tasks table.
+   Orca Tasks are the scheduling source of truth: plan blocking edges become `--deps`, and you start
+   a worker only for a task `task-list --ready` reports.
 8. Write each task brief to `.scratch/tasks/<task-id>.md` in the coordinator workspace from the
    plan section. It must be self-contained: `Goal`, `Role` path (`.agents/roles/implementer.md`), base
    branch and worktree, scope and out-of-scope, files/interfaces, acceptance criteria with evidence,
@@ -79,12 +81,14 @@ ORCA orchestration worker-start --environment local --task <task_id> \
   scope, visual direction, public contracts, budget or adds an external dependency, ask the user
   first (keep the worker waiting with `send --thread-id`). After answering a task-level fork, append
   a `D-xxx` entry to `DECISIONS.md` yourself.
-- Update `LEDGER.md` on every wake: task table status, progress log line, deferred notes. Only the
-  orchestrator writes `LEDGER.md` and `DECISIONS.md`; they live in the coordinator workspace and are
-  never committed, so they survive branch switches and rebases there and never appear in worker
-  worktrees.
-- After context compaction, read `LEDGER.md`, `task-list`, `worker-list`, `dispatch-show` and
-  `git log` instead of trusting memory; never re-dispatch a completed task.
+- Update `LEDGER.md` on every wake: task table status, Orca task id, dispatch id, progress log line,
+  deferred notes. Only the orchestrator writes `LEDGER.md` and `DECISIONS.md`; they live in the
+  coordinator workspace and are never committed, so they survive branch switches and rebases there
+  and never appear in worker worktrees.
+- Orca (`task-list`, `worker-list`, `dispatch-show`) is the source of truth for task graph,
+  dependencies and dispatch state; the ledger mirrors it for recovery and notes. After context
+  compaction, read `LEDGER.md`, `task-list`, `worker-list`, `dispatch-show` and `git log` and
+  reconcile them instead of trusting memory; never re-dispatch a completed task.
 - Keep worker replies short; read reports from `.scratch/reports/<task-id>.md` in the worker
   worktree and keep review packages in `.scratch/reviews/` in the coordinator workspace.
 
