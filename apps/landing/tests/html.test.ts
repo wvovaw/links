@@ -1,8 +1,6 @@
-import { Window } from "happy-dom";
-// @vitest-environment happy-dom
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+
+import { readPage } from "./read-page";
 
 type Locale = "en" | "ru";
 
@@ -48,12 +46,6 @@ const pages: Record<Locale, PageCopy> = {
   },
 };
 
-const readPage = (locale: Locale) => {
-  const html = readFileSync(resolve(process.cwd(), pages[locale].file), "utf8");
-  const window = new Window({ settings: { disableCSSFileLoading: true } });
-  return new window.DOMParser().parseFromString(html, "text/html");
-};
-
 type PageDocument = ReturnType<typeof readPage>;
 
 const sectionsOf = (document: PageDocument) =>
@@ -63,7 +55,7 @@ const countOf = (document: PageDocument, selector: string) => document.querySele
 
 describe.each(Object.keys(pages) as Locale[])("%s page", (locale) => {
   const copy = pages[locale];
-  const document = readPage(locale);
+  const document = readPage(copy.file);
 
   it("declares the locale, title and description", () => {
     expect(document.documentElement.lang).toBe(copy.lang);
@@ -148,8 +140,8 @@ describe.each(Object.keys(pages) as Locale[])("%s page", (locale) => {
 });
 
 describe("locale parity", () => {
-  const en = readPage("en");
-  const ru = readPage("ru");
+  const en = readPage(pages.en.file);
+  const ru = readPage(pages.ru.file);
 
   it("has the same section order in both locales", () => {
     expect(sectionsOf(ru)).toEqual(sectionsOf(en));

@@ -1,12 +1,11 @@
-import { Window } from "happy-dom";
-// @vitest-environment happy-dom
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { activeSceneStep, clamp01, resolveMotion } from "../src/motion/mode";
+import { readPage } from "./read-page";
 
-const motionCss = readFileSync(resolve(process.cwd(), "src/styles/motion.css"), "utf8");
+const motionCss = readFileSync(fileURLToPath(new URL("../src/styles/motion.css", import.meta.url)), "utf8");
 
 const LAYOUT_PROPERTIES = /\b(top|left|width|height|margin|padding)\s*:/;
 
@@ -98,15 +97,9 @@ const pages: Record<Locale, { file: string; readout: string }> = {
   ru: { file: "ru/index.html", readout: "секция 01 / 04" },
 };
 
-const readPage = (locale: Locale) => {
-  const html = readFileSync(resolve(process.cwd(), pages[locale].file), "utf8");
-  const window = new Window({ settings: { disableCSSFileLoading: true } });
-  return new window.DOMParser().parseFromString(html, "text/html");
-};
-
 describe.each(Object.keys(pages) as Locale[])("%s motion hooks", (locale) => {
   const copy = pages[locale];
-  const document = readPage(locale);
+  const document = readPage(copy.file);
 
   it("exposes the focus scene, frame, four steps and initial readout", () => {
     expect(document.querySelectorAll('[data-motion-scene="focus"]')).toHaveLength(1);
