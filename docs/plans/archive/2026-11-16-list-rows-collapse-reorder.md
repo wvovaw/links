@@ -1,7 +1,5 @@
 # List rows: collapsed rows and arrow reordering — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** The list editor draws each row as a collapsible header (`Row N` + a summary of the row) and
 reorders rows with up/down buttons instead of dragging.
 
@@ -14,7 +12,7 @@ so any number of rows may be open) and the component keeps the open set itself, 
 **Tech Stack:** Vue 3 `<script setup>` + TypeScript, `reka-ui` accordion primitives, `@vue/test-utils`
 with `vitest` under `happy-dom`, oxlint/oxfmt.
 
-**Spec:** `docs/superpowers/specs/2026-11-16-list-rows-collapse-reorder-design.md`
+**Spec:** `docs/designs/2026-11-16-list-rows-collapse-reorder-design.md`
 
 ## Global Constraints
 

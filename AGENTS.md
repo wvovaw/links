@@ -68,19 +68,14 @@ not define them.
 - Browser verification reports text, not pixels: a selector, a computed style, a value read back. Never
   `read` a screenshot into the session — it stays in the context and is re-sent with every later
   request. Take it inside a subagent whose context ends with the run, or leave it for the user to open.
-- A subagent's returned result is what you act on. Open its run output file only to get evidence for a
-  finding you are fixing right now — not to re-read a verdict you already have.
 - Docs describe the repo as it is: a behaviour change and its doc change are one commit.
 - Conventional commits — enforced by husky + commitlint.
 
 ## Agent tooling
 
-- Skills live in [`.agents/skills/`](.agents/skills/), declared by `skills-lock.json`, installed with
-  `npx skills add <owner/repo@skill>` (project scope — no `-g`). Installed: Vue best practices,
-  Vue testing, Pinia, NestJS, UnoCSS, ponytail.
-- Subagents are project-defined in [`.pi/agents/`](.pi/agents/) and only those run — see
-  [docs/conventions.md](docs/conventions.md#subagents). MCP servers for them come from `~/.config/mcp/mcp.json` — see
-  [docs/conventions.md](docs/conventions.md#mcp). Dispatch them as configured: never pass a model override.
-- Superpowers (brainstorming, writing-plans, TDD, code review, verification) is a Pi package
-  declared in `.pi/settings.json`. It loads only after project trust is granted. Designs and plans it
-  produces live in [`docs/superpowers/`](docs/superpowers/).
+- Project skills live in [`.agents/skills/`](.agents/skills/) and are committed: Vue best
+  practices/testing/Pinia, NestJS, UnoCSS and ponytail (declared in `skills-lock.json`). They cover
+  this repo's stack and are installed with `npx skills add <owner/repo@skill>` (project scope — no
+  `-g`). Workflow skills, agent roles and orchestration live in the global agent setup, not here.
+- Domain vocabulary lives in [`docs/GLOSSARY.md`](docs/GLOSSARY.md); design specs in
+  [`docs/specs/`](docs/specs/); implementation plans in [`docs/plans/`](docs/plans/).

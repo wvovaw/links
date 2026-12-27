@@ -1,14 +1,12 @@
 # Block Catalog, Repeating Rows Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Add the `list` property type and the four blocks that live on it — FAQ, gallery, products and testimonials.
 
 **Architecture:** `list` is a property whose value is an array of row objects, each described by the same scalar property interfaces the schema already has. The editor renders rows with the existing field components, so a row's image field uploads through the same path as a block's. Rendering goes through one pure helper that returns only complete, non-empty rows, which keeps every block component free of defensive code.
 
 **Tech Stack:** `@links/blocks` (tsdown, vitest), Vue 3 with `@formkit/drag-and-drop` (already a dependency) for row reordering, vitest + happy-dom.
 
-**Spec:** [`../specs/2026-11-13-block-catalog-design.md`](../specs/2026-11-13-block-catalog-design.md)
+**Spec:** [`../../designs/2026-11-13-block-catalog-design.md`](../../designs/2026-11-13-block-catalog-design.md)
 
 ## Global Constraints
 

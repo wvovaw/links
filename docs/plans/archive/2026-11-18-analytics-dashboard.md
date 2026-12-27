@@ -1,14 +1,12 @@
 # Analytics Dashboards Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Rebuild the two analytics screens into one dense widget set — cards with period-over-period deltas, an area chart with a metric toggle, ranked referrer bars, a per-page performance list with sparklines, and a live activity feed — all on the app's existing light/dark tokens.
 
 **Architecture:** Backend reads stay in `AnalyticsService` over the two raw tables, aggregated at read time; the two existing endpoints gain a `previous` totals block and a per-link `spark` series, and one new ownership-scoped endpoint serves the activity feed. Web reworks the `stats-dashboard` widgets in place and both pages compose them. No schema change, no new dependency, no collection change.
 
 **Tech Stack:** NestJS + TypeORM + better-sqlite3 (backend); Nuxt + Vue 3 + UnoCSS `@links/ui` + `@unovis/vue` (web); vitest + supertest + `@vue/test-utils` (tests).
 
-**Spec:** `docs/superpowers/specs/2026-11-18-analytics-dashboard-design.md`
+**Spec:** `docs/designs/2026-11-18-analytics-dashboard-design.md`
 
 ## Global Constraints
 
