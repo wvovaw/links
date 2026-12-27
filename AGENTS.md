@@ -75,10 +75,14 @@ not define them.
 
 ## Agent tooling
 
-- Skills live in [`.agents/skills/`](.agents/skills/), declared by `skills-lock.json`, installed with
-  `npx skills add <owner/repo@skill>` (project scope — no `-g`). Installed: Vue best practices,
-  Vue testing, Pinia, NestJS, UnoCSS, ponytail. Project-local: `orca-orchestration` (workflow
-  procedure), `code-review` (two-axis reviewer method) and `domain-modeling` (glossary/ADR discipline).
+- All skills needed by the workflow are vendored in [`.agents/skills/`](.agents/skills/) and
+  committed, so a clone works without user-global skills or another machine's setup. Locked external
+  skills (`skills-lock.json`, installed with `npx skills add <owner/repo@skill>`, project scope — no
+  `-g`): Vue best practices/testing/Pinia, NestJS, UnoCSS, ponytail. Also vendored here:
+  `frontend-design`, `ui-taste`, `prototype`. Matt Pocock's workflow skills are vendored and adapted
+  to our docs: `grill-me`, `grilling`, `grill-with-docs`, `domain-modeling`, `code-review`,
+  `writing-for-agents`. Project skills: `orca-orchestration`. Requirements in skills, roles, briefs
+  and docs refer only to skills in `.agents/skills/`.
 - The orchestrator owns multi-task, parallel and stacked work as an Orca Run with a Task DAG of
   supervised workers. Roles are prompts in [`.agents/roles/`](.agents/roles/), not harness subagent
   configs. Procedure in

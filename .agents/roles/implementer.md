@@ -16,7 +16,8 @@ decision authority.
    solves the task.
 3. Load the task-relevant project skills from `.agents/skills/` named in the brief before the first
    edit (`vue-best-practices`, `vue-testing-best-practices`, `vue-pinia-best-practices`, `unocss`,
-   `nestjs-best-practices` when the task touches that area).
+   `nestjs-best-practices` when the task touches that area; `ui-taste`, `frontend-design` or
+   `prototype` when the brief calls for visual design work).
 4. Read the decisions quoted in your brief so you do not reopen decisions already taken (the
    orchestrator's decision log lives outside your worktree).
 

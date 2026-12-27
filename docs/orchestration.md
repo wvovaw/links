@@ -99,7 +99,9 @@ evidence belongs in the PR or CI.
 
 Role prompts live in [`.agents/roles/`](../.agents/roles/): plain markdown files independent of any
 harness's subagent config. The repository has no `.opencode/agents/` or `.pi/agents/` rosters; Orca
-starts a top-level worker session and the brief tells it which role file to follow.
+starts a top-level worker session and the brief tells it which role file to follow. Every skill a
+brief, role or doc names is vendored in [`.agents/skills/`](../.agents/skills/), so no task depends
+on a user-global skill or another machine's setup.
 
 - **Orchestrator** — plans, scans the plan, creates the Run/Tasks, dispatches workers, answers
   questions, records decisions and ledger lines, checks evidence, runs the review loop, opens and

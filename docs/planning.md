@@ -3,8 +3,10 @@
 How a loose idea becomes an approved design spec, then an approved implementation plan, and then
 Orca Tasks. The orchestrator owns this process; the user owns every decision.
 
-The interview stage uses the global **`grill-me`** skill (which invokes **`grilling`**, installed in
-`~/.agents/skills/`). If those skills are unavailable, follow the same rules manually.
+The interview stage uses the project **`grill-me`** skill (which invokes **`grilling`**); use
+**`grill-with-docs`** when code or docs are in play, since it also runs **`domain-modeling`**. These
+skills are vendored in [`.agents/skills/`](../.agents/skills/) and work from a clean clone. If a
+skill is unavailable, follow the same rules manually.
 
 ## 1. Interview (grilling)
 
@@ -21,7 +23,8 @@ the relevant code and [`GLOSSARY.md`](GLOSSARY.md).
 - **Decisions are the user's job**: put choices to the user and wait. Push back and ask follow-ups
   when an answer is vague. "I don't know" is a real answer.
 - If a question cannot be answered by talking (visual feel, shape of an interaction, a layout), stop
-  grilling and build a throwaway prototype first; then return to the interview.
+  grilling and run the project **`prototype`** skill (`.agents/skills/prototype/`) to build a
+  throwaway prototype first; then return to the interview.
 - Use the project [`domain-modeling`](../.agents/skills/domain-modeling/SKILL.md) skill while
   grilling: challenge terms against [`GLOSSARY.md`](GLOSSARY.md), sharpen overloaded words, and
   update the glossary inline as each term resolves — canonical spelling, one or two sentences, and
@@ -89,8 +92,9 @@ documents and move to `docs/plans/archive/` when the cycle is merged.
 
 After plan approval, the orchestrator starts the Run: one Orca Task per plan task with its
 blocking edges as dependencies, pre-flight conflict scan into `LEDGER.md`, task briefs in
-`.scratch/tasks/`, and role prompts from `.agents/roles/`. Execution, review, the fix loop and
-cycle finish are defined in [`orchestration.md`](orchestration.md).
+`.scratch/tasks/`, and role prompts from `.agents/roles/`. Briefs name only skills present in
+`.agents/skills/` (UI tasks may name `ui-taste`, `frontend-design` or `prototype`). Execution,
+review, the fix loop and cycle finish are defined in [`orchestration.md`](orchestration.md).
 
 If the implementation reveals a conflict inside the plan, the **spec is the binding authority**; the
 orchestrator rules, records a decision in `DECISIONS.md`, and updates the plan so later tasks follow

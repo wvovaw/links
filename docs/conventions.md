@@ -14,6 +14,12 @@ Knowledge that is expensive to rediscover. Versions are deliberately absent — 
 
 ## Tooling
 
+- **Agent skills are vendored in `.agents/skills/`** and committed; any skill a brief, role or doc
+  requires must exist there. Matt Pocock's workflow skills are adapted to this repo's
+  `docs/specs/`, `docs/plans/`, `docs/GLOSSARY.md`, `docs/templates/` and `.scratch/` layout. When
+  writing agent-facing docs/skills, use the project `writing-for-agents` skill. When touching UI,
+  `ui-taste`, `frontend-design` and `prototype` are project-local; an approved spec/design contract
+  overrides their generic aesthetic defaults.
 - **oxlint + oxfmt**, not eslint/prettier. Each package extends the shared `codestyle` package via
   its own `oxlint.config.*` / `oxfmt.config.*` and passes it explicitly with `--config`.
 - `lint` / `fmt` are read-only; `lint:fix` / `fmt:write` are the writing variants. CI runs the
