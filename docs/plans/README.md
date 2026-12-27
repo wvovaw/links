@@ -5,8 +5,8 @@ One plan per feature or cycle: `YYYY-MM-DD-<topic>.md`. A plan is written from a
 into Orca Tasks and dispatch briefs.
 
 Plans are **active-cycle documents**, not permanent docs. When the cycle is merged, move the plan
-file to [`archive/`](archive/) together with any decision archive; `LEDGER.md`, `DECISIONS.md` and
-the cycle's `.scratch/` files are deleted. The archive keeps a historical record without cluttering
+file to [`archive/`](archive/) together with any decision archive; `DECISIONS.md` and the cycle's
+`.scratch/` files are deleted. The archive keeps a historical record without cluttering
 the active plan directory.
 
 Every plan starts with:
@@ -26,6 +26,7 @@ Each task names:
 - **Steps** — exact assertions, signatures and commands; not a transcript of the code.
 
 Before dispatch the orchestrator runs the plan self-review (spec coverage, step ambiguity, type
-consistency, review focus, proportion) and the pre-flight conflict scan recorded in `LEDGER.md`.
+consistency, review focus, proportion) and appends the pre-flight conflict scan to the plan under
+`## Pre-flight scan`; conflicts are ruled in `DECISIONS.md`.
 The full interview → spec → plan regulation is in [`../planning.md`](../planning.md); the execution
 workflow is in [`../orchestration.md`](../orchestration.md).

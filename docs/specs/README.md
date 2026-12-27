@@ -11,5 +11,5 @@ It is approved before anything is built. Specs are permanent repo documentation;
 for one cycle and archived after merge.
 
 The interview → spec → plan regulation is in [`../planning.md`](../planning.md); the execution
-workflow, including the ledger and decisions log, is in [`../orchestration.md`](../orchestration.md).
+workflow, including Orca tasks and the decisions log, is in [`../orchestration.md`](../orchestration.md).
 Implementation plans live in [`../plans/`](../plans/).

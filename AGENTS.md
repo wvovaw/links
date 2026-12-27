@@ -90,7 +90,7 @@ not define them.
   rules in [`docs/orchestration.md`](docs/orchestration.md), interview → spec → plan regulation in
   [`docs/planning.md`](docs/planning.md), specs in [`docs/specs/`](docs/specs/), active plans in
   [`docs/plans/`](docs/plans/), domain vocabulary in [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
-- The orchestrator copies `LEDGER.md` (progress and recovery ledger) and `DECISIONS.md` (decisions
-  it made) from `docs/templates/` into its own workspace per cycle. They are gitignored and local to
-  that workspace, serve one cycle only and are deleted when the cycle is merged; plans move to
-  `docs/plans/archive/`; specs stay.
+- Task state lives in Orca Run/Tasks (deps, statuses, results, dispatch ids, decision gates), not in
+  a custom ledger. The orchestrator copies `DECISIONS.md` from `docs/templates/` into its own
+  workspace per cycle; it is gitignored and local to that workspace, serves one cycle only and is
+  deleted when the cycle is merged. Plans move to `docs/plans/archive/`; specs stay.

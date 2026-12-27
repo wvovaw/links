@@ -9,8 +9,8 @@ from a worker worktree. Task-relevant decisions are quoted in the task brief or 
 by the orchestrator.
 
 - This file lives for one cycle only. It is not permanent documentation: when all work of the cycle
-  is merged, move the plan to `docs/plans/archive/` and delete this file together with `LEDGER.md` and
-  the cycle's `.scratch/` files.
+  is merged, move the plan to `docs/plans/archive/` and delete this file and the cycle's `.scratch/`
+  files.
 - Log only decisions made during execution — forks the orchestrator had to settle because the
   spec, the plan or the task brief did not. Decisions already fixed in the spec or plan do not
   belong here (user plan-time decisions for the redesign are archived in
@@ -19,6 +19,8 @@ by the orchestrator.
   answers, then appends the decision here. Forks that change product scope, visual direction,
   public contracts, task budget or add an external dependency are taken to the user first; the
   entry records the question and the resolution.
+- Deferred or parked review findings are judgements too: record the fix/defer/park ruling here as a
+  `D-xxx` entry so the final whole-branch review can find it.
 - Entries are appended at the bottom and never rewritten; a superseded entry stays with a note.
 
 ## Format

@@ -91,10 +91,12 @@ documents and move to `docs/plans/archive/` when the cycle is merged.
 ## 4. Handoff to orchestration
 
 After plan approval, the orchestrator starts the Run: one Orca Task per plan task with its
-blocking edges as dependencies, the plan-task → Orca-task map in `LEDGER.md`, pre-flight conflict
-scan into `LEDGER.md`, task briefs in `.scratch/tasks/`, and role prompts from `.agents/roles/`. Briefs name only skills present in
-`.agents/skills/` (UI tasks may name `ui-taste`, `frontend-design` or `prototype`). Execution,
-review, the fix loop and cycle finish are defined in [`orchestration.md`](orchestration.md).
+blocking edges as dependencies (Orca Tasks are the single task tracker), the pre-flight conflict scan
+appended to the plan under `## Pre-flight scan`, task briefs in `.scratch/tasks/`, and role prompts
+from `.agents/roles/`. Briefs name only skills present in `.agents/skills/` (UI tasks may name
+`ui-taste`, `frontend-design` or `prototype`). Decisions and deferred/parked findings go to
+`DECISIONS.md`. Execution, review, the fix loop and cycle finish are defined in
+[`orchestration.md`](orchestration.md).
 
 If the implementation reveals a conflict inside the plan, the **spec is the binding authority**; the
 orchestrator rules, records a decision in `DECISIONS.md`, and updates the plan so later tasks follow

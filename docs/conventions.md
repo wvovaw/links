@@ -157,12 +157,12 @@ procedure, and the interview → spec → plan regulation is in [`docs/planning.
 live in [`docs/specs/`](specs/) and are permanent; active plans live in [`docs/plans/`](plans/) and
 move to [`docs/plans/archive/`](plans/archive/) when the cycle is merged. Role prompts are in
 [`.agents/roles/`](../.agents/roles/), domain vocabulary in [`docs/GLOSSARY.md`](GLOSSARY.md). The
-orchestrator copies `LEDGER.md` (progress, pre-flight scan, deferred findings, notes) and
-`DECISIONS.md` (decisions it took) from `docs/templates/` into its own workspace at cycle start; both
-are gitignored coordinator-local files, serve one cycle only and are deleted when the cycle is
-merged, so they never appear on task branches or in worker worktrees. Workers get the decisions they
-need quoted in their brief and escalate serious forks to the orchestrator instead of choosing
-silently.
+task state lives in Orca Run/Tasks (statuses, results, dispatches, decision gates) with no custom
+ledger; the orchestrator copies `DECISIONS.md` (decisions it took) from `docs/templates/` into its
+own workspace at cycle start. It is a gitignored coordinator-local file, serves one cycle only and
+is deleted when the cycle is merged, so it never appears on task branches or in worker worktrees.
+Workers get the decisions they need quoted in their brief and escalate serious forks to the
+orchestrator instead of choosing silently.
 
 ## Roles
 
@@ -179,4 +179,4 @@ skill; keep the prompt harness-neutral.
 
 Model and effort defaults live in the role frontmatter. The orchestrator passes them on
 `worker-start`; overriding for one task is allowed when task complexity or a stuck fix loop warrants
-it, and the override is noted in `LEDGER.md`.
+it, and the override is recorded in the task result (or `DECISIONS.md` if it is a real choice).

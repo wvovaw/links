@@ -81,12 +81,13 @@ guessing synonyms. Maintained with the project `domain-modeling` skill
 
 ## Workflow
 
-- **Orchestrator** — the user-facing chat that owns the spec, plan, Orca Run/Tasks, workers, ledger,
+- **Orchestrator** — the user-facing chat that owns the spec, plan, Orca Run/Tasks, workers,
   decisions, review loop and PRs. It does not implement code itself.
 - **Worker** — a supervised Orca agent session launched for one task or review, in its own worktree.
 - **Role** — a prompt file in `.agents/roles/` that a worker follows (`implementer`, `reviewer`).
 - **Spec** — approved design document in `docs/specs/` (permanent).
 - **Plan** — approved task breakdown in `docs/plans/` (active for one cycle, archived on merge).
 - **Task brief** — self-contained dispatch prompt for one task in `.scratch/tasks/`.
-- **Ledger** — orchestrator progress and recovery notes in `LEDGER.md` for one cycle.
 - **Decision log** — decisions the orchestrator took in `DECISIONS.md` for one cycle.
+- **Orca Task** — one task of a Run in Orca: holds status, dependencies, dispatch and result; the
+  single task tracker for a cycle. **Decision gate** — an Orca question that blocks a task until resolved.
