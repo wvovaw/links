@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({ getOverview: vi.fn() }));
 
 vi.mock("~shared/api/backend", () => ({ AnalyticsApi: { getOverview: mocks.getOverview } }));
 
-import IndexPage from "./index-page.vue";
+import DashboardPage from "./dashboard-page.vue";
 
 const overview: OverviewStats = {
   totals: { views: 1284, visitors: 913, clicks: 247 },
@@ -28,10 +28,10 @@ const stubs = {
 };
 
 function mountPage() {
-  return mount(IndexPage, { global: { stubs } });
+  return mount(DashboardPage, { global: { stubs } });
 }
 
-describe("IndexPage", () => {
+describe("DashboardPage", () => {
   beforeEach(() => {
     mocks.getOverview.mockReset();
   });

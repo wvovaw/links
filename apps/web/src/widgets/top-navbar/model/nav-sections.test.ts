@@ -3,9 +3,10 @@ import { describe, expect, it } from "vitest";
 import { isNavSectionActive } from "./nav-sections";
 
 describe("nav sections", () => {
-  it("marks the dashboard on the root only", () => {
-    expect(isNavSectionActive("index", "/", "/")).toBe(true);
-    expect(isNavSectionActive("index", "/links", "/")).toBe(false);
+  it("marks the dashboard on its own route only", () => {
+    expect(isNavSectionActive("dashboard", "/dashboard", "/dashboard")).toBe(true);
+    expect(isNavSectionActive("dashboard", "/links", "/dashboard")).toBe(false);
+    expect(isNavSectionActive("dashboard", "/dashboard/other", "/dashboard")).toBe(false);
   });
 
   it("keeps links and account active on their nested screens", () => {

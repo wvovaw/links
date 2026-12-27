@@ -9,9 +9,9 @@ const localePath = useLocalePath();
 
 const items = computed<{ to: NavSection; label: string; active: boolean }[]>(() => [
   {
-    to: "index",
+    to: "dashboard",
     label: t("shell.nav.dashboard"),
-    active: isNavSectionActive("index", route.path, localePath("index")),
+    active: isNavSectionActive("dashboard", route.path, localePath("dashboard")),
   },
   {
     to: "links",
@@ -28,7 +28,7 @@ const items = computed<{ to: NavSection; label: string; active: boolean }[]>(() 
 
 <template>
   <div class="flex min-w-0 items-center gap-3 sm:gap-5">
-    <NuxtLinkLocale to="index" class="flex shrink-0 items-center gap-2 text-ink">
+    <NuxtLinkLocale to="dashboard" class="flex shrink-0 items-center gap-2 text-ink">
       <span class="relative grid h-[22px] w-[22px] shrink-0 place-items-center bg-ink text-surface">
         <span class="i-lucide:link h-3.5 w-3.5" aria-hidden="true" />
         <span class="absolute -top-[3px] -right-[3px] h-[7px] w-[7px] bg-accent" aria-hidden="true" />

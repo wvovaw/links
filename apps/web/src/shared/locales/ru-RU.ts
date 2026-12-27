@@ -68,7 +68,7 @@ export default defineI18nLocale(async (_locale) => {
     "account.validation.avatarType": "Допустимы только форматы JPEG и PNG",
     "account.validation.avatarSize": "Максимальный размер — 5 МБ",
 
-    "pages.index.title": "Links: Главная",
+    "pages.dashboard.title": "Links: Дашборд",
     "pages.sign-up.title": "Регистрация",
     "pages.sign-in.title": "Авторизация",
     "pages.account-general.title": "Аккаунт: Общие настройки",
