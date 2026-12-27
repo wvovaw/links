@@ -14,6 +14,12 @@ Knowledge that is expensive to rediscover. Versions are deliberately absent — 
 
 ## Tooling
 
+- **Agent skills are vendored in `.agents/skills/`** and committed; any skill a brief, role or doc
+  requires must exist there. Matt Pocock's workflow skills are adapted to this repo's
+  `docs/specs/`, `docs/plans/`, `docs/GLOSSARY.md`, `docs/templates/` and `.scratch/` layout. When
+  writing agent-facing docs/skills, use the project `writing-for-agents` skill. When touching UI,
+  `ui-taste`, `frontend-design` and `prototype` are project-local; an approved spec/design contract
+  overrides their generic aesthetic defaults.
 - **oxlint + oxfmt**, not eslint/prettier. Each package extends the shared `codestyle` package via
   its own `oxlint.config.*` / `oxfmt.config.*` and passes it explicitly with `--config`.
 - `lint` / `fmt` are read-only; `lint:fix` / `fmt:write` are the writing variants. CI runs the
@@ -142,73 +148,35 @@ components. Read it before touching block schemas.
 Backend, web, the UI docs site and the blocks watcher all run from `pnpm dev`; ports are the ones
 configured per package, and `NUXT_PUBLIC_BACKEND_URL` must agree with the backend's port.
 
-## Subagents
+## Orchestration
 
-The subagent roster lives in `.pi/agents/` and only those agents run: `.pi/settings.json` sets
-`subagents.agentScope: "project"` and disables the bundled ones, so an agent missing here does not
-exist. Each file pins its own model, thinking level and tool allowlist. Tool access is a strict
-allowlist (`tools`), never a deny-list: what an agent does not name it cannot call, and a typo fails
-the launch instead of silently granting nothing.
+Multi-task, parallel and stacked work is led by the orchestrator as an Orca Run with a Task DAG:
+see [`docs/orchestration.md`](orchestration.md) for the rules and
+[`.agents/skills/orca-orchestration/SKILL.md`](../.agents/skills/orca-orchestration/SKILL.md) for the
+procedure, and the interview → spec → plan regulation is in [`docs/planning.md`](planning.md). Specs
+live in [`docs/specs/`](specs/) and are permanent; active plans live in [`docs/plans/`](plans/) and
+move to [`docs/plans/archive/`](plans/archive/) when the cycle is merged. Role prompts are in
+[`.agents/roles/`](../.agents/roles/), domain vocabulary in [`docs/GLOSSARY.md`](GLOSSARY.md). The
+task state lives in Orca Run/Tasks (statuses, results, dispatches, decision gates) with no custom
+ledger; the orchestrator copies `DECISIONS.md` (decisions it took) from `docs/templates/` into its
+own workspace at cycle start. It is a gitignored coordinator-local file, serves one cycle only and
+is deleted when the cycle is merged, so it never appears on task branches or in worker worktrees.
+Workers get the decisions they need quoted in their brief and escalate serious forks to the
+orchestrator instead of choosing silently.
 
-The same model and thinking pins are repeated in `subagents.agentOverrides`, and that duplication is
-load-bearing: a user-level `agentOverrides.<name>` beats project frontmatter, so the project copy is
-the only thing that keeps the models and thinking levels the same on someone else's machine. It does
-not cover the other fields — a user-level override that sets `tools` still wins. Change both or
-neither.
+## Roles
 
-**A dispatch never names a model.** The pinned model in the agent file is the model the agent runs on,
-and a `model:` passed to `subagent()` overrides it for that call — which quietly turns a cheap worker
-into an expensive one for the whole run. If a task seems to need a stronger model, change the pin in
-`.pi/agents/` (and in `agentOverrides`) so the choice is visible and reviewable, or split the task;
-never override it from inside a session. The same holds for role guidance that asks for "the most
-capable available model": use `reviewer` as pinned.
+Role prompts are plain markdown in [`.agents/roles/`](../.agents/roles/), one file per role with
+`name`, `description`, `model` and `effort` frontmatter. The orchestrator reads the frontmatter for
+default launch options and points the worker at the role file in its task brief; Orca starts a
+top-level agent session, so there are no `.opencode/agents/` or `.pi/agents/` rosters and no
+harness-specific subagent config to keep in sync.
 
-`implementer` and `reviewer` name the project skills they can load (`skills:`), because
-`inheritSkills: false` is what keeps every other skill out. An agent with no `skills:` line sees none
-of them, and a skill it was not given cannot be invoked.
+A role file is a prompt, not an enforcement boundary. Read-only roles are enforced by their brief,
+the review of their output and the absence of write work in their task. Add new roles by creating
+`<role>.md` in `.agents/roles/` and referencing it from `docs/orchestration.md` and the orchestration
+skill; keep the prompt harness-neutral.
 
-`codemode` is on every agent: it batches reads and searches into one script. From a script an agent
-cannot call `contact_supervisor`, `subagent`, or `structured_output` — escalation stays a direct call.
-
-Everything except `implementer` carries `async: true`. Four reasons, all of them launch-time failures
-in a foreground child: `mcp:qmd` and `watchdog_diff` come from extensions, and `web_search`,
-`fetch_content`, `get_search_content`, `source_check` come from `pi-web-access`. A foreground launch
-of such an agent dies before its first turn.
-
-Read "read-only" in an agent file as a role, not an enforcement. Only the tool allowlist is technical.
-`reviewer` and `oracle` keep `bash` from their bundled prompts, so the bar on them is their prompt
-plus review, not a sandbox.
-
-### MCP
-
-Pi's native MCP is disabled (`-builtin:mcp`) and `pi-mcp-adapter` owns MCP. The `qmd` server lives in
-`~/.config/mcp/mcp.json`, and that location is the point: `pi-subagents` resolves an agent's `mcp:`
-selectors against exactly four files —
-
-- `~/.config/mcp/mcp.json`
-- `~/.pi/agent/mcp-adapter.json`
-- `<repo>/.mcp.json`
-- `<repo>/.pi/mcp-adapter.json`
-
-— and never against Pi's own `~/.pi/agent/mcp.json`, whose servers it treats as built-in MCP. A server
-that lives only there reaches the main session and no child: `mcp:qmd` fails the launch with
-`Unresolved MCP direct-tool selectors`. A `<repo>/.mcp.json` resolves but needs interactive approval,
-and a child cannot approve, so it is blocked there too — tried and reverted.
-
-An agent names the server (`mcp:qmd`) or a single tool (`mcp:qmd/query`), must run `async: true`, and
-gets the tools under their adapter names (`qmd_query`, `qmd_get`, `qmd_multi_get`, `qmd_status`). The
-`mcp` gateway tool stays available for discovery. An agent with `bash` can always fall back to the
-`qmd` CLI.
-
-The qmd index holds a `links` collection covering this repo's `**/*.md`. Pass `collections: ["links"]`
-to keep results inside the repo — the index also holds unrelated projects, and an unfiltered query
-happily answers from them. Re-index with `qmd update && qmd embed -c links` after documentation
-changes; a stale index answers confidently from deleted text.
-
-| Agent         | Model                                          | Thinking | Purpose                            |
-| ------------- | ---------------------------------------------- | -------- | ---------------------------------- |
-| `implementer` | `openrouter/deepseek/deepseek-v4.1-flash-1017` | high     | Writes code, tests, commits        |
-| `reviewer`    | `openrouter/minimax/minimax-m3.1-flash`        | high     | Reviews diffs and plans, read-only |
-| `scout`       | `openrouter/deepseek/deepseek-v4.1-flash-1017` | low      | Recon; writes `context.md`         |
-| `researcher`  | `openrouter/deepseek/deepseek-v4.1-flash-1017` | high     | Sourced web research brief         |
-| `oracle`      | `openrouter/z-ai/glm-5.3`                      | high     | Second opinion before acting       |
+Model and effort defaults live in the role frontmatter. The orchestrator passes them on
+`worker-start`; overriding for one task is allowed when task complexity or a stuck fix loop warrants
+it, and the override is recorded in the task result (or `DECISIONS.md` if it is a real choice).

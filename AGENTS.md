@@ -67,20 +67,30 @@ not define them.
   (`apps/backend/.bruno`), the constructor and a public page in a browser.
 - Browser verification reports text, not pixels: a selector, a computed style, a value read back. Never
   `read` a screenshot into the session — it stays in the context and is re-sent with every later
-  request. Take it inside a subagent whose context ends with the run, or leave it for the user to open.
-- A subagent's returned result is what you act on. Open its run output file only to get evidence for a
-  finding you are fixing right now — not to re-read a verdict you already have.
+  request. Take it inside a worker whose context ends with the run, or leave it for the user to open.
+- A worker's report is what you act on. Open its report or diff only to get evidence for a finding
+  you are fixing right now — not to re-read a verdict you already have.
 - Docs describe the repo as it is: a behaviour change and its doc change are one commit.
 - Conventional commits — enforced by husky + commitlint.
 
 ## Agent tooling
 
-- Skills live in [`.agents/skills/`](.agents/skills/), declared by `skills-lock.json`, installed with
-  `npx skills add <owner/repo@skill>` (project scope — no `-g`). Installed: Vue best practices,
-  Vue testing, Pinia, NestJS, UnoCSS, ponytail.
-- Subagents are project-defined in [`.pi/agents/`](.pi/agents/) and only those run — see
-  [docs/conventions.md](docs/conventions.md#subagents). MCP servers for them come from `~/.config/mcp/mcp.json` — see
-  [docs/conventions.md](docs/conventions.md#mcp). Dispatch them as configured: never pass a model override.
-- Superpowers (brainstorming, writing-plans, TDD, code review, verification) is a Pi package
-  declared in `.pi/settings.json`. It loads only after project trust is granted. Designs and plans it
-  produces live in [`docs/superpowers/`](docs/superpowers/).
+- All skills needed by the workflow are vendored in [`.agents/skills/`](.agents/skills/) and
+  committed, so a clone works without user-global skills or another machine's setup. Locked external
+  skills (`skills-lock.json`, installed with `npx skills add <owner/repo@skill>`, project scope — no
+  `-g`): Vue best practices/testing/Pinia, NestJS, UnoCSS, ponytail. Also vendored here:
+  `frontend-design`, `ui-taste`, `prototype`. Matt Pocock's workflow skills are vendored and adapted
+  to our docs: `grill-me`, `grilling`, `grill-with-docs`, `domain-modeling`, `code-review`,
+  `writing-for-agents`. Project skills: `orca-orchestration`. Requirements in skills, roles, briefs
+  and docs refer only to skills in `.agents/skills/`.
+- The orchestrator owns multi-task, parallel and stacked work as an Orca Run with a Task DAG of
+  supervised workers. Roles are prompts in [`.agents/roles/`](.agents/roles/), not harness subagent
+  configs. Procedure in
+  [`.agents/skills/orca-orchestration/SKILL.md`](.agents/skills/orca-orchestration/SKILL.md), durable
+  rules in [`docs/orchestration.md`](docs/orchestration.md), interview → spec → plan regulation in
+  [`docs/planning.md`](docs/planning.md), specs in [`docs/specs/`](docs/specs/), active plans in
+  [`docs/plans/`](docs/plans/), domain vocabulary in [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
+- Task state lives in Orca Run/Tasks (deps, statuses, results, dispatch ids, decision gates), not in
+  a custom ledger. The orchestrator copies `DECISIONS.md` from `docs/templates/` into its own
+  workspace per cycle; it is gitignored and local to that workspace, serves one cycle only and is
+  deleted when the cycle is merged. Plans move to `docs/plans/archive/`; specs stay.
