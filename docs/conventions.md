@@ -143,10 +143,24 @@ fresh clone must be built before anything importing the preset runs, the web tes
 `BLOCK_VERSION` in the factory, add a step to `migrateBlock`, handle the version change in
 components. Read it before touching block schemas.
 
+## apps/landing — static marketing page
+
+- Separate Vite + vanilla TypeScript package; owns exact `/` (English) and `/ru/` (Russian). All
+  assets live under `/_landing/`; every other origin path belongs to Nuxt.
+- Independent of `apps/web`, `@links/ui` and `@links/blocks`: it shares only `codestyle` and the
+  workspace gate, and imports nothing from them.
+- `%APP_URL%` (Nuxt origin for sign-in links; dev default `http://localhost:3000`, production default
+  empty for same-origin relative links) and `%SITE_URL%` (default `http://localhost:4173`) are
+  resolved at build/dev time by `build/html-env.ts`; unknown `%NAME%` placeholders fail the build.
+- Copy lives inline in the two HTML entries; the TypeScript entry only adds motion progressive
+  enhancement.
+
 ## Ports
 
-Backend, web, the UI docs site and the blocks watcher all run from `pnpm dev`; ports are the ones
-configured per package, and `NUXT_PUBLIC_BACKEND_URL` must agree with the backend's port.
+Backend, web, the UI docs site, the landing page and the blocks watcher all run from `pnpm dev`;
+ports are the ones configured per package, and `NUXT_PUBLIC_BACKEND_URL` must agree with the
+backend's port. Nuxt stays on `3000`, backend on `3001`, UI docs on `3002`; the landing uses dev
+`5173` and preview `4173`.
 
 ## Orchestration
 

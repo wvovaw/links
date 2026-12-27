@@ -1,0 +1,27 @@
+{
+  "name": "@links/landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --port 5173",
+    "fmt": "oxfmt --config oxfmt.config.ts --check .",
+    "fmt:write": "oxfmt --config oxfmt.config.ts --write .",
+    "lint": "oxlint --config oxlint.config.ts .",
+    "lint:fix": "oxlint --config oxlint.config.ts . --fix",
+    "preview": "vite preview --port 4173",
+    "test": "pnpm run typecheck && vitest run",
+    "typecheck": "tsc6 --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "codestyle": "workspace:*",
+    "happy-dom": "^21.0.4",
+    "oxfmt": "^0.78.0",
+    "oxlint": "^1.93.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

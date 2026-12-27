@@ -1,0 +1,18 @@
+:root {
+  --paper: #fbf7ea;
+  --canvas: #f5f0df;
+  --surface: #fffdf6;
+  --ink: #1b2432;
+  --muted: #6d6a5f;
+  --line: rgba(27, 36, 50, 0.2);
+  --accent: #e5482e;
+  --accent-soft: #ffe98a;
+  --bolt: #ffd84d;
+  --success: #2e7d4f;
+  --field-bg: #fbf8ee;
+  --radius: 3px;
+  --shadow: 2px 2px 0 var(--ink);
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
