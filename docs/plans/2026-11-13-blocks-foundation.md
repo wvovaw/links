@@ -1,7 +1,5 @@
 # Blocks Foundation Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Make the block catalog safe to grow: a palette that survives twenty blocks, one typed page theme instead of client CSS, schema tests that catch a bad migration, and four existing blocks that actually work.
 
 **Architecture:** `@links/blocks` gains metadata beside its name union and a `theme.ts` module holding the page-theme model and preset ids — the schema package is the only thing both the NestJS API and the Nuxt app already import, so the model and the validator live there and are consumed, not duplicated. The API stores the theme as a nullable `simple-json` column and validates it through `class-validator`; the web renders it as CSS custom properties with the legacy CSS string still honoured. `@links/blocks` also gains a vitest harness that every later block change runs against.

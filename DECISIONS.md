@@ -4,7 +4,7 @@ Decision log for the **current delivery cycle**, written by the orchestrator whi
 progress and read by the user at the end to see which forks came up and how they were resolved.
 
 - This file lives for one cycle only. It is not permanent documentation: when all work of the cycle
-  is merged, archive anything still needed elsewhere and delete this file.
+  is merged, delete it together with `LEDGER.md` and the `.orca/` scratch directory.
 - Log only decisions made during execution — forks the orchestrator had to settle because the
   spec, the plan or the task brief did not. Decisions already fixed in the spec or plan do not
   belong here (user plan-time decisions for the redesign are archived in

@@ -1,91 +1,165 @@
 # Orchestration
 
-How multi-task, parallel and stacked work is organised in this repository. The step-by-step
-procedure lives in [`.agents/skills/orca-orchestration/SKILL.md`](../.agents/skills/orca-orchestration/SKILL.md);
-this file holds the durable rules.
+How work is organised in this repository. The **orchestrator** is the central figure: the
+user-facing chat owns the plan, the Orca Run and its Task graph, accepts evidence, answers worker
+questions and keeps the cycle artifacts. Workers are flexible agents launched through Orca; the
+procedure lives in [`.agents/skills/orca-orchestration/SKILL.md`](../.agents/skills/orca-orchestration/SKILL.md).
+
+## Artifacts
+
+| Artifact            | Location                                  | Lifetime                       | Owner                    |
+| ------------------- | ----------------------------------------- | ------------------------------ | ------------------------ |
+| Design spec         | `docs/specs/YYYY-MM-DD-<topic>-design.md` | permanent                      | orchestrator + user      |
+| Implementation plan | `docs/plans/YYYY-MM-DD-<topic>.md`        | permanent                      | orchestrator + user      |
+| Role prompts        | `.agents/roles/<role>.md`                 | permanent                      | repo                     |
+| Ledger              | `LEDGER.md`                               | one cycle, deleted when merged | orchestrator             |
+| Decision log        | `DECISIONS.md`                            | one cycle, deleted when merged | orchestrator             |
+| Run scratch         | `.orca/` (gitignored)                     | one run, deleted at cycle end  | orchestrator             |
+| PR evidence         | PR body/comments, CI artifacts            | permanent                      | implementer/orchestrator |
+
+### Specs
+
+A spec is written before implementation and approved by the user. It records intent and why, goals,
+non-goals and anti-goals, constraints, the approaches considered with their trade-offs, decisions
+already made, and what is left to the builder. It is not a plan: it says what must be true, not how
+to type it. Format and naming are in [`docs/specs/README.md`](specs/README.md).
+
+### Plans and tasks
+
+A plan is written from the approved spec and approved before execution. Every plan has:
+
+- **Header:** goal, architecture, spec link, global constraints (exact values copied from the spec),
+  review focus (the failure modes or input classes most likely to bite, each with a test in the
+  owning task).
+- **Stack topology:** branches and PR bases; a task is one PR within its declared budget.
+- **Tasks:** each task names files and interfaces (what it consumes and produces), scope and out of
+  scope, acceptance criteria with evidence, required checks, budget and steps. Steps carry the exact
+  test assertion or signature they pin, not a transcript of the implementation.
+- **Self-review:** before dispatch, the orchestrator checks spec coverage, step ambiguity, type
+  consistency between tasks, review focus and proportion, then fixes the plan inline.
+
+The plan is the durable task list. Before dispatch, the orchestrator writes a self-contained task
+brief for each task into `.orca/tasks/` from the plan section, adding the role path, worktree/branch,
+report path and decision protocol. Specs and plans stay in the repository; briefs and reports are
+scratch.
+
+### Ledger, decisions and notes
+
+- `LEDGER.md` is the orchestrator's working memory: task table, pre-flight conflict scan, deferred
+  findings, notes/open questions and an append-only progress log. It is updated on every wake and
+  is the recovery map after a context compaction. The orchestrator never re-dispatches a completed
+  task from memory; it reads the ledger and `git log`.
+- `DECISIONS.md` is the decision log: every fork the orchestrator settled itself (or after asking
+  the user), with why, alternatives and impact. It is the source of truth for decisions; the ledger
+  points at `D-xxx` entries instead of duplicating them.
+- Orchestrator notes that are not decisions (blockers, links to evidence, questions for the user)
+  live in the ledger's notes section.
+
+### Work scratch
+
+`.orca/` is gitignored and holds ephemeral per-run files: task briefs, implementer reports, review
+diff packages and other artifacts too large or transient for the orchestrator's context. Artifacts
+are handed to workers by file path, never pasted wholesale into dispatches. Never reference
+`.orca/` or `/tmp` from a PR; final evidence belongs in the PR or CI.
 
 ## Roles
 
-- **Coordinator** — the user-facing chat. Owns the plan, the Orca Run and its Task graph, accepts
-  evidence, answers worker questions and maintains `DECISIONS.md`.
-- **Implementer worker** — one supervised Orca session per task in its own Orca-managed worktree.
-  Writes code, tests and commits, runs the task gates, reports back. Does not push or open PRs
-  unless the task brief says so.
-- **Reviewer** — a fresh read-only worker per task, separate from the implementer. Reviews the task
-  diff against the spec and repository standards and returns a verdict.
+Role prompts live in [`.agents/roles/`](../.agents/roles/): plain markdown files independent of any
+harness's subagent config. The repository has no `.opencode/agents/` or `.pi/agents/` rosters; Orca
+starts a top-level worker session and the brief tells it which role file to follow.
 
-The active role roster for this flow is [`.opencode/agents/`](../.opencode/agents/):
-`implementer`, `reviewer`, `scout` and `researcher`. The Pi roster in `.pi/agents/` is left as
-configured and is not part of the Orca flow. Bounded read-only checks that are not a task of their
-own may run as native subagents inside the coordinator; anything that edits code, runs long or
-needs its own worktree is an Orca worker.
+- **Orchestrator** — plans, scans the plan, creates the Run/Tasks, dispatches workers, answers
+  questions, records decisions and ledger lines, checks evidence, runs the review loop, opens and
+  retargets PRs, runs the final whole-branch review and closes the cycle. It does not implement or
+  fix code itself: controller fixes skip review and pollute coordination context.
+- **Implementer** — one task, its own worktree/branch; writes code/tests and commits, runs the
+  gate, reports evidence. Escalates serious forks instead of choosing silently.
+- **Reviewer** — fresh read-only worker per task; checks spec compliance and code quality and
+  returns `Verdict: BLOCK | OK with notes | OK`.
+- **Scaling roles** — add a `<role>.md` in `.agents/roles/` with `name`, `description`, `model`,
+  `effort` frontmatter and the prompt; reference it from this file and the orchestration skill.
+  Future roles such as `scout`, `researcher`, `orchestrator` or `debugger` are added the same way.
+
+Role frontmatter holds the default launch options (`model`, `effort`) passed to `worker-start`. The
+orchestrator may pick a cheaper model for a purely mechanical task or a stronger one when a fix loop
+keeps failing, following the model-selection principle below, and records the override in the
+ledger.
+
+## Flow
+
+1. **Spec** — the orchestrator helps the user settle the design and writes the spec; the user
+   approves it before planning.
+2. **Plan** — the orchestrator writes and self-reviews the plan; the user approves it before
+   execution.
+3. **Run setup** — `orca orchestration run-create`, one `task-create` per task with `--deps`, then
+   the pre-flight scan: every pair of tasks sharing a file/interface and every task's internal
+   consistency is written to `LEDGER.md`. Conflicts are ruled before dispatch, with the spec as the
+   binding authority; rulings are recorded in `DECISIONS.md`.
+4. **Dispatch** — start the tasks `task-list --ready` shows, at most about four independent workers
+   at once, each in its own Orca worktree (`new-child`, `--base-branch` parent). Workers report
+   `worker_done`; questions arrive by Orca wake and are answered with `reply`.
+5. **Review** — for each `worker_done`, check the evidence (re-run only for a gap or contradiction),
+   write a review package (`git diff <base>...<head>` plus report), and start a fresh read-only
+   reviewer worker. P1 findings go to the same implementer dispatch; the fix is re-reviewed by the
+   same reviewer on the scoped fix diff.
+6. **Fix loop** — five rounds maximum per task. Rounds 1–3 resume the original implementer; if
+   still open at the cap, the orchestrator adjudicates each finding: park it with a reasoned ruling
+   or rule on the smallest change, recorded in `DECISIONS.md`. P2 items go to the ledger's deferred
+   list. The orchestrator never edits code itself.
+7. **Accept and PR** — once the verdict is `OK` or `OK with notes` and evidence is present, accept
+   and open the PR (or let the implementer do it if the brief allows) with the stack parent as base.
+8. **Merge discipline** — after any parent PR merges, immediately rebase/retarget children on the
+   new base, rebuild the stack and verify each child diff contains only its own changes. A cleanup
+   task starts from real `master` after dependent stacks merge, never from a temporary integration
+   branch.
+9. **Final whole-branch review** — after all tasks of a stack/cycle are accepted, a fresh reviewer
+   worker reviews the complete diff, including the deferred-minor list and parked items. Fixes are
+   one worker for the whole finding list, followed by one scoped re-review; there is no second fix
+   wave — residual findings go to the user.
+10. **Finish** — when the user has merged the work, verify the final state on `master`, delete
+    `LEDGER.md`, `DECISIONS.md` and `.orca/`, and leave specs and plans in place.
 
 ## Decisions
 
-`DECISIONS.md` is the orchestrator's decision log for one delivery cycle. Its lifecycle and format
-are defined at the top of that file.
+A subagent that hits a serious fork must not pick silently: it asks the coordinator (`ask` and end
+turn) with the question, options and recommendation, and waits.
 
-- A subagent that hits a serious fork — API or architecture choice, new external dependency, scope
-  ambiguity, conflicting spec/evidence, budget overflow, shared-file ownership — must not pick
-  silently. It asks the coordinator (`ask` and end turn for an Orca worker; `DECISION NEEDED:` for
-  a native subagent) with the question, options and its recommendation, and waits.
-- The orchestrator answers. If the spec, plan or an existing decision already settles the point, it
-  cites that and resumes the worker. If the fork is task-level and inside the approved scope, it
-  decides, answers, and appends a `D-xxx` entry to `DECISIONS.md` itself.
-- If the fork changes product scope, visual direction, public contracts, the task budget or adds an
-  external dependency, the orchestrator asks the user first, then records the question and the
-  outcome as the decision.
-- `DECISIONS.md` is removed once the cycle is merged. Do not link it from permanent docs.
+- Task-level forks inside the approved scope are decided by the orchestrator, answered, and
+  appended to `DECISIONS.md` as `D-xxx`.
+- Forks that change product scope, visual direction, public contracts, task budget or add an
+  external dependency go to the user first; the entry records the question and the resolution.
+- Choices already fixed by the spec, plan or an existing decision are cited, not re-logged.
+- In a fix loop, a finding that contradicts the plan text is a ruling opportunity: weigh it against
+  the spec, rule, and record the decision before acting on it.
+- Irreversible or destructive actions, security-sensitive actions and outward side effects (push to
+  a shared branch, merge, publish) always stop for the user.
 
-## Composition with Superpowers
+## Shared files and evidence
 
-Superpowers (declared in `.pi/settings.json`, with specs and plans in `docs/superpowers/`) stays
-the planning and quality layer; this flow owns execution transport.
+- `apps/web/src/shared/locales/*` is the collision point for parallel stacks. Either a foundation
+  task delivers the strings before parallel work starts, or one task owns the locale files and
+  other stacks are serialised around it. Parallel tasks never edit shared locales they do not own.
+- `pnpm verify` is the floor for any task touching packages; UI tasks report browser checks as text
+  or computed values, not screenshots read into the coordinator session.
+- P2 findings are report-only: fix only when small (roughly ten lines) and scope-neutral; otherwise
+  record as deferred tech debt for the final review.
+- Workers stop dev servers, watchers and other background processes they start before reporting.
+- Evidence lives in the PR body/comments or CI; never link ephemeral `/tmp` or `.orca/` files.
 
-- `brainstorming` and `writing-plans` still produce the spec and plan in `docs/superpowers/` before
-  execution starts. Orca orchestration turns that plan into a Run and Tasks.
-- `test-driven-development`, `verification-before-completion`, `receiving-code-review` and
-  `systematic-debugging` remain per-task practices inside workers.
-- Do not run Superpowers `subagent-driven-development` or `executing-plans` alongside Orca workers
-  for the same plan: that would double-dispatch every task and create a second ledger. Those skills
-  apply only when work really executes as native subagents in one session.
-- Superpowers' "Rulings, not stalls" belongs to the orchestrator: the orchestrator decides
-  task-level forks and records them in `DECISIONS.md` instead of `.superpowers/sdd/*/progress.md`.
-  Its four stop conditions (irreversible/destructive action, security-sensitive action, outward
-  side effect such as push/merge/publish, plan broken enough that every path is a guess) still go
-  to the user.
-- Superpowers `using-git-worktrees` detects an existing linked worktree and does not create another;
-  workers in Orca-managed worktrees follow that. The coordinator does not create worktrees by hand.
-- `requesting-code-review`'s generic reviewer dispatch is replaced by the read-only reviewer worker
-  from `.opencode/agents/reviewer.md`; do not run a second independent review of the same task.
+## Practices adopted in this workflow
 
-## Stacks and merges
+These came from the Superpowers toolkit and are kept as rules here:
 
-- One task is one PR, based on the previous branch of its stack, within the task budget declared in
-  the plan; report before splitting instead of silently exceeding it.
-- As soon as a parent PR is merged, rebase and retarget the children on the new base and rebuild
-  the GitHub stack; verify each child diff contains only its own changes and that every PR is
-  mergeable. Never leave a PR based on an already-merged feature branch.
-- Squash-merges rewrite history, so long-lived stacked branches must be synced after every merge
-  rather than waiting for the end of the cycle.
-- A final cleanup task starts from the real `master` after the dependent stacks are merged. Do not
-  park it on a temporary integration branch unless that branch is explicitly part of the plan and
-  the final state on `master` is verified.
-
-## Shared files
-
-- `apps/web/src/shared/locales/*` is the main collision point for parallel stacks. Either the strings
-  a stack needs are delivered by a foundation task before parallel work starts, or a task brief
-  names itself as the owner of the locale files and other stacks are serialised around it.
-  Parallel tasks do not edit shared locale files they do not own.
-
-## Evidence and gates
-
-- `pnpm verify` is the floor for any task touching packages; UI tasks also report browser checks as
-  text/computed values, not screenshots read into the coordinator session.
-- Evidence belongs in the PR body, PR comments or CI artifacts — never ephemeral `/tmp` links.
-- P1 findings must be fixed in the same task session and re-reviewed. P2 findings are report-only:
-  fix only when the change is small (roughly ten lines) and does not widen scope, otherwise record
-  them as notes or follow-up tech debt.
-- Workers stop any dev server, watcher or other background process they start before reporting
-  done.
+- Spec before build and user approval of spec and plan.
+- Plans that pin interfaces, global constraints and a review-focus list instead of prose.
+- A pre-flight conflict scan before the first task and rulings recorded before execution.
+- A ledger as durable memory across context compaction; files for briefs, reports and diff
+  packages so the orchestrator's context stays for coordination.
+- Fresh implementer and fresh read-only reviewer per task, a whole-branch final review, and a
+  capped fix loop with explicit adjudication.
+- TDD evidence (RED then GREEN) where the task requires it; verification with fresh evidence before
+  any completion claim.
+- Skeptical review reception: the implementer verifies findings and may push back with evidence
+  instead of complying blindly.
+- Independent domains only in parallel; worktree isolation for every task; cleanup of scratch
+  artifacts when the work is merged.

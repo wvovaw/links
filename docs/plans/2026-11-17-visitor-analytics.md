@@ -1,7 +1,5 @@
 # Visitor Analytics Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** A page reports its own visits with their traffic source, block clicks keep working and gain the
 same source data, and the owner reads both as a dashboard on the home screen and per page.
 
@@ -12,7 +10,7 @@ only a daily-rotating SHA-256 hash. Sources are stored raw and classified on rea
 **Tech Stack:** NestJS 12 + TypeORM + better-sqlite3 (backend), Nuxt 4 + Vue 3 + Pinia + UnoCSS
 (`@links/ui`) for the screens, vitest + supertest + `@vue/test-utils` for tests.
 
-**Spec:** `docs/superpowers/specs/2026-11-17-visitor-analytics-design.md`
+**Spec:** `docs/specs/2026-11-17-visitor-analytics-design.md`
 
 ## Global Constraints
 

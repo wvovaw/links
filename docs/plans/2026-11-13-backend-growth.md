@@ -1,7 +1,5 @@
 # Backend Growth Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Give the API the three things the block catalog needs from the server: safe uploads (with size and type limits, and non-image assets), per-block click analytics, and form submissions the owner can read.
 
 **Architecture:** Each feature is an entity plus a migration, a guard on the public read path, a DTO validated by the existing global `ValidationPipe`, and the thinnest possible controller. Public write endpoints are the only unauthenticated mutators in the system, so each one carries its own limit: a small in-module sliding-window counter keyed by link and block, plus a honeypot where a form is involved. Nothing here trusts the client with a value the server can derive.

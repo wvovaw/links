@@ -1,14 +1,12 @@
 # Gallery Carousel Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Replace the gallery's scroll strip with a themed carousel — one image in the viewport, `‹ ›` arrows, dot pagination — and give the grid a one-column option.
 
 **Architecture:** The block schema moves to version 1: the `strip` option becomes `carousel` (with a migration that rewrites stored values) and `columns` gains `1`. The renderer keeps one `viewport > track > items` markup for every layout and drives the carousel with a clamped index that becomes a CSS `translateX`. Legacy `strip` pages render as the carousel until the constructor migrates them.
 
 **Tech Stack:** TypeScript block schema (`packages/blocks`, tsdown), Vue 3 SFC Composition API (`apps/web`), plain CSS from page theme custom properties, Vitest.
 
-**Spec:** `docs/superpowers/specs/2026-11-16-gallery-carousel-design.md`
+**Spec:** `docs/specs/2026-11-16-gallery-carousel-design.md`
 
 ## Global Constraints
 

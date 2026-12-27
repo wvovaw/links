@@ -1,7 +1,5 @@
 # Block Catalog, Basic Blocks Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship the eight block types that need no repeatable properties — a link card with a thumbnail, page structure, video and music embeds, social icons, a map, a countdown, a QR code — plus per-block visibility and scheduling.
 
 **Architecture:** Every block here is one schema module in `@links/blocks` and one component in `apps/web/src/shared/blocks/components/`. Anything that turns a user URL into an embed URL, a map URL or an SVG lives in a pure function under `apps/web/src/shared/blocks/`, tested without mounting Vue; components stay thin and only bind those results. `date` is the one new property type, and it arrives with the countdown that needs it.

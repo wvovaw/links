@@ -1,14 +1,12 @@
 # Constructor Panel And In-place Block Insertion Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Replace the constructor's two tabs + two sheets with one panel driven by three toolbar buttons, and let a block be inserted at any gap in the page.
 
 **Architecture:** A `PROPERTY_VIEWS` list (`{ id, icon, label, component }`) drives both the panel and the toolbar; the constructor page holds the active view in a ref and provides a `selectView` through the existing constructor injection key. Insert markers live inside the `PageBlock` wrapper so the drag-and-drop node list is unchanged; the palette sheet moves from the toolbar to the workspace, which records the clicked index and inserts there.
 
 **Tech Stack:** Nuxt 4 + Vue 3 SFC (Composition API), Pinia, `@links/ui` (reka-ui based Sheets/Tooltips/ScrollArea), UnoCSS, Vitest + happy-dom through `@nuxt/test-utils`.
 
-**Spec:** `docs/superpowers/specs/2026-11-16-constructor-panel-design.md`
+**Spec:** `docs/specs/2026-11-16-constructor-panel-design.md`
 
 ## Global Constraints
 

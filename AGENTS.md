@@ -67,9 +67,9 @@ not define them.
   (`apps/backend/.bruno`), the constructor and a public page in a browser.
 - Browser verification reports text, not pixels: a selector, a computed style, a value read back. Never
   `read` a screenshot into the session — it stays in the context and is re-sent with every later
-  request. Take it inside a subagent whose context ends with the run, or leave it for the user to open.
-- A subagent's returned result is what you act on. Open its run output file only to get evidence for a
-  finding you are fixing right now — not to re-read a verdict you already have.
+  request. Take it inside a worker whose context ends with the run, or leave it for the user to open.
+- A worker's report is what you act on. Open its report or diff only to get evidence for a finding
+  you are fixing right now — not to re-read a verdict you already have.
 - Docs describe the repo as it is: a behaviour change and its doc change are one commit.
 - Conventional commits — enforced by husky + commitlint.
 
@@ -78,16 +78,12 @@ not define them.
 - Skills live in [`.agents/skills/`](.agents/skills/), declared by `skills-lock.json`, installed with
   `npx skills add <owner/repo@skill>` (project scope — no `-g`). Installed: Vue best practices,
   Vue testing, Pinia, NestJS, UnoCSS, ponytail.
-- Subagent rosters: Pi agents live in [`.pi/agents/`](.pi/agents/) (see
-  [docs/conventions.md](docs/conventions.md#subagents)); [`.opencode/agents/`](.opencode/agents/) is
-  the active roster for the redesign and Orca flow. Dispatch configured agents as configured: never
-  pass a model override. MCP servers for Pi subagents come from `~/.config/mcp/mcp.json` — see
-  [docs/conventions.md](docs/conventions.md#mcp).
-- Multi-task, parallel and stacked work runs as an Orca Run with a Task DAG of supervised workers:
-  procedure in [`.agents/skills/orca-orchestration/SKILL.md`](.agents/skills/orca-orchestration/SKILL.md),
-  durable rules in [`docs/orchestration.md`](docs/orchestration.md). The orchestrator logs its
-  decisions in `DECISIONS.md`, which exists for one delivery cycle only and is deleted when the cycle
-  is merged.
-- Superpowers (brainstorming, writing-plans, TDD, code review, verification) is a Pi package
-  declared in `.pi/settings.json`. It loads only after project trust is granted. Designs and plans it
-  produces live in [`docs/superpowers/`](docs/superpowers/).
+- The orchestrator owns multi-task, parallel and stacked work as an Orca Run with a Task DAG of
+  supervised workers. Roles are prompts in [`.agents/roles/`](.agents/roles/), not harness subagent
+  configs. Procedure in
+  [`.agents/skills/orca-orchestration/SKILL.md`](.agents/skills/orca-orchestration/SKILL.md), durable
+  rules in [`docs/orchestration.md`](docs/orchestration.md), specs in [`docs/specs/`](docs/specs/),
+  plans in [`docs/plans/`](docs/plans/).
+- `LEDGER.md` (orchestrator progress and recovery ledger) and `DECISIONS.md` (decisions the
+  orchestrator made) serve one delivery cycle only and are deleted when the cycle is merged; specs
+  and plans stay.

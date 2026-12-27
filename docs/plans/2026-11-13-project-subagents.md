@@ -1,7 +1,5 @@
 # Project-scoped Subagents Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Make this repository ship its own five subagent definitions — pinned models, thinking levels, and tool allowlists — and run no subagents other than those five.
 
 **Architecture:** `.pi/agents/<name>.md` files hold YAML frontmatter (pins) plus a system prompt carrying this repo's invariants. `.pi/settings.json` adds `subagents.agentScope: "project"` (drops user-scope agent definitions; user-level `agentOverrides` still apply on top of project frontmatter, which is why the model pins are repeated in project `agentOverrides`) and `subagents.disableBuiltins: true` (drops the bundled roster; `agentScope` alone does not). Both keys live in project settings, which are committed, so the roster is identical for everyone who trusts the repo.

@@ -1,7 +1,5 @@
 # Links Page Dashboard Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Turn `/links` from a bare table into the dashboard the mockup draws: a header with the range
 picker, four metric cards with deltas and sparklines, and a "Your Links" card that pages the owner's pages
 with their own clicks and visitor counts.
@@ -15,7 +13,7 @@ link DTO supplies the "Updated" column.
 **Tech Stack:** NestJS + TypeORM (backend); Nuxt + Vue 3 + UnoCSS `@links/ui` (web); vitest +
 `@vue/test-utils` + supertest (tests).
 
-**Spec:** `docs/superpowers/specs/2026-11-18-links-page-dashboard-design.md`
+**Spec:** `docs/specs/2026-11-18-links-page-dashboard-design.md`
 
 ## Global Constraints
 
